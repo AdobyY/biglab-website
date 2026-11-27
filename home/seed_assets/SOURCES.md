@@ -1,5 +1,9 @@
 # Seed asset provenance
 
+The shared logo in the development snapshot is a 784 × 784 pixel PNG cropped
+from `supplied/big_lab_logo.jpg` at `(150, 133)`. The crop keeps the network
+emblem and its original dark background, with the wordmark outside the crop.
+
 ## Client content update, 2026-11-12
 
 The user supplied `CONTENT.docx`, `big_lab_logo.png`, `big_lab_logo_JPG.jpg`,

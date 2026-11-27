@@ -76,6 +76,7 @@ address { font-style: normal; }
 .brand-affiliation { font-size: .7rem; font-weight: 400; letter-spacing: .015em; line-height: 1.25; color: var(--muted); white-space: nowrap; }
 .brand-location::before { content: " · "; color: var(--yellow); }
 .brand-mark { width: 36px; height: 36px; object-fit: contain; border-radius: 5px; flex-shrink: 0; }
+.site-header .brand-mark { width: 40px; height: 40px; }
 .custom-logo { max-width: 110px; max-height: 50px; object-fit: contain; }
 .navigation { display: flex; align-items: center; gap: 1.65rem; margin-left: auto; }
 .site-nav, .submenu { list-style: none; padding: 0; margin: 0; }
@@ -473,6 +474,7 @@ html:not(.has-js) .language-nav { margin-inline-start: auto; }
   .header-inner { min-height: var(--header-height); gap: .6rem; }
   .site-name { font-size: 1.25rem; }
   .brand-mark { width: 35px; height: 35px; }
+  .site-header .brand-mark { width: 36px; height: 36px; }
   .brand-wordmark { gap: .3rem; }
   .brand-affiliation { font-size: .7rem; }
   .brand-location { display: block; }

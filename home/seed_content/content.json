@@ -3556,20 +3556,20 @@
       "model": "wagtailimages.image",
       "id": 16,
       "fields": {
-        "title": "BIG Lab · supplied RGB logo emblem",
-        "width": 584,
-        "height": 560,
-        "file_size": 35387,
-        "file_hash": "b1a6f7b4c9e18ec60576e0a5a478b1d6904b3d18",
+        "title": "BIG Lab · network emblem",
+        "width": 784,
+        "height": 784,
+        "file_size": 166965,
+        "file_hash": "16a2a38a469afaf11b73426d439ae003b3eefa8a",
         "focal_point_x": null,
         "focal_point_y": null,
         "focal_point_width": null,
         "focal_point_height": null,
         "description": ""
       },
-      "asset": "assets/f7e4e76d56fd468e710b28988b5fc26076b6ed40975ca11c7da5a0481d6f06b8.png",
-      "sha256": "f7e4e76d56fd468e710b28988b5fc26076b6ed40975ca11c7da5a0481d6f06b8",
-      "filename": "biglab-logo.png",
+      "asset": "assets/4b95fad62578f61126320eb03484801030d0167aa64a989166813ffab5bf5e55.png",
+      "sha256": "4b95fad62578f61126320eb03484801030d0167aa64a989166813ffab5bf5e55",
+      "filename": "biglab-network-emblem.png",
       "tags": []
     },
     {
