@@ -296,7 +296,7 @@ class FrontendContractTests(WagtailPageTestCase):
         soup = self.render_page(person)
         crumbs = soup.select_one("nav.breadcrumbs")
         self.assertEqual([a.get_text(strip=True) for a in crumbs.select("a")], ["Home", "Team"])
-        self.assertEqual([a["href"] for a in crumbs.select("a")], [self.home.url, people.url])
+        self.assertEqual([a["href"] for a in crumbs.select("a")], ["/en/", people.url])
         self.assertEqual(crumbs.select_one("[aria-current='page']").get_text(), person.title)
         self.assertFalse(crumbs.select("a[aria-current]"))
         self.assertFalse(self.render_page(self.home).select(".breadcrumbs"))

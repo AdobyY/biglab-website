@@ -3,6 +3,7 @@ from types import SimpleNamespace
 
 from django import template
 from django.core.exceptions import ObjectDoesNotExist
+from django.urls import reverse
 from django.utils.html import format_html_join
 from wagtail.models import Locale, Site
 from home.templatetags.ui_tags import ui
@@ -52,7 +53,8 @@ def breadcrumbs(context, home):
             items.append(page)
     if items and context.get("research_collection_name"):
         items.append(SimpleNamespace(title=context["collection_title"]))
-    return {"breadcrumb_items": items, "page": page, "request": context.get("request")}
+    return {"breadcrumb_items": items, "page": page, "request": context.get("request"),
+            "site_home_url": homepage_url(home)}
 
 
 @register.inclusion_tag("home/includes/page_navigation.html", takes_context=True)
@@ -148,17 +150,21 @@ def homepage_url(home, destination="home"):
     if not url:
         return ""
     if destination == "about":
-        url += home.reverse_subpage("about")
-    return url
+        return url + home.reverse_subpage("about")
+    return reverse("english_homepage") if url == "/" else url
 
 
 @register.simple_tag(takes_context=True)
 def translation_url(context, page):
     url = page.url
+    if not url:
+        return ""
     if context.get("is_about_page"):
         url += page.specific.reverse_subpage("about")
     elif context.get("research_collection_name"):
         url = page.specific.collection_url(context["research_collection_name"]) or url
+    elif url == "/":
+        url = homepage_url(page)
     return url
 
 
@@ -323,11 +329,7 @@ def constellation_nodes(areas):
 @register.simple_tag(takes_context=True)
 def absolute_page_url(context, page):
     request = context.get("request")
-    url = getattr(page, "url", None)
-    if url and context.get("is_about_page"):
-        url += page.specific.reverse_subpage("about")
-    if url and context.get("research_collection_name"):
-        url += page.specific.reverse_subpage(context["research_collection_name"])
+    url = translation_url(context, page)
     return request.build_absolute_uri(url) if request and url else ""
 
 

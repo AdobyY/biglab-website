@@ -45,7 +45,7 @@ class HomepageVersionTests(TestCase):
                 self.assertFalse(soup.select("a[href*='design=']"))
                 self.assertIsNotNone(soup.select_one("header a[href='/about/']"))
                 self.assertIsNotNone(soup.select_one("header a[href='/contact/']"))
-                self.assertEqual(soup.select_one("link[rel=canonical]")["href"], "http://testserver/")
+                self.assertEqual(soup.select_one("link[rel=canonical]")["href"], "http://testserver/en/")
 
     def test_about_shows_the_network_beside_the_published_introduction(self):
         for url in ("/about/", "/about/?design=2"):
@@ -57,7 +57,7 @@ class HomepageVersionTests(TestCase):
             self.assertIn("Editorial content at the bottom.", soup.get_text())
             self.assertNotIn("Keep this hidden.", soup.get_text())
             self.assertNotIn("Verified funding details.", soup.get_text())
-            self.assertEqual(soup.select_one(".breadcrumbs a")["href"], "/")
+            self.assertEqual(soup.select_one(".breadcrumbs a")["href"], "/en/")
             self.assertIsNotNone(soup.select_one(".breadcrumbs [aria-current='page']"))
             self.assertEqual(len(soup.select("header a[href='/about/']")), 1)
             self.assertIsNotNone(soup.select_one("header a[aria-current='page'][href='/about/']"))
@@ -88,8 +88,13 @@ class HomepageVersionTests(TestCase):
         contact = self.contact.copy_for_translation(locale)
         contact.title, contact.slug = "Kontakt", "napiste-nam"
         contact.save_revision().publish()
-        for path, counterpart in (("/", "/cs/"), ("/about/", "/cs/about/"), ("/contact/", "/cs/napiste-nam/")):
+        for language in ("en-US", "cs-CZ", "uk-UA"):
+            response = self.client.get("/?utm_source=example", headers={"Accept-Language": language})
+            self.assertRedirects(response, "/cs/?utm_source=example")
+        for path, counterpart in (("/en/", "/cs/"), ("/about/", "/cs/about/"), ("/contact/", "/cs/napiste-nam/")):
             soup = self.soup(path + "?design=2")
+            self.assertEqual(soup.select_one("header a.site-name")["href"], "/en/")
+            self.assertEqual(soup.select_one("link[rel=canonical]")["href"], "http://testserver" + path)
             self.assertEqual(soup.select_one(".language-options a[lang='cs']")["href"], counterpart)
             self.assertEqual(soup.select_one("link[rel=alternate][hreflang=cs]")["href"], "http://testserver" + counterpart)
             translated_page = self.soup(counterpart)
@@ -169,7 +174,7 @@ class HomepageVersionTests(TestCase):
         with connection.execute_wrapper(database_unavailable):
             fallback = server_error(RequestFactory().get("/"))
         self.assertEqual(fallback.status_code, 500)
-        self.assertEqual(BeautifulSoup(fallback.content, "html.parser").select_one("main a")["href"], "/")
+        self.assertEqual(BeautifulSoup(fallback.content, "html.parser").select_one("main a")["href"], "/en/")
 
     def test_empty_contact_settings_do_not_render_an_empty_map_or_email(self):
         section = self.soup("/contact/").select_one(".contact-surface")

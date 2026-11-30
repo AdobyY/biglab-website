@@ -6,6 +6,9 @@ from django.contrib import admin
 from wagtail.admin import urls as wagtailadmin_urls
 from wagtail import urls as wagtail_urls
 from wagtail.documents import urls as wagtaildocs_urls
+from wagtail.views import serve
+
+from .views import default_homepage
 
 handler500 = "config.views.server_error"
 
@@ -13,6 +16,8 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
+    path("", default_homepage, name="default_homepage"),
+    path("en/", serve, {"path": ""}, name="english_homepage"),
 ]
 
 if getattr(settings, "SERVE_PUBLIC_IMAGE_RENDITIONS", False):

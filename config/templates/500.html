@@ -3,11 +3,12 @@
 {% block title %}{% get_current_language as language_code %}{% if language_code == 'cs' %}Chyba serveru{% else %}Server error{% endif %} — BIG Lab{% endblock %}
 {% block content %}
 {% get_current_language as language_code %}
+{% url 'english_homepage' as english_home_url %}
 <article class="content-page">
     <header class="page-heading">
         <h1>{% if language_code == 'cs' %}Chyba serveru{% else %}Server error{% endif %}</h1>
         <div class="intro"><p>{% if language_code == 'cs' %}Server nemohl požadavek dokončit. Zkuste to prosím za chvíli znovu.{% else %}The server could not complete this request. Please try again shortly.{% endif %}</p></div>
-        <a class="button" href="{% if site_home_url %}{{ site_home_url }}{% elif language_code == 'cs' %}/cs/{% else %}/{% endif %}">{% if language_code == 'cs' %}Zpět na úvod{% else %}Return home{% endif %}</a>
+        <a class="button" href="{% if site_home_url %}{{ site_home_url }}{% elif language_code == 'cs' %}/cs/{% else %}{{ english_home_url|default:'/' }}{% endif %}">{% if language_code == 'cs' %}Zpět na úvod{% else %}Return home{% endif %}</a>
     </header>
 </article>
 {% endblock %}

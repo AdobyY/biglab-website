@@ -252,7 +252,7 @@ class SuppliedStructureRenderingTests(TestCase):
 
     def test_document_navigation_and_contact_copy_in_both_languages(self):
         for code, root in [('en','/'),('cs','/cs/')]:
-            response = self.client.get(root)
+            response = self.client.get("/en/" if code == "en" else root)
             self.assertEqual(response.status_code, 200)
             soup = BeautifulSoup(response.content, 'html.parser')
             menu = soup.select('header .site-nav > li')

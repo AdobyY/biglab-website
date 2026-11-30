@@ -26,7 +26,8 @@ Reapply it with `uv run python manage.py seed_biglab`; restore the full baseline
 added test content with `uv run python manage.py seed_biglab --reset`. Original supplied
 materials are retained in `home/seed_assets/supplied/`. See [content update](docs/content-update.md).
 
-The public site is available at `/`, the Czech version at `/cs/`, and the CMS at `/admin/`.
+The public entry point `/` opens the Czech homepage at `/cs/` when published.
+The English homepage is at `/en/`. Existing internal page URLs and `/admin/` keep their paths.
 
 The homepage opens with the full-width animated network. All public pages share the dark palette
 from **Settings → Site colors**. Its default background is `#0b141e`.
