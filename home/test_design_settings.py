@@ -67,7 +67,7 @@ class HomepagePaletteAdminTests(TestCase):
         palette = HomepageDesignSettings.for_site(self.site)
         palette.background = "#112233"
         palette.save()
-        for url in (self.home.url, self.home.url + "about/", child.url):
+        for url in (self.home.url, child.url):
             soup = BeautifulSoup(self.client.get(url).content, "html.parser")
             self.assertIn("--design-background:#112233", soup.html["style"])
             self.assertEqual(soup.select_one("meta[name=theme-color]")["content"], "#112233")

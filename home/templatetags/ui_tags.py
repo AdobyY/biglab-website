@@ -1,5 +1,8 @@
+import re
+
 from django import template
-from django.utils.translation import get_language
+from django.utils.formats import date_format
+from django.utils.translation import get_language, override
 from wagtail.models import Locale
 
 from home.models import InterfaceText
@@ -7,6 +10,26 @@ from home.ui import default_ui_text
 
 register = template.Library()
 _CACHE_KEY = "home.ui.overrides"
+
+
+@register.filter
+def localized_address(address, language):
+    label = "Kancelář" if language == "cs" else "Office"
+    formatted = re.sub(r"^Office (?=\d)", f"{label}: ", address, flags=re.MULTILINE)
+    if language != "cs":
+        return formatted
+    formatted = re.sub(
+        r"^Faculty of Social Studies, Masaryk University(?=\r?$)",
+        "Fakulta sociálních studií Masarykovy univerzity",
+        formatted, flags=re.MULTILINE,
+    )
+    return re.sub(r"(^|, )Czech Republic(?=\r?$)", r"\g<1>Česká republika", formatted, flags=re.MULTILINE)
+
+
+@register.filter
+def news_date(value, language):
+    with override(language):
+        return date_format(value, "j F Y" if language == "en" else "DATE_FORMAT")
 
 
 @register.simple_tag(takes_context=True)

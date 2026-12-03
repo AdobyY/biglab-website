@@ -1,0 +1,7 @@
+{% extends "wagtailadmin/generic/listing_results.html" %}
+{% load i18n wagtailadmin_tags %}
+{% block results %}
+    <div class="w-overflow-x-auto" role="region" aria-label="{% trans 'Newsletter subscriptions' %}" tabindex="0">
+        {% component table %}
+    </div>
+{% endblock %}

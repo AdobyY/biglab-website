@@ -23,7 +23,6 @@
 .template-homepage .about-narrative { grid-column: 1; grid-row: 2; max-width: 72ch; }
 .template-homepage .builder-section-inner:not(:has(.section-heading)) > .about-narrative,
 .template-homepage .builder-section-inner:not(:has(.section-heading)) .about-diagram { grid-row: 1; }
-.template-about-page #home-sections > .home-about:first-child { padding-top: 0; }
 .template-homepage .builder-about .builder-copy { display: block; margin: 0; }
 .about-lead, .template-homepage .builder-about .collection-intro { color: var(--section-ink); font-size: 1.05rem; line-height: 1.6; margin-bottom: 1rem; }
 .about-details { color: var(--section-muted); font-size: 1rem; line-height: 1.6; }
@@ -39,9 +38,9 @@
 .template-homepage .builder-media .reading-content { max-width: 64ch; }
 
 /* The full-width collections are deliberately distinct from the reading sections. */
-.template-homepage :is(.research-section, .people-preview, .collaboration-section, .discovery-section) .section-shell { display: block; }
-.template-homepage :is(.research-section, .people-preview, .collaboration-section, .discovery-section) .section-heading { display: flex; flex-direction: row; justify-content: space-between; }
-.template-homepage :is(.research-section, .people-preview, .collaboration-section) .section-shell > .collection-intro { max-width: 58ch; font-size: 1.05rem; margin: -1rem 0 2.5rem; }
+.template-homepage :is(.people-preview, .discovery-section) .section-shell { display: block; }
+.template-homepage :is(.people-preview, .discovery-section) .section-heading { display: flex; flex-direction: row; justify-content: space-between; }
+.template-homepage .people-preview .section-shell > .collection-intro { max-width: 58ch; font-size: 1.05rem; margin: -1rem 0 2.5rem; }
 /* Every research photograph remains visible; no hover is needed to discover a topic. */
 .template-homepage .research-section .section-heading { justify-content: space-between; }
 .template-homepage .research-section .section-shell > .collection-intro { max-width: 75ch; margin: 0 0 1.75rem; font-size: 1rem; }
@@ -121,9 +120,9 @@
   .template-homepage #home-sections > .builder-section + .builder-section > .section-shell { padding-block-start: 2rem; }
   .template-homepage .hero-inner { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: 1rem; }
   .template-homepage .hero h1 { max-width: 23ch; }
-  .template-homepage .section-heading, .template-homepage :is(.research-section, .people-preview, .collaboration-section, .discovery-section) .section-heading { flex-direction: column; align-items: start; gap: 1rem; margin-bottom: 1.75rem; }
+  .template-homepage .section-heading, .template-homepage :is(.people-preview, .discovery-section) .section-heading { flex-direction: column; align-items: start; gap: 1rem; margin-bottom: 1.75rem; }
   .template-homepage .section-heading h2, .template-homepage :is(.publication-section, .project-section) .section-heading h2 { max-width: 30ch; }
-  .template-homepage :is(.research-section, .people-preview, .collaboration-section) .section-shell > .collection-intro { font-size: 1rem; margin: 0 0 1.75rem; }
+  .template-homepage .people-preview .section-shell > .collection-intro { font-size: 1rem; margin: 0 0 1.75rem; }
   .template-homepage .builder-media { grid-template-columns: 1fr; gap: 1.75rem; }
   .template-homepage .builder-media figure img { height: 220px; max-height: 220px; }
   .template-homepage .research-overview { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; }
@@ -165,10 +164,4 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .template-homepage *, .template-homepage *::before, .template-homepage *::after { scroll-behavior: auto; transition: none; animation: none; }
-}
-
-.template-about-page .about-page-heading { padding-block: 1.75rem 1.5rem; }
-.template-about-page .about-page-heading h1 { margin: 0; color: var(--design-foreground); font-size: var(--font-page-title); font-weight: 400; line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
-@media (max-width: 760px) {
-  .template-about-page .about-page-heading { padding-block: 1.35rem 1.5rem; }
 }

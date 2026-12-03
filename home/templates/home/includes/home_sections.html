@@ -2,7 +2,7 @@
 <div id="home-sections">
 {% if page.sections %}
   {% if standalone_network %}{% include "home/includes/topic_network.html" %}{% endif %}
-  {% for section in about_sections %}
+  {% for section in homepage_sections %}
     {% if section == network_introduction %}{% include_block section with embedded_network=True %}
     {% else %}{% include_block section %}{% endif %}
   {% endfor %}

@@ -203,6 +203,9 @@ WAGTAILADMIN_BASE_URL = os.environ.get(
     "WAGTAILADMIN_BASE_URL", "http://localhost:8000"
 )
 
+NEWSLETTER_EMAIL_ENABLED = True
+EMAIL_TIMEOUT = 10
+
 # Allowed file extensions for documents in the document library.
 # This can be omitted to allow all files, but note that this may present a security risk
 # if untrusted users are allowed to upload files -

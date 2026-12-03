@@ -1,16 +1,18 @@
 import re
 
 from django import forms
-from django.http import Http404
+from django.http import Http404, HttpResponsePermanentRedirect, HttpResponseRedirect, QueryDict
+from django.urls import reverse
 from django.template import Context
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models
-from django.db.models import Q
+from django.db.models import Prefetch, Q
 from django.utils import timezone
 
+from modelcluster.fields import ParentalManyToManyField
 from modelcluster.models import ClusterableModel
-from wagtail.admin.panels import FieldPanel, HelpPanel, MultiFieldPanel
+from wagtail.admin.panels import FieldPanel, HelpPanel, MultiFieldPanel, TitleFieldPanel
 from wagtail.contrib.settings.models import BaseSiteSetting, register_setting
 from wagtail.contrib.routable_page.models import RoutablePageMixin, path
 from wagtail.fields import RichTextField, StreamField
@@ -20,7 +22,9 @@ from wagtail.snippets.models import register_snippet
 from .blocks import ABOUT_SECTION_BLOCKS, CONTENT_BLOCKS, HOME_SECTION_BLOCKS
 from .editorial import EditorialPageForm
 from .admin_forms import PublicationAdminForm, contrast_ratio
+from .newsletter.models import NewsCategory
 from .ui import UI_LABELS
+from .videos import UploadedVideo
 
 
 def editorial_panels():
@@ -82,7 +86,7 @@ class BaseContentPage(Page):
         context.update({
             "site_home": home,
             "science_page": science,
-            "research_areas": science.get_children().live().specific() if science else [],
+            "research_areas": science.research_topics() if science else ContentPage.objects.none(),
             "people_index": people_index,
             "people": PersonPage.objects.child_of(people_index).live().order_by("path") if people_index else PersonPage.objects.none(),
             "news_index": news_index,
@@ -93,8 +97,7 @@ class BaseContentPage(Page):
             "current_projects": projects.filter(Q(end_date__isnull=True) | Q(end_date__gte=today)),
             "finished_projects": projects.filter(end_date__lt=today),
             "featured_projects": projects.filter(is_featured=True),
-            "publications": Publication.objects.filter(locale=self.locale).order_by("-year", "title"),
-            "collaborations": Collaboration.objects.filter(locale=self.locale).order_by("sort_order", "name"),
+            "publications": Publication.objects.filter(locale=self.locale),
         })
         return context
 
@@ -104,8 +107,8 @@ class BaseContentPage(Page):
     @property
     def editorial_guide(self):
         return {
-            "homepage": "Edit the opening on the homepage and the editorial sections on About. About pairs its introduction with the research network. Edit contact content on the separate Contact page.",
-            "sciencepage": "Recommended: Child pages, Publications and Collaborations. Edit each research area's text on its child page.",
+            "homepage": "Edit the opening and the sections below it on this page. The lab introduction pairs with the research network unless you place that block separately. Edit contact content on the Contact page.",
+            "sciencepage": "Edit each research topic on its child page. Link related publications from the Publication snippets.",
             "peopleindexpage": "Recommended: People. Add a child Person page for a new member; use Content after the sections for text below the team.",
             "personpage": "Edit the role, portrait and contact details here. Use Content before the sections for the biography; extra sections are optional.",
             "newsindexpage": "Recommended: News — full list. Add a child News page to publish a news item.",
@@ -117,14 +120,7 @@ class BaseContentPage(Page):
 
 
 class HomePage(RoutablePageMixin, BaseContentPage):
-    """The opening and its localized About route share one editorial record."""
-
-    preview_modes = [("", "Homepage"), ("about", "About")]
-
-    def serve_preview(self, request, mode_name):
-        if mode_name == "about":
-            return self.about_page(request)
-        return super().serve_preview(request, mode_name)
+    """The site's opening and lab overview share one editorial record."""
 
     hero_title = models.CharField(max_length=160, default="About BIG Lab")
     hero_summary = models.TextField(blank=True, verbose_name="Hero summary")
@@ -146,8 +142,8 @@ class HomePage(RoutablePageMixin, BaseContentPage):
         blank=True,
         use_json_field=True,
         block_counts={"topic_network": {"max_num": 1}},
-        verbose_name="About sections",
-        help_text="Arrange the sections on About. The research network sits beside the introduction unless you place it separately.",
+        verbose_name="Homepage sections",
+        help_text="Arrange the sections beneath the homepage opening. The research network sits beside the introduction unless you place it separately.",
     )
 
     content_panels = Page.content_panels + [
@@ -172,16 +168,26 @@ class HomePage(RoutablePageMixin, BaseContentPage):
         "home.ProjectPage",
     ]
 
-    @path("about/", name="about")
-    def about_page(self, request):
-        sections = [block for block in self.sections if block.value.get("is_visible")]
+    def get_context(self, request, *args, **kwargs):
+        context = super().get_context(request, *args, **kwargs)
+        sections = [block for block in self.sections if block.value.get("is_visible")
+                    and not (block.block_type == "callout" and block.value.get("anchor") == "collaborate")]
         has_network = any(block.block_type == "topic_network" for block in self.sections)
         introduction = next((block for block in sections if block.block_type == "about" and block.value.get("anchor") != "methods"), None)
-        return self.render(request, template="home/about_page.html", context_overrides={
-            "is_about_page": True, "route_title": self.title, "about_sections": sections,
+        context.update({
+            "homepage_sections": sections,
             "network_introduction": None if has_network else introduction,
             "standalone_network": not has_network and introduction is None,
         })
+        return context
+
+    @path("about/", name="about")
+    def about_page(self, request):
+        url = self.get_url(request=request)
+        if url == "/":
+            url = reverse("english_homepage")
+        query = request.GET.urlencode()
+        return HttpResponsePermanentRedirect(f"{url}{'?' + query if query else ''}#home-sections")
 
 
 class ContentPage(BaseContentPage):
@@ -198,6 +204,15 @@ class ContentPage(BaseContentPage):
     show_in_menus_default = True
     parent_page_types = ["home.HomePage", "home.ContentPage", "home.ProjectPage", "home.SciencePage"]
     subpage_types = ["home.ContentPage"]
+
+    def serve(self, request, *args, **kwargs):
+        if self.live and not getattr(request, "is_preview", False):
+            research = SciencePage.objects.parent_of(self).live().first()
+            if research and research.research_topics().filter(pk=self.pk).exists():
+                url = research.topic_url(self, request=request)
+                if url:
+                    return HttpResponseRedirect(url)
+        return super().serve(request, *args, **kwargs)
 
 
 class PeopleIndexPage(BaseContentPage):
@@ -219,8 +234,8 @@ class PersonPage(BaseContentPage):
         "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
     card_summary = RichTextField(
-        blank=True, features=["bold", "italic", "link"], verbose_name="Team card caption",
-        help_text="Optional short caption below the photo on team cards. Profiles remain visible without a portrait.",
+        blank=True, features=["bold", "italic", "link"], verbose_name="Profile summary",
+        help_text="Optional summary displayed on this person's profile.",
     )
     show_portrait = models.BooleanField(default=True)
     portrait_size = models.CharField(
@@ -241,7 +256,11 @@ class PersonPage(BaseContentPage):
     email = models.EmailField(blank=True)
     profile_url = models.URLField(blank=True, help_text="Optional external profile URL.")
 
-    content_panels = Page.content_panels + [
+    content_panels = [
+        TitleFieldPanel(
+            "title", heading="Name",
+            help_text="Enter the name as it should appear in the directory. Add academic titles to the biography.",
+        ),
         MultiFieldPanel(
             [
                 FieldPanel("role"),
@@ -266,15 +285,36 @@ class NewsIndexPage(BaseContentPage):
     parent_page_types = ["home.HomePage"]
     subpage_types = ["home.NewsPage"]
 
+    def get_context(self, request, *args, newsletter_form=None, **kwargs):
+        from .newsletter.views import signup_context
+
+        context = super().get_context(request, *args, **kwargs)
+        context.update(signup_context(self, request, newsletter_form))
+        return context
+
+    def serve(self, request, *args, **kwargs):
+        if request.method == "POST":
+            from .newsletter.views import subscribe
+
+            return subscribe(self, request)
+        return super().serve(request, *args, **kwargs)
+
 
 class NewsPage(BaseContentPage):
     date = models.DateField("publication date")
+    newsletter_category = models.CharField(
+        max_length=11, choices=NewsCategory, default=NewsCategory.GENERAL,
+        help_text="Select Publication announcement to also email subscribers who chose publications only. "
+                  "Each language version is emailed the first time it is published.",
+    )
     cover_image = models.ForeignKey(
         "wagtailimages.Image", null=True, blank=True, on_delete=models.SET_NULL, related_name="+"
     )
 
     content_panels = Page.content_panels + [
-        MultiFieldPanel([FieldPanel("date"), FieldPanel("cover_image")], heading="News details"),
+        MultiFieldPanel([
+            FieldPanel("date"), FieldPanel("cover_image"), FieldPanel("newsletter_category"),
+        ], heading="News details"),
     ] + editorial_panels()
 
     parent_page_types = ["home.NewsIndexPage"]
@@ -343,9 +383,49 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
     # These views reuse this page's editable sections and shared snippet collections.
     collection_types = {
         "publications": ("publications", None),
-        "collaborations": ("collaborations", None),
         "finished_projects": ("project_list", "finished"),
     }
+
+    def research_topics(self):
+        return ContentPage.objects.child_of(self).filter(locale_id=self.locale_id).live().public().order_by("path")
+
+    @classmethod
+    def topics_for_locale(cls, locale_id):
+        branches = cls.objects.filter(locale_id=locale_id).live().public()
+        topics = ContentPage.objects.filter(locale_id=locale_id).live().public().order_by("path")
+        query = Q()
+        for science in branches:
+            query |= topics.child_of_q(science)
+        return topics.filter(query) if query else topics.none()
+
+    def topic_url(self, topic, *, request=None):
+        url = self.get_url(request=request)
+        if not url:
+            return ""
+        query = request.GET.copy() if request is not None else QueryDict(mutable=True)
+        query["topic"] = topic.slug
+        return f"{url}?{query.urlencode()}#section-{topic.pk}"
+
+    def translated_topic_urls(self, topics):
+        source_anchors = {topic.translation_key: f"section-{topic.pk}" for topic in topics}
+        if not source_anchors:
+            return {}
+        urls = {}
+        for research in self.get_translations().type(SciencePage).live().public().specific():
+            language = research.locale.language_code
+            for topic in research.research_topics().filter(translation_key__in=source_anchors):
+                url = research.topic_url(topic)
+                if url:
+                    urls.setdefault(source_anchors[topic.translation_key], {})[language] = url
+        return urls
+
+    def finished_research_projects(self):
+        index = ProjectsIndexPage.objects.sibling_of(self).filter(locale=self.locale).live().public().first()
+        if not index:
+            return ProjectPage.objects.none()
+        return ProjectPage.objects.child_of(index).live().public().filter(
+            end_date__lt=timezone.localdate(),
+        ).order_by("-end_date", "path")
 
     def collection_sections(self):
         sections = list(self.sections)
@@ -357,6 +437,8 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
             for name, (kind, status) in self.collection_types.items():
                 if (section.block_type == kind and section.value.get("is_visible")
                         and (status is None or section.value.get("status") == status)):
+                    if name == "finished_projects" and not self.finished_research_projects().exists():
+                        continue
                     result.append({"name": name, "section": section,
                                    "url": (self.url or "") + self.reverse_subpage(name)})
                     break
@@ -370,8 +452,8 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
         context["research_collections"] = self.collection_sections()
         context["research_overview_sections"] = [
             section for section in self.sections
-            if not any(section.block_type == kind and (status is None or section.value.get("status") == status)
-                       for kind, status in self.collection_types.values())
+            if section.block_type not in {"child_sections", "collaborations", "project_list", "publications"}
+            and section.value.get("anchor") != "collaborate"
         ]
         if research_collection_name:
             from home.templatetags.ui_tags import ui
@@ -380,12 +462,23 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
                 raise Http404
             context.update(research_collection_name=research_collection_name, collection_section=item["section"],
                            collection_title=item["section"].value.get("title") or ui(Context(context), research_collection_name))
-            sections = list(self.sections)
-            index = next((index for index, section in enumerate(sections) if section.id == item["section"].id), -1)
-            context["collection_followup"] = sections[index + 1] if (
-                research_collection_name == "collaborations" and index >= 0 and index + 1 < len(sections)
-                and sections[index + 1].block_type == "callout"
-            ) else None
+            if research_collection_name == "publications":
+                context["publications"] = context["publications"].newest_first()
+            if research_collection_name == "finished_projects":
+                context["finished_projects"] = self.finished_research_projects()
+        else:
+            topics = list(context["research_areas"].prefetch_related(
+                Prefetch("related_publications", queryset=context["publications"], to_attr="topic_publications"),
+            ))
+            topic_slug = request.GET.get("topic")
+            expanded = next((topic for topic in topics if topic.slug == topic_slug), None)
+            translation_urls = self.translated_topic_urls(topics)
+            context.update(
+                research_areas=topics,
+                expanded_topic_slug=topic_slug,
+                research_topic_translation_urls=translation_urls,
+                expanded_research_topic_urls=translation_urls.get(f"section-{expanded.pk}", {}) if expanded else {},
+            )
         return context
 
     def serve_collection(self, request, name):
@@ -395,33 +488,61 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
     def publications_page(self, request):
         return self.serve_collection(request, "publications")
 
-    @path("collaboration/", name="collaborations")
-    def collaborations_page(self, request):
-        return self.serve_collection(request, "collaborations")
-
     @path("finished-projects/", name="finished_projects")
     def finished_projects_page(self, request):
         return self.serve_collection(request, "finished_projects")
 
 
+class PublicationQuerySet(models.QuerySet):
+    def newest_first(self):
+        return self.order_by("-year", models.F("published_on").desc(nulls_last=True), "title", "pk")
+
+
 @register_snippet
 class Publication(TranslatableMixin, ClusterableModel):
     base_form_class = PublicationAdminForm
+    objects = PublicationQuerySet.as_manager()
     title = models.CharField(max_length=500)
     authors = models.TextField(help_text="List authors in the desired display order.")
     year = models.PositiveSmallIntegerField(validators=[MinValueValidator(1000), MaxValueValidator(9999)], help_text="Four-digit publication year. A future year is allowed for forthcoming work.")
+    published_on = models.DateField(
+        blank=True, null=True, verbose_name="First published on",
+        help_text="Optional. Enter the first publication date to order articles with the same citation year in the bibliography.",
+    )
     publication_type = models.CharField(max_length=120, blank=True)
     journal_or_publisher = models.CharField(max_length=255, blank=True)
+    journal_details = models.CharField(
+        max_length=120, blank=True, verbose_name="Volume, issue and pages",
+        help_text="Optional citation details shown with this publication under linked research topics.",
+    )
     doi_or_url = models.URLField(blank=True)
+    research_summary = models.TextField(
+        blank=True, help_text="A short summary in this publication entry’s language, shown under linked research topics.",
+    )
+    research_topics = ParentalManyToManyField(
+        ContentPage, blank=True, related_name="related_publications",
+        help_text="Select the research topics where this publication belongs. These selections are only visible in the editor.",
+    )
 
     panels = [
         HelpPanel(template="home/admin/shared_content_notice.html"),
         FieldPanel("title"),
         FieldPanel("authors"),
-        MultiFieldPanel([FieldPanel("year"), FieldPanel("publication_type")], heading="Details"),
+        MultiFieldPanel([FieldPanel("year"), FieldPanel("published_on"), FieldPanel("publication_type")], heading="Details"),
         FieldPanel("journal_or_publisher"),
+        FieldPanel("journal_details"),
         FieldPanel("doi_or_url"),
+        MultiFieldPanel([FieldPanel("research_topics"), FieldPanel("research_summary")], heading="Related research"),
     ]
+
+    def copy_for_translation(self, locale, exclude_fields=None):
+        translated = super().copy_for_translation(locale, exclude_fields=exclude_fields)
+        if "research_topics" not in (exclude_fields or []):
+            topic_keys = self.research_topics.values_list("translation_key", flat=True)
+            translated.research_topics.set(
+                SciencePage.topics_for_locale(locale.pk).filter(translation_key__in=topic_keys),
+            )
+        return translated
 
     class Meta(TranslatableMixin.Meta):
         verbose_name = "publication"
@@ -432,8 +553,9 @@ class Publication(TranslatableMixin, ClusterableModel):
         return self.title
 
 
-@register_snippet
 class Collaboration(TranslatableMixin, ClusterableModel):
+    """Previously published editorial records retained for historical snapshots."""
+
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True)
     website = models.URLField(blank=True)

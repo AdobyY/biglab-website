@@ -21,6 +21,7 @@
 .contact-support p { color: var(--section-muted, var(--muted)); font-size: .9rem; }
 .contact-networks > div { display: flex; flex-wrap: wrap; gap: 0 1rem; }
 .contact-support a { display: inline-flex; align-items: center; min-height: 44px; }
+.contact-team-link { margin-top: .5rem; }
 
 .contact-visit-panel { margin: 0; }
 .contact-map {
@@ -28,9 +29,9 @@
   background: color-mix(in srgb, var(--ink) 85%, var(--coral)); color-scheme: only light;
 }
 .contact-map iframe { display: block; width: 100%; height: 100%; border: 0; filter: saturate(.5) brightness(.98); }
-.contact-location { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem 1.5rem; margin-top: 1rem; }
+.contact-location { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .6rem 1.5rem; margin-block: 0 1rem; }
 .contact-location > div { flex: 1 1 14rem; min-width: 0; }
-.contact-panel-title { margin: 0 0 .4rem; font-size: var(--font-subheading); }
+.contact-visit-intro { margin: 0 0 .4rem; color: var(--section-ink, var(--ink)); font-size: 1rem; }
 .contact-location address { color: var(--section-muted, var(--muted)); line-height: 1.5; }
 .contact-directions {
   display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .85rem;

@@ -4,7 +4,7 @@
 <article class="article-page">
   <header class="page-heading">
     <h1>{{ page.title }}</h1>
-    <time class="article-date" datetime="{{ page.date|date:'Y-m-d' }}">{{ page.date|date:"j F Y" }}</time>
+    <time class="article-date" datetime="{{ page.date|date:'Y-m-d' }}">{{ page.date|news_date:page.locale.language_code }}</time>
     {% if page.intro %}<div class="intro collection-intro">{{ page.intro|richtext }}</div>{% endif %}
   </header>
   {% if page.cover_image %}<figure class="article-image">{% media_image page.cover_image 'width-1200' alt=page.title %}</figure>{% endif %}

@@ -30,8 +30,6 @@ class FrontendContractTests(WagtailPageTestCase):
         self.assertEqual(soup.select_one('.about-details h3').text, 'Methods')
         self.assertEqual(soup.select_one('.about-details li').text, 'Full details')
         value['title'] = self.home.title
-        about = BeautifulSoup(block.render(value, context={'page': self.home, 'is_about_page': True}), 'html.parser')
-        self.assertFalse(about.select('.section-heading'))
         home = BeautifulSoup(block.render(value, context={'page': self.home}), 'html.parser')
         self.assertEqual(home.select_one('.section-heading h2').text, self.home.title)
 
@@ -120,7 +118,7 @@ class FrontendContractTests(WagtailPageTestCase):
         self.assertEqual(reordered[0]["page"], areas[-1])
         self.assertTrue(reordered[0]["url"].endswith(f"#section-{areas[-1].pk}"))
 
-    def test_v2_hero_preserves_copy_and_moves_editorial_content_off_the_homepage(self):
+    def test_hero_keeps_its_copy_and_precedes_the_editorial_sections(self):
         Site.objects.update_or_create(hostname="localhost", defaults={"root_page": self.home, "is_default_site": True})
         areas = [self.science.add_child(instance=ContentPage(title=f"Topic {i}")) for i in range(9)]
         people = self.home.add_child(instance=PeopleIndexPage(title="Team"))
@@ -148,7 +146,7 @@ class FrontendContractTests(WagtailPageTestCase):
         self.assertFalse(hero.select(".constellation, .constellation-topics, [data-constellation-topic]"))
         self.assertFalse(hero.select(".central-star, .star-orbit, .constellation-connections, .constellation-caption, [data-network-hint]"))
         self.assertNotIn("Research areas", hero.get_text(" ", strip=True))
-        self.assertIsNone(soup.select_one("#home-sections"))
+        self.assertIsNotNone(soup.select_one("#home-sections"))
         self.assertIsNone(soup.select_one(".research-section"))
         self.assertEqual(len(soup.select("main > section")), 1)
         self.assertIsNone(soup.select_one("main .contact-surface"))
@@ -158,7 +156,7 @@ class FrontendContractTests(WagtailPageTestCase):
     def test_about_network_links_to_the_published_research_topics(self):
         Site.objects.update_or_create(hostname="localhost", defaults={"root_page": self.home, "is_default_site": True})
         area = self.science.add_child(instance=ContentPage(title="Research topic"))
-        soup = BeautifulSoup(self.client.get("/about/").content, "html.parser")
+        soup = BeautifulSoup(self.client.get("/en/").content, "html.parser")
         network = soup.select_one(".relationship-network")
         self.assertEqual(network.select_one("canvas[data-topic-network]")["aria-hidden"], "true")
         topic = network.select_one("[data-constellation-topic]")
@@ -210,32 +208,32 @@ class FrontendContractTests(WagtailPageTestCase):
         menu = _build_menu(self.home)
         self.assertEqual(menu[1]["children"][0]["url"], child.url)
 
-    def test_hidden_inline_collection_uses_real_child_route_everywhere(self):
+    def test_legacy_hidden_inline_collection_still_links_to_research_topic(self):
         child = self.science.add_child(instance=ContentPage(title="Influence", show_in_menus=True))
         self.science.sections = [("child_sections", {"is_visible": False, "title": "", "theme": "paper"})]
         self.science.save_revision().publish()
-        self.assertEqual(section_url(child), child.url)
-        self.assertEqual(constellation_nodes([child])[0]["url"], child.url)
+        rollout = f"{self.science.url}?topic={child.slug}#section-{child.pk}"
+        self.assertEqual(section_url(child), rollout)
+        self.assertEqual(constellation_nodes([child])[0]["url"], rollout)
         menu = _build_menu(self.home)
-        self.assertEqual(menu[0]["children"][0]["url"], child.url)
+        self.assertEqual(menu[0]["children"][0]["url"], rollout)
         html = render_to_string("home/sections/research.html", {
             "page": self.home, "science_page": self.science, "research_areas": [child],
             "value": {"is_visible": True, "title": "Research", "limit": 5, "theme": "paper"},
         })
-        self.assertIn(f'href="{child.url}"', html)
-        self.assertNotIn(f"#section-{child.pk}", html)
+        self.assertIn(f'href="{rollout}"', html)
 
-    def test_removed_inline_collection_research_rows_use_real_child_route(self):
+    def test_research_rows_link_to_the_owner_even_without_an_inline_builder_block(self):
         child = self.science.add_child(instance=ContentPage(title="Influence"))
         self.science.sections = [("publications", {"is_visible": True, "title": "", "theme": "paper"})]
         self.science.save_revision().publish()
-        self.assertEqual(section_url(child), child.url)
+        rollout = f"{self.science.url}?topic={child.slug}#section-{child.pk}"
+        self.assertEqual(section_url(child), rollout)
         html = render_to_string("home/sections/research.html", {
             "page": self.home, "science_page": self.science, "research_areas": [child],
             "value": {"is_visible": True, "title": "Research", "limit": 5, "theme": "paper"},
         })
-        self.assertIn(f'href="{child.url}"', html)
-        self.assertNotIn(f"#section-{child.pk}", html)
+        self.assertIn(f'href="{rollout}"', html)
 
     def test_mobile_menu_has_a_localized_accessible_name(self):
         request = RequestFactory().get("/")
@@ -340,16 +338,20 @@ class FrontendContractTests(WagtailPageTestCase):
         self.assertIn("Older article", links[0].get_text())
         self.assertIn("Newer article", self.render_page(older).select_one(".page-navigation a").get_text())
 
-    def test_standalone_topics_keep_the_research_breadcrumb_and_project_contents_work(self):
+    def test_legacy_research_topics_open_the_rollout_and_project_contents_work(self):
         first = self.science.add_child(instance=ContentPage(title="First topic", intro="<p>Topic summary</p>"))
         last = self.science.add_child(instance=ContentPage(title="Last topic"))
         soup = self.render_page(self.science)
         self.assertFalse(soup.select('.section-contents, .section-toc, .contents-return'))
-        self.assertIn('inline-collection--continuous', soup.select_one('.inline-collection')['class'])
+        self.assertEqual(len(soup.select('.research-topics > details')), 2)
         self.assertIn("Topic summary", soup.select_one(f"#section-{first.pk}").get_text())
-        topic = self.render_page(first)
+        destination = self.science.topic_url(first)
+        response = self.client.get(first.url)
+        self.assertRedirects(response, destination)
+        topic = BeautifulSoup(self.client.get(destination).content, "html.parser")
+        self.assertIsNotNone(topic.select_one(f"#section-{first.pk}[open]"))
         self.assertFalse(topic.select(".page-navigation"))
-        self.assertEqual(topic.select(".breadcrumbs a")[-1]["href"], self.science.url)
+        self.assertEqual(topic.select_one(".breadcrumbs [aria-current='page']").get_text(strip=True), self.science.title)
         self.project.add_child(instance=ContentPage(title='Project details'))
         self.assertFalse(self.render_page(self.project).select(".section-toc, .contents-return"))
         self.project.add_child(instance=ContentPage(title='Timeline'))

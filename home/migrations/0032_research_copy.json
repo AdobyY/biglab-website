@@ -1,0 +1,150 @@
+{
+  "science": {
+    "cs": [
+      "<p>Pět propojených oblastí rámuje náš výzkum individuální změny a sociálního šíření.</p>",
+      "<p>Propojujeme individuální zkušenost, mezilidský vliv a skupinové vzorce prostřednictvím experimentů, longitudinálních síťových dat a počítačových modelů.</p>",
+      "<p>Náš výzkum propojuje šest oblastí zaměřených na to, jak se postoje a chování mění a šíří mezi lidmi.</p>"
+    ],
+    "en": [
+      "<p>Five connected areas frame our research into individual change and social spread.</p>",
+      "<p>We move between individual experience, interpersonal influence and group-level patterns. The same question is viewed through experiments, longitudinal network data and computational models.</p>",
+      "<p>Our research brings together six areas focused on how attitudes and behaviors change and spread among people.</p>"
+    ]
+  },
+  "topics": {
+    "cs": {
+      "development-and-spread": [
+        "7d3e8727-ea73-4cea-864f-84006cb9da4a",
+        "Vývoj a šíření postojů a chování",
+        "<p>Vývoj a šíření postojů a chování je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "Vývoj a šíření postojů a chování",
+        "<p>Zajímá nás, jak se postoje a chování lidí formují a jak se šíří sociálním prostředím. Neomezujeme se na změny u jednotlivců. Sledujeme, jak se postoje a chování, například předsudky, užívání návykových látek nebo proenvironmentální jednání, rozšiřují mezi lidmi a jak se v tomto procesu liší různé typy chování. Snažíme se pochopit, proč některé intervence nefungují nebo mají dokonce opačný efekt, a využít tyto poznatky k tomu, aby podpora pozitivního chování byla účinnější.</p>"
+      ],
+      "group-dynamics": [
+        "3c97cf79-d458-4421-b3f3-04cee6743e18",
+        "Vnitroskupinová a meziskupinová dynamika",
+        "<p>Vnitroskupinová a meziskupinová dynamika je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "Vnitroskupinová a meziskupinová dynamika",
+        "<p>Lidé přirozeně vytvářejí skupiny a my zkoumáme, jak toto uspořádání ovlivňuje to, jak lidé vnímají a hodnotí ostatní. Zajímají nás procesy, které posilují soudržnost uvnitř skupin, například sdílené normy nebo vliv lídrů. Stejně tak se věnujeme procesům, které mohou zhoršovat vztahy mezi skupinami, jako je soupeření, odmítání druhých nebo polarizace. Chceme zjistit, kdy se tyto procesy zesilují a kdy naopak slábnou. Poznatky o tom, jak skupiny fungují, pak využíváme pro návrh intervencí, které podporují pozitivní dynamiku uvnitř skupin, aniž by vyvolávaly napětí mezi nimi.</p>"
+      ],
+      "social-networks": [
+        "cf277618-b7ee-4c46-b3d3-621111e5067b",
+        "Sociální sítě",
+        "<p>Sociální sítě je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "Sociální sítě",
+        "<p>Vztahy mezi lidmi chápeme jako sítě, kterými se postoje a chování šíří. Pomocí pokročilých statistických metod analyzujeme, jak se vztahy vytvářejí a mění v čase a jak tyto změny souvisejí s tím, co si lidé myslí a jak se chovají. Díky tomu můžeme odlišit, zda jsou si lidé podobní proto, že se navzájem ovlivňují, nebo proto, že si vybírají podobné přátele. Analýzy doplňujeme počítačovými simulacemi, které nám umožňují zkoumat, co by se stalo za různých podmínek, a odhadovat dopady intervencí dříve, než je vyzkoušíme. Součástí naší práce je i vývoj nových metod, které do analýzy sociálních sítí zahrnují také vliv skupin.</p>"
+      ],
+      "social-influence": [
+        "d5f864a4-1024-4bc6-af90-052e69d11a43",
+        "Sociální vliv",
+        "<p>Sociální vliv je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "Sociální vliv",
+        "<p>Zabýváme se tím, jak lidé ovlivňují jeden druhého. Vliv se přitom neomezuje na naše nejbližší. Působí také nepřímo přes známé a prostřednictvím celých skupin, ke kterým lidé patří nebo se vůči nim vymezují. Zkoumáme, kdo má ve skupinách velký vliv, jak se vliv liší podle typu skupiny a jak se podle kontextu mění jeho síla i směr. Chceme pochopit, kdy vliv vede k pozitivním změnám a kdy naopak podporuje rizikové chování nebo prohlubuje rozdíly mezi skupinami. Tyto poznatky mají praktický význam, protože ukazují, jak lze vliv využít ve prospěch společnosti.</p>"
+      ],
+      "segregation-and-prejudice": [
+        "58ad160a-7aad-4d8c-b038-616fd68a8610",
+        "Segregace, předsudky a meziskupinové vztahy",
+        "<p>Segregace, předsudky a meziskupinové vztahy je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "Segregace, předsudky a meziskupinové vztahy",
+        "<p>Rozdělení lidí do skupin podle pohlaví, etnicity, socioekonomického zázemí nebo jen podle osobních preferencí se objevuje téměř v celé společnosti. Zkoumáme, jaké má toto rozdělení psychologické a sociální důsledky, zejména pro předsudky a vztahy mezi různými skupinami. Segregaci nevnímáme jen jako problém, ale jako jev, kterému je třeba porozumět a který lze za určitých podmínek i strategicky využít. Naším cílem je přispět k vývoji intervencí, které snižují předsudky a podporují pozitivní meziskupinové vztahy a při tom zohledňují realitu naší společnosti.</p>"
+      ],
+      "school-environment": [
+        "0855c2db-a7a6-5704-8181-b696f94c86ca",
+        "",
+        "",
+        "Školní prostředí",
+        "<p>Školu považujeme za klíčový kontext, v němž se utvářejí vztahy, postoje a chování dospívajících. Zajímá nás, jak uspořádání školního prostředí, například složení tříd a ročníků, míra rozdělení studentů do skupin nebo vztahy mezi těmito skupinami, ovlivňuje to, co si studenti myslí a jak se chovají. Výzkum proto probíhá přímo ve školách, včetně různých typů středních škol a škol, které bývají pro výzkum hůře dostupné. Díky tomu můžeme sledovat, jak se procesy mezi vrstevníky liší podle školního kontextu a v jakých podmínkách fungují. Poznatky využíváme k návrhu školních intervencí, které berou ohled na skutečné dění ve třídách a spolupracují se samotnými školami.</p>"
+      ]
+    },
+    "en": {
+      "development-and-spread": [
+        "7d3e8727-ea73-4cea-864f-84006cb9da4a",
+        "Development and spread of attitudes and behaviours",
+        "<p>Development and spread of attitudes and behaviours is one of BIG Lab’s five connected research areas.</p>",
+        "Development and Spread of Attitudes and Behaviors",
+        "<p>We are interested in how people's attitudes and behaviors take shape and how they spread through the social environment. We look beyond change in individuals. We examine how attitudes and behaviors, such as prejudice, substance use, or pro-environmental conduct, spread among people, and how this process differs across types of behavior. We try to understand why some interventions fail or even backfire, and we use these insights to make efforts to promote positive behavior more effective.</p>"
+      ],
+      "group-dynamics": [
+        "3c97cf79-d458-4421-b3f3-04cee6743e18",
+        "Intra- and intergroup dynamics",
+        "<p>Intra- and intergroup dynamics is one of BIG Lab’s five connected research areas.</p>",
+        "Intragroup and Intergroup Dynamics",
+        "<p>People naturally form groups, and we study how this arrangement shapes the way they perceive and evaluate others. We are interested in processes that strengthen cohesion within groups, such as shared norms and the influence of leaders. We also examine processes that can damage relations between groups, such as competition, rejection of others, and polarization. We want to know when these processes grow stronger and when they weaken. We then use what we learn about how groups function to design interventions that foster positive dynamics within groups without creating tension between them.</p>"
+      ],
+      "social-networks": [
+        "cf277618-b7ee-4c46-b3d3-621111e5067b",
+        "Social networks",
+        "<p>Social networks is one of BIG Lab’s five connected research areas.</p>",
+        "Social Networks",
+        "<p>We view relationships among people as networks through which attitudes and behaviors spread. Using advanced statistical methods, we analyze how relationships form and change over time and how these changes relate to what people think and how they behave. This allows us to distinguish whether people are similar because they influence one another or because they choose similar friends. We complement these analyses with computer simulations that let us explore what would happen under different conditions and estimate the impact of interventions before testing them. Our work also involves developing new methods that bring the influence of groups into social network analysis.</p>"
+      ],
+      "social-influence": [
+        "d5f864a4-1024-4bc6-af90-052e69d11a43",
+        "Social influence",
+        "<p>Social influence is one of BIG Lab’s five connected research areas.</p>",
+        "Social Influence",
+        "<p>We study how people influence one another. This influence is not limited to those closest to us. It also operates indirectly through acquaintances and through whole groups that people belong to or distinguish themselves from. We examine who holds great influence within groups, how influence differs by type of group, and how its strength and direction change with context. We want to understand when influence leads to positive change and when it instead promotes risky behavior or deepens divisions between groups. These findings have practical value, as they show how influence can be used for the benefit of society.</p>"
+      ],
+      "segregation-and-prejudice": [
+        "58ad160a-7aad-4d8c-b038-616fd68a8610",
+        "Segregation, prejudice and intergroup relations",
+        "<p>Segregation, prejudice and intergroup relations is one of BIG Lab’s five connected research areas.</p>",
+        "Segregation, Prejudice, and Intergroup Relations",
+        "<p>The division of people into groups by gender, ethnicity, socioeconomic background, or simply personal preference appears throughout almost all of society. We examine the psychological and social consequences of this division, especially for prejudice and relations between different groups. We do not see segregation only as a problem, but as a phenomenon that needs to be understood and that, under certain conditions, can be used strategically. Our goal is to contribute to interventions that reduce prejudice and promote positive intergroup relations while taking the realities of our society into account.</p>"
+      ],
+      "school-environment": [
+        "0855c2db-a7a6-5704-8181-b696f94c86ca",
+        "",
+        "",
+        "School Environment",
+        "<p>We see school as a key context in which adolescents' relationships, attitudes, and behaviors take shape. We are interested in how the structure of the school environment, such as the composition of classes and grades, the degree to which students divide into groups, and the relations between those groups, shapes what students think and how they behave. Our research therefore takes place directly in schools, including different types of secondary schools and schools that are often harder to reach for research. This allows us to examine how peer processes differ across school contexts and under what conditions they operate. We use these insights to design school interventions that take the realities of classroom life into account and work in partnership with schools themselves.</p>"
+      ]
+    }
+  },
+  "publications": {
+    "https://doi.org/10.1037/amp0001662": {
+      "cs": [
+        "Studie na datech z 10 německých škol ukazuje, že se předsudky dospívajících postupně přibližují předsudkům jejich přátel. Simulace ukázaly, že tento vliv mění předsudky o málo (nejvýše o 3 % za 9 měsíců), ale je nejsilnější mezi přáteli s opačnými postoji. Přátelství tak předsudky spíše tlumí, než aby je polarizovala.",
+        [
+          "development-and-spread",
+          "social-networks",
+          "social-influence",
+          "school-environment"
+        ]
+      ],
+      "en": [
+        "Using data from 10 German schools, this study shows that adolescents' prejudice becomes more similar to that of their friends over time. Simulations indicate that this influence changes prejudice only slightly (at most 3% over 9 months) but is strongest among friends with opposing attitudes. Friendships thus tend to moderate prejudice rather than polarize it.",
+        [
+          "development-and-spread",
+          "social-networks",
+          "social-influence",
+          "school-environment"
+        ]
+      ]
+    },
+    "https://doi.org/10.1037/pspi0000530": {
+      "cs": [
+        "Tři studie (dvě empirické v Nizozemsku a Německu a jedna simulační) ukazují, že přátelství s příslušníky jedné menšiny nezlepšuje postoje dospívajících k dalším menšinám. Důležité je spíš to, jaké postoje tito kamarádi mají, protože postoje dospívajících se jim postupně přibližují. Vliv přátel proto může postoje k dalším skupinám zlepšit, ale i zhoršit.",
+        [
+          "development-and-spread",
+          "group-dynamics",
+          "social-networks",
+          "social-influence",
+          "segregation-and-prejudice",
+          "school-environment"
+        ]
+      ],
+      "en": [
+        "Three studies (two empirical studies in the Netherlands and Germany and one simulation) show that friendship with members of one minority group does not improve adolescents' attitudes toward other minority groups. What matters is the attitudes those friends hold, as adolescents' attitudes gradually become more similar to theirs. Friends' influence can therefore make attitudes toward other groups either more positive or more negative.",
+        [
+          "development-and-spread",
+          "group-dynamics",
+          "social-networks",
+          "social-influence",
+          "segregation-and-prejudice",
+          "school-environment"
+        ]
+      ]
+    }
+  }
+}

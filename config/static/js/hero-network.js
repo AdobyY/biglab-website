@@ -1,10 +1,12 @@
 (() => {
   'use strict';
   const canvas = document.querySelector('.hero > [data-research-network]');
-  const ctx = canvas?.getContext('2d');
+  if (!canvas) return;
+  let ctx;
+  try { ctx = canvas.getContext('2d'); } catch (error) { return; }
   if (!ctx) return;
   const hero = canvas.closest('.hero');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const palette = getComputedStyle(document.body);
   const rgb = property => {
     const hex = palette.getPropertyValue(property).trim().replace('#', '');
@@ -13,7 +15,8 @@
   const colors = { tie: rgb('--design-network-secondary'), attention: rgb('--design-accent') };
   const surface = palette.getPropertyValue('--design-background').trim();
   const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
-  let width = 0, height = 0, ratio = 1, bounds, quiet = [];
+  let width = 0, height = 0, ratio = 1, bounds;
+  let copyBounds = [], verticalOffset = 0;
   let nodes = [], edges = [], positions = [], packets = [];
   let time = 0, last = 0, frame = 0, visible = true;
   let pointer = null, cursor = null, scroll = 0, scrollTarget = 0;
@@ -25,7 +28,7 @@
     // An illustrative graph of individuals. It has no research-topic groups or measured data.
     seed = 27183;
     nodes = []; edges = []; packets = []; positions = [];
-    const count = width < 600 ? 46 : width < 1100 ? 76 : 104;
+    const count = width < 600 ? 36 : width < 1100 ? 64 : 92;
     const separation = Math.sqrt(width * height / count) * .57;
     for (let attempt = 0; nodes.length < count && attempt < 5000; attempt += 1) {
       const u = -.025 + random() * 1.05, v = -.025 + random() * 1.04;
@@ -77,23 +80,27 @@
 
   const measure = () => {
     bounds = hero.getBoundingClientRect();
-    const changed = Math.abs(width - bounds.width) > 1 || Math.abs(height - bounds.height) > 1;
+    if (!bounds.width || !bounds.height) return;
+    const changed = width !== bounds.width || height !== bounds.height;
     width = bounds.width; height = bounds.height;
-    ratio = Math.min(devicePixelRatio || 1, 1.75);
+    const pixelBudget = 2000000;
+    ratio = Math.min(window.devicePixelRatio || 1, 1.5, Math.sqrt(pixelBudget / (width * height)));
     const w = Math.round(width * ratio), h = Math.round(height * ratio);
     if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const protect = rect => ({ left: rect.left - bounds.left - 3, top: rect.top - bounds.top - 2,
-      width: rect.width + 6, height: rect.height + 4 });
-    // Protect each rendered text line, not the full-width paragraph/container.
-    quiet = [...hero.querySelectorAll('.hero-copy h1, .hero-copy .summary')].flatMap(element => {
+    const protect = rect => ({ left: rect.left - bounds.left - 4, top: rect.top - bounds.top - 3,
+      width: rect.width + 8, height: rect.height + 6 });
+    copyBounds = [];
+    hero.querySelectorAll('.hero-copy h1, .hero-copy .summary').forEach(element => {
       const range = document.createRange();
       range.selectNodeContents(element);
-      return [...range.getClientRects()].filter(rect => rect.width && rect.height).map(protect);
+      Array.from(range.getClientRects()).forEach(rect => {
+        if (rect.width && rect.height) copyBounds.push(protect(rect));
+      });
     });
-    hero.querySelectorAll('.hero-actions > a, .hero-footnote a').forEach(element => {
-      quiet.push(protect(element.getBoundingClientRect()));
+    hero.querySelectorAll('.hero-actions > a').forEach(element => {
+      copyBounds.push(protect(element.getBoundingClientRect()));
     });
-    scrollTarget = clamp(-bounds.top / height, 0, 1);
+    verticalOffset = bounds.top + window.scrollY;
     if (changed || !nodes.length) build();
   };
 
@@ -121,7 +128,7 @@
     });
     if (cursor && time >= nextAttention && positions.length) {
       const nearest = positions.map((point, index) => ({ index, distance: Math.hypot(point.x - cursor.x, point.y - cursor.y) })).sort((a, b) => a.distance - b.distance)[0];
-      if (nearest.distance < 145) emit(nearest.index);
+      if (nearest && nearest.distance < 145) emit(nearest.index);
       nextAttention = time + .65;
     }
     if (time >= nextAmbient) {
@@ -155,6 +162,7 @@
     ctx.bezierCurveTo(points[1].x, points[1].y, points[2].x, points[2].y, points[3].x, points[3].y); ctx.stroke();
   };
   const draw = () => {
+    if (!width || !height) return;
     // Clear every backing pixel before scaling: fractional DPR can leave an uncleared edge.
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -207,18 +215,20 @@
       ctx.lineWidth = .9 + activity * .5;
       ctx.beginPath(); ctx.arc(point.x, point.y, node.size + activity * .5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
     });
-    // Erase only the illustration behind copy, with a soft edge; text never moves or gets crossed by light.
+    // Protect the text line by line without recalculating layout or blurring the canvas each frame.
     ctx.save(); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'destination-out';
-    ctx.fillStyle = '#000'; ctx.shadowColor = '#000'; ctx.shadowBlur = width < 600 ? 8 : 12;
-    quiet.forEach(rect => ctx.fillRect(rect.left, rect.top, rect.width, rect.height));
+    ctx.fillStyle = '#000';
+    copyBounds.forEach(rect => ctx.fillRect(rect.left, rect.top, rect.width, rect.height));
     ctx.restore(); ctx.globalAlpha = 1;
+    hero.classList.add('hero-network-ready');
   };
 
-  const stop = () => { cancelAnimationFrame(frame); frame = 0; last = 0; };
+  const stop = () => { if (frame) cancelAnimationFrame(frame); frame = 0; last = 0; };
   const tick = timestamp => {
     if (!visible || document.hidden || motion.matches) { stop(); return; }
-    const elapsed = last ? timestamp - last : 34;
-    if (elapsed >= 32) {
+    const frameInterval = width < 600 ? 40 : 32;
+    const elapsed = last ? timestamp - last : frameInterval;
+    if (elapsed >= frameInterval) {
       const dt = Math.min(elapsed, 80) / 1000; last = timestamp; time += dt;
       scroll += (scrollTarget - scroll) * .065;
       if (pointer) {
@@ -229,30 +239,51 @@
     }
     frame = requestAnimationFrame(tick);
   };
-  const start = () => { if (!frame && visible && !document.hidden && !motion.matches) frame = requestAnimationFrame(tick); };
+  const start = () => {
+    if (!frame && width && height && visible && !document.hidden && !motion.matches && window.requestAnimationFrame) {
+      frame = requestAnimationFrame(tick);
+    }
+  };
   const clearPointer = () => { pointer = cursor = null; };
   hero.addEventListener('pointermove', event => {
-    if (event.pointerType === 'touch' || motion.matches) return;
-    pointer = { x: event.clientX - bounds.left, y: event.clientY - bounds.top };
+    if (event.pointerType === 'touch' || motion.matches || !bounds) return;
+    pointer = { x: event.clientX - bounds.left, y: event.clientY - verticalOffset + window.scrollY };
   });
   hero.addEventListener('pointerleave', clearPointer); hero.addEventListener('pointercancel', clearPointer);
   hero.addEventListener('pointerdown', event => {
     if (motion.matches || event.target.closest('a, button') || !positions.length) return;
-    const x = event.clientX - bounds.left, y = event.clientY - bounds.top;
+    const x = event.clientX - bounds.left, y = event.clientY - verticalOffset + window.scrollY;
     const nearest = positions.map((point, index) => ({ index, distance: Math.hypot(point.x - x, point.y - y) })).sort((a, b) => a.distance - b.distance);
     nearest.slice(0, 2).forEach(point => emit(point.index));
     nextAttention = time + .65;
   });
-  const refresh = () => { measure(); if (motion.matches) draw(); };
-  window.addEventListener('resize', refresh, { passive: true }); window.addEventListener('scroll', refresh, { passive: true });
-  document.fonts?.ready.then(refresh);
-  Promise.allSettled(hero.getAnimations({ subtree: true }).map(animation => animation.finished)).then(refresh);
-  if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); draw(); }).observe(hero);
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; if (visible) start(); else stop(); }).observe(hero);
+  const setVisible = value => {
+    visible = value;
+    if (visible) start(); else { clearPointer(); stop(); }
+  };
+  const onScroll = () => {
+    if (!height) return;
+    const top = verticalOffset - window.scrollY;
+    scrollTarget = clamp(-top / height, 0, 1);
+    if (!('IntersectionObserver' in window)) setVisible(top < window.innerHeight && top + height > 0);
+  };
+  const refresh = () => { measure(); onScroll(); draw(); start(); };
+  window.addEventListener('resize', refresh, { passive: true });
+  window.addEventListener('scroll', onScroll, { passive: true });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+  if (typeof hero.getAnimations === 'function') {
+    Promise.all(hero.getAnimations({ subtree: true }).map(animation => animation.finished)).then(refresh, refresh);
+  } else {
+    window.setTimeout(refresh, 1200);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(hero);
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting)).observe(hero);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-  motion.addEventListener('change', () => {
+  const motionChanged = () => {
     stop(); clearPointer(); packets = []; nodes.forEach(node => { node.activity = 0; }); scroll = 0;
-    measure(); draw(); start();
-  });
-  measure(); draw(); start();
+    refresh();
+  };
+  if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+  else if (motion.addListener) motion.addListener(motionChanged);
+  refresh();
 })();

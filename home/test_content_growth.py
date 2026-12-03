@@ -1,4 +1,4 @@
-"""Content growth must preserve a bounded homepage and discoverable descendants."""
+"""Content growth must preserve the homepage and discoverable descendants."""
 
 from bs4 import BeautifulSoup
 from django.template.loader import render_to_string
@@ -15,16 +15,11 @@ class ContentGrowthTests(WagtailPageTestCase):
         self.science = self.home.add_child(instance=SciencePage(title="Science", show_in_menus=True))
         self.science.sections = [("publications", {"is_visible": True, "anchor": "papers"})]
         self.science.save()
-        self.home.sections = [("publications", {"is_visible": True, "anchor": "publications"})]
-        self.home.save()
         Site.objects.update_or_create(hostname="localhost", defaults={"root_page": self.home, "is_default_site": True})
 
     def render_page(self, page):
         request = RequestFactory().get(page.url or "/")
         return BeautifulSoup(render_to_string(page.get_template(request), page.get_context(request), request=request), "html.parser")
-
-    def about(self, home):
-        return BeautifulSoup(self.client.get(home.url + "about/").content, "html.parser")
 
     def add_publications(self, count=100):
         Publication.objects.bulk_create([
@@ -32,33 +27,33 @@ class ContentGrowthTests(WagtailPageTestCase):
             for number in range(count)
         ])
 
-    def test_homepage_is_bounded_and_its_link_opens_the_complete_collection(self):
+    def test_homepage_omits_publications_and_research_keeps_the_complete_collection(self):
         self.add_publications()
         cs, _ = Locale.objects.get_or_create(language_code="cs")
         Publication.objects.create(title="Other language", authors="Team", year=2029, locale=cs)
-        soup = self.about(self.home)
-        self.assertEqual(len(soup.select(".publication-section .publication-list > li")), 3)
-        self.assertNotIn("Other language", soup.get_text())
-        self.assertEqual(soup.select_one(".publication-all-link")["href"], self.science.url + "publications/")
-        full = BeautifulSoup(self.client.get(self.science.url + "publications/").content, "html.parser")
+        soup = self.render_page(self.home)
+        self.assertFalse(soup.select("main .publication-list"))
+        archive_url = self.science.url + "publications/"
+        self.assertIsNotNone(soup.select_one(f"header a[href='{archive_url}']"))
+        full = BeautifulSoup(self.client.get(archive_url).content, "html.parser")
         self.assertEqual(len(full.select(".publication-list > li")), 100)
+        self.assertNotIn("Other language", full.get_text())
         self.assertIsNotNone(full.select_one("#papers"))
         self.assertFalse(full.select(".publication-all-link"))
 
-    def test_editor_limit_and_newest_publication_survive_content_growth(self):
+    def test_newest_publication_remains_first_as_the_archive_grows(self):
         self.add_publications()
-        self.home.sections[0].value["homepage_limit"] = 6
-        self.home.save()
         newest = Publication.objects.create(title="New discovery", authors="Team", year=2026, locale=self.home.locale)
-        soup = self.about(self.home)
-        self.assertEqual(len(soup.select(".publication-list > li")), 6)
-        self.assertEqual(soup.select_one(".publication-copy h3").get_text(), newest.title)
+        response = self.client.get(self.science.url + "publications/")
+        soup = BeautifulSoup(response.content, "html.parser")
+        self.assertEqual(len(soup.select(".publication-list > li")), 101)
+        self.assertEqual(soup.select_one(".publication-title").get_text(), newest.title)
 
-    def test_hidden_science_collection_does_not_create_a_dead_full_list_link(self):
+    def test_hidden_science_collection_does_not_create_a_dead_navigation_link(self):
         self.add_publications(2)
         self.science.sections[0].value["is_visible"] = False
         self.science.save()
-        self.assertFalse(self.about(self.home).select(".publication-all-link"))
+        self.assertFalse(self.render_page(self.home).select(f"a[href='{self.science.url}publications/']"))
 
     def test_deep_pages_are_reachable_in_inline_and_standalone_parents(self):
         project = self.home.add_child(instance=ProjectPage(title="PARTA", show_in_menus=True))
@@ -110,17 +105,18 @@ class ContentGrowthTests(WagtailPageTestCase):
         soup = self.render_page(parent)
         self.assertEqual([a['href'] for a in soup.select('[data-child-navigation] a')], [card.url, remaining.url])
 
-    def test_czech_preview_and_child_navigation_stay_in_the_czech_tree(self):
+    def test_czech_publications_and_child_navigation_stay_in_the_czech_tree(self):
         cs, _ = Locale.objects.get_or_create(language_code="cs")
         home = self.home.copy_for_translation(cs)
         home.save_revision().publish()
         science = self.science.copy_for_translation(cs)
         science.save_revision().publish()
         Publication.objects.create(title="Studie", authors="Tým", year=2026, locale=cs)
-        soup = self.about(home)
-        link = soup.select_one(".publication-all-link")
-        self.assertEqual(link.get_text(), "Všechny publikace")
-        self.assertEqual(link["href"], science.url + "publications/")
+        archive_url = science.url + "publications/"
+        soup = self.render_page(home)
+        link = soup.select_one(f"header a[href='{archive_url}']")
+        self.assertEqual(link.get_text(), "Publikace")
+        self.assertContains(self.client.get(archive_url), "Studie")
         parent = home.add_child(instance=ContentPage(title="Přehled", locale=cs))
         child = parent.add_child(instance=ContentPage(title="Podrobnosti", locale=cs, show_in_menus=True))
         soup = self.render_page(parent)

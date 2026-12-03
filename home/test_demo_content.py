@@ -16,6 +16,7 @@ from wagtail.documents import get_document_model
 from home.blocks import HOME_SECTION_BLOCKS, CONTENT_BLOCKS
 from home.content_snapshot import DEFAULT_BUNDLE, import_bundle
 from home.models import ContentPage, HomePage, Publication, Collaboration, InterfaceText
+from home.videos import UploadedVideo
 
 
 class DemoContentTests(TestCase):
@@ -59,9 +60,16 @@ class DemoContentTests(TestCase):
         # Simulation also exists in the section builder; content-block coverage
         # is checked separately once an article simulation example is present.
         self.assertEqual(bodies,set(dict(CONTENT_BLOCKS)))
+        video = UploadedVideo.objects.get(title="Demo · Uploaded MP4")
+        examples = ContentPage.objects.filter(slug="uploaded-video")
+        self.assertEqual(examples.count(), 2)
+        for example in examples:
+            self.assertEqual(example.body[0].value["video"], video)
+            self.assertEqual(example.sections[0].value["video"], video)
         self.assertFalse(ContentPage.objects.get(slug='draft-exercise',locale__language_code='en').live)
         self.assertGreater(Page.objects.filter(depth__gte=6).count(),0)
-        counts=(Page.objects.count(),get_image_model().objects.count(),get_document_model().objects.count(),Publication.objects.count(),Collaboration.objects.count(),InterfaceText.objects.count())
+        models = (Page, get_image_model(), get_document_model(), Publication, Collaboration, InterfaceText, UploadedVideo)
+        counts = [model.objects.count() for model in models]
         edited=en.get_children().get(slug='editorial-layouts').specific
         edited.intro='<p>Manual edit survives another demo run.</p>'
         edited.save_revision().publish()
@@ -76,7 +84,7 @@ class DemoContentTests(TestCase):
         self.assertEqual(renamed.slug,'renamed-resources')
         self.assertFalse(ContentPage.objects.filter(slug='resources',locale__language_code='en').exists())
         self.assertEqual(Page.find_problems(),([],[],[],[],[]))
-        self.assertEqual(counts,(Page.objects.count(),get_image_model().objects.count(),get_document_model().objects.count(),Publication.objects.count(),Collaboration.objects.count(),InterfaceText.objects.count()))
+        self.assertEqual(counts, [model.objects.count() for model in models])
         self.assertEqual(Page.find_problems(),([],[],[],[],[]))
         # A removed demo child can be added again without replacing its siblings.
         renamed.delete()
@@ -87,6 +95,7 @@ class DemoContentTests(TestCase):
 
     def test_reset_removes_demo_and_command_can_create_it_again(self):
         self.run_demo()
+        video_pk = UploadedVideo.objects.get(title="Demo · Uploaded MP4").pk
         site=Site.objects.get(is_default_site=True)
         domain=(site.hostname,site.port,site.root_page_id)
         user=get_user_model().objects.create_user('demo-editor',password='only-for-test')
@@ -96,6 +105,7 @@ class DemoContentTests(TestCase):
         self.assertEqual(Page.objects.count(),len(payload['pages'])+1)
         self.assertFalse(ContentPage.objects.filter(slug='wagtail-showcase').exists())
         self.assertFalse(get_document_model().objects.filter(title__contains='навчальна').exists())
+        self.assertFalse(UploadedVideo.objects.filter(pk=video_pk).exists())
         site.refresh_from_db()
         user.refresh_from_db()
         self.assertEqual(domain,(site.hostname,site.port,site.root_page_id))

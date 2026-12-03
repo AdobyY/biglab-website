@@ -22,6 +22,16 @@ class ImageBlock(blocks.StructBlock):
         template = "home/blocks/image.html"
 
 
+class UploadedVideoBlock(blocks.StructBlock):
+    video = SnippetChooserBlock("home.UploadedVideo", label="Video file")
+    caption = blocks.CharBlock(required=False, max_length=250)
+
+    class Meta:
+        icon = "media"
+        label = "Uploaded video"
+        template = "home/blocks/uploaded_video.html"
+
+
 class DocumentBlock(blocks.StructBlock):
     document = DocumentChooserBlock()
     label = blocks.CharBlock(
@@ -355,6 +365,17 @@ class UpdatesHomeSectionBlock(HomeSectionBlock):
         template = "home/sections/updates.html"
 
 
+class HomepageUpdatesBlock(UpdatesHomeSectionBlock):
+    show_publications = None
+    publications_heading = None
+    selected_publications = None
+    publications_limit = None
+
+    class Meta:
+        label = "News and projects"
+        group = "People and content lists"
+
+
 class SelectedPageBlock(blocks.StructBlock):
     page = blocks.PageChooserBlock()
     label = blocks.CharBlock(required=False, max_length=100)
@@ -465,8 +486,21 @@ class VideoHomeSectionBlock(HomeSectionBlock):
 
     class Meta:
         icon = "media"
-        label = "Video"
+        label = "Video embed"
         template = "home/sections/video.html"
+
+
+class UploadedVideoSectionBlock(HomeSectionBlock):
+    title = blocks.CharBlock(required=False, max_length=160)
+    intro = blocks.RichTextBlock(required=False, features=["bold", "italic", "link"])
+    video = SnippetChooserBlock("home.UploadedVideo", label="Video file")
+    caption = blocks.CharBlock(required=False, max_length=250)
+    theme = blocks.ChoiceBlock(choices=SECTION_THEME_CHOICES, default="midnight")
+
+    class Meta:
+        icon = "media"
+        label = "Uploaded video"
+        template = "home/sections/uploaded_video.html"
 
 
 class SimulationHomeSectionBlock(HomeSectionBlock):
@@ -495,24 +529,11 @@ class AutomaticListSectionBlock(HomeSectionBlock):
 
 
 class PublicationsSectionBlock(AutomaticListSectionBlock):
-    homepage_limit = blocks.IntegerBlock(
-        min_value=1, max_value=6, default=3, label="Publications on the homepage",
-        help_text="Show the newest 1–6 publications on the homepage, with a link to the full list in Science. Other pages always show the full list.",
-    )
-
     class Meta:
         icon = "doc-full"
         label = "Publications"
-        help_text = "Newest publications in this page's language. A short preview on the homepage; the full list on other pages."
+        help_text = "Lists the publications in this page's language from newest to oldest."
         template = "home/sections/publications.html"
-
-
-class CollaborationsSectionBlock(AutomaticListSectionBlock):
-    class Meta:
-        icon = "group"
-        label = "Collaborations — full list"
-        help_text = "All collaboration snippets in this page's language, in editorial order."
-        template = "home/sections/collaborations.html"
 
 
 class ProjectListSectionBlock(AutomaticListSectionBlock):
@@ -598,9 +619,9 @@ HOME_SECTION_BLOCKS = [
     ("slider", SliderHomeSectionBlock()),
     ("callout", CalloutHomeSectionBlock()),
     ("video", VideoHomeSectionBlock()),
+    ("uploaded_video", UploadedVideoSectionBlock()),
     ("simulation", SimulationHomeSectionBlock()),
     ("publications", PublicationsSectionBlock()),
-    ("collaborations", CollaborationsSectionBlock()),
     ("project_list", ProjectListSectionBlock()),
     ("child_sections", ChildSectionsBlock()),
     ("news_list", NewsListSectionBlock()),
@@ -612,7 +633,7 @@ HOME_SECTION_BLOCKS = [
 for _name, _block in HOME_SECTION_BLOCKS:
     if _name in {"about", "text_image", "page_links", "callout"}:
         _block.meta.group = "Text and links"
-    elif _name in {"gallery", "comparison", "slider", "video", "simulation"}:
+    elif _name in {"gallery", "comparison", "slider", "video", "uploaded_video", "simulation"}:
         _block.meta.group = "Images and media"
     elif _name in {"financing", "contact"}:
         _block.meta.group = "Contact and funding"
@@ -628,10 +649,13 @@ class TopicNetworkBlock(blocks.StructBlock):
         label = "Research network"
         icon = "site"
         template = "home/includes/topic_network.html"
-        help_text = "Places the interactive network here on About. Its links come from the published research areas."
+        help_text = "Places the interactive network here on the homepage. Its links come from the published research areas."
 
 
-ABOUT_SECTION_BLOCKS = [(name, block) for name, block in HOME_SECTION_BLOCKS if name not in {"contact", "financing"}]
+ABOUT_SECTION_BLOCKS = [
+    (name, HomepageUpdatesBlock() if name == "updates" else block) for name, block in HOME_SECTION_BLOCKS
+    if name not in {"contact", "financing", "research", "publications"}
+]
 ABOUT_SECTION_BLOCKS.append(("topic_network", TopicNetworkBlock()))
 
 
@@ -639,7 +663,8 @@ CONTENT_BLOCKS = [
     ("heading", HeadingBlock(form_classname="title")),
     ("text", blocks.RichTextBlock(features=["h2", "h3", "bold", "italic", "link", "ol", "ul"])),
     ("image", ImageBlock()),
-    ("video", EmbedBlock(help_text="Paste a public video URL, for example YouTube or Vimeo.")),
+    ("video", EmbedBlock(label="Video embed", help_text="Paste a public video URL, for example YouTube or Vimeo.")),
+    ("uploaded_video", UploadedVideoBlock()),
     ("document", DocumentBlock()),
     ("button", CallToActionBlock()),
     ("simulation", SimulationBlock()),

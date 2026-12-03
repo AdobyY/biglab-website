@@ -47,7 +47,7 @@ class ContentEditorTests(TestCase):
 
     def test_editor_can_manage_shared_content_settings_media_and_translations(self):
         for path in (
-            "/admin/snippets/home/publication/", "/admin/snippets/home/collaboration/",
+            "/admin/snippets/home/publication/",
             "/admin/snippets/home/interfacetext/", "/admin/images/add/", "/admin/documents/add/",
             "/admin/settings/home/contactsettings/", "/admin/settings/home/homepagedesignsettings/",
             f"/admin/translation/submit/page/{self.home.pk}/",

@@ -8,6 +8,7 @@
       <h1>{{ page.title }}</h1>
       {% if page.role %}<p class="person-role">{{ page.role }}</p>{% endif %}
       {% if page.intro %}<div class="intro collection-intro">{{ page.intro|richtext }}</div>{% endif %}
+      {% if page.card_summary %}<div class="reading-content">{{ page.card_summary|richtext }}</div>{% endif %}
       {% if page.email or page.profile_url %}<div class="profile-links">{% if page.email %}<a href="mailto:{{ page.email }}">{{ page.email }}</a>{% endif %}{% if page.profile_url %}<a href="{{ page.profile_url }}">{% ui 'profile' %}</a>{% endif %}</div>{% endif %}
     </header>
     {% include "home/includes/page_content.html" %}

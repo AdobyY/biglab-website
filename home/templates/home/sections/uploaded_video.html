@@ -1,0 +1,13 @@
+{% load media_tags wagtailcore_tags %}
+{% if value.is_visible %}
+  {% uploaded_video_source value.video as source %}
+  {% if source %}
+    <section{% include "home/includes/section_attributes.html" with section_class="video-section" %}>
+      <div class="section-shell builder-embed">
+        {% if value.title %}<div class="section-heading"><h2>{{ value.title }}</h2></div>{% endif %}
+        {% if value.intro %}<div class="intro reading-content">{{ value.intro|richtext }}</div>{% endif %}
+        {% include "home/includes/video_player.html" with video=value.video caption=value.caption %}
+      </div>
+    </section>
+  {% endif %}
+{% endif %}

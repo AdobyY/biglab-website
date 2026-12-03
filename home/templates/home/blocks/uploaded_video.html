@@ -1,0 +1,3 @@
+{% load media_tags %}
+{% uploaded_video_source value.video as source %}
+{% if source %}{% include "home/includes/video_player.html" with video=value.video caption=value.caption %}{% endif %}

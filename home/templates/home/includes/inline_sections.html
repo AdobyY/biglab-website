@@ -18,9 +18,9 @@
           </div>
           {% if child.cover_image %}<figure class="inline-section-image">{% media_image child.cover_image 'fill-640x440' loading="lazy" alt=child.title %}</figure>{% endif %}
         </div>
-        {% if child.body %}<div class="article-body reading-content">{% include_block child.body %}</div>{% endif %}
+        {% if child.body %}<div class="article-body reading-content">{% include_block child.body with video_page=child %}</div>{% endif %}
         {% if child.sections %}{% include_block child.sections with page=child %}{% endif %}
-        {% if child.after_body %}<div class="article-body reading-content after-body">{% include_block child.after_body %}</div>{% endif %}
+        {% if child.after_body %}<div class="article-body reading-content after-body">{% include_block child.after_body with video_page=child %}</div>{% endif %}
         {% child_page_navigation child embedded=True %}
         {% if page.content_type.model != 'sciencepage' and inline_children|length > 1 %}<a class="contents-return" href="#contents-{{ page.pk }}">{% ui 'back_to_contents' %}</a>{% endif %}
       </section>

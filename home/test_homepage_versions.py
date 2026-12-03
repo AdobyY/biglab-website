@@ -4,7 +4,7 @@ from django.test import RequestFactory, TestCase
 from django.urls import get_resolver
 from wagtail.models import Locale, Page, Site
 
-from home.models import ContactSettings, ContentPage, HomePage, PeopleIndexPage, PersonPage, SciencePage
+from home.models import ContactSettings, ContentPage, HomePage, PeopleIndexPage, PersonPage, Publication, SciencePage
 
 
 class HomepageVersionTests(TestCase):
@@ -35,37 +35,38 @@ class HomepageVersionTests(TestCase):
         self.assertEqual(response.status_code, 200)
         return BeautifulSoup(response.content, "html.parser")
 
-    def test_homepage_is_compact_for_all_old_version_links(self):
+    def test_homepage_includes_the_lab_overview_for_all_old_version_links(self):
         for query in ("", "?design=1", "?design=2", "?design=other"):
             with self.subTest(query=query):
                 soup = self.soup("/" + query)
                 self.assertEqual(soup.h1.get_text(), "Our connected world")
                 self.assertIsNotNone(soup.select_one(".hero > canvas[data-research-network]"))
-                self.assertFalse(soup.select("#home-sections, [data-design-switch], .contact-surface, .hero-footnote"))
+                self.assertIsNotNone(soup.select_one(".hero + #home-sections"))
+                self.assertFalse(soup.select("[data-design-switch], .contact-surface, .hero-footnote"))
                 self.assertFalse(soup.select("a[href*='design=']"))
-                self.assertIsNotNone(soup.select_one("header a[href='/about/']"))
+                self.assertIsNotNone(soup.select_one("header a[href='/en/#home-sections']"))
                 self.assertIsNotNone(soup.select_one("header a[href='/contact/']"))
                 self.assertEqual(soup.select_one("link[rel=canonical]")["href"], "http://testserver/en/")
 
-    def test_about_shows_the_network_beside_the_published_introduction(self):
-        for url in ("/about/", "/about/?design=2"):
-            soup = self.soup(url)
-            self.assertEqual([h.get_text() for h in soup.select("h1")], ["About BIG Lab"])
-            self.assertEqual(len(soup.select(".home-about [data-topic-network]")), 1)
-            self.assertFalse(soup.select(".hero, .financing-section, .contact-surface"))
-            self.assertIn("Original CMS mission.", soup.get_text())
-            self.assertIn("Editorial content at the bottom.", soup.get_text())
-            self.assertNotIn("Keep this hidden.", soup.get_text())
-            self.assertNotIn("Verified funding details.", soup.get_text())
-            self.assertEqual(soup.select_one(".breadcrumbs a")["href"], "/en/")
-            self.assertIsNotNone(soup.select_one(".breadcrumbs [aria-current='page']"))
-            self.assertEqual(len(soup.select("header a[href='/about/']")), 1)
-            self.assertIsNotNone(soup.select_one("header a[aria-current='page'][href='/about/']"))
-            self.assertEqual(soup.select_one("link[rel='canonical']")["href"], "http://testserver/about/")
+    def test_about_redirects_to_the_published_introduction_and_topic_network(self):
+        self.assertRedirects(self.client.get("/about/"), "/en/#home-sections", status_code=301)
+        self.assertRedirects(self.client.get("/about/?design=2"), "/en/?design=2#home-sections", status_code=301)
+        topic = self.science.add_child(instance=ContentPage(title="School environment", slug="school-environment"))
+        soup = self.soup("/en/")
+        self.assertEqual([h.get_text() for h in soup.select("h1")], ["Our connected world"])
+        self.assertEqual(len(soup.select(".home-about [data-topic-network]")), 1)
+        link = soup.select_one(".home-about [data-constellation-topic]")
+        self.assertEqual(link.get_text(strip=True), topic.title)
+        research = self.soup(link["href"])
+        self.assertIsNotNone(research.select_one(f"details[id='section-{topic.pk}'][open]"))
+        self.assertFalse(soup.select(".financing-section, .contact-surface, .breadcrumbs"))
+        self.assertIn("Original CMS mission.", soup.get_text())
+        self.assertIn("Editorial content at the bottom.", soup.get_text())
+        self.assertNotIn("Keep this hidden.", soup.get_text())
+        self.assertNotIn("Verified funding details.", soup.get_text())
         self.home.sections[0].value["title"] = "Updated mission"
         self.home.save_revision().publish()
-        self.assertIn("Updated mission", self.soup("/about/").get_text())
-        self.assertNotIn("Updated mission", self.soup("/").get_text())
+        self.assertIn("Updated mission", self.soup("/en/").get_text())
 
     def test_explicit_network_placement_and_visibility(self):
         self.home.sections = [
@@ -73,12 +74,12 @@ class HomepageVersionTests(TestCase):
             ("topic_network", {"is_visible": True, "anchor": "network"}),
         ]
         self.home.save_revision().publish()
-        soup = self.soup("/about/")
+        soup = self.soup("/en/")
         self.assertEqual(len(soup.select("[data-topic-network]")), 1)
         self.assertIsNotNone(soup.select_one(".home-about + #network [data-topic-network]"))
         self.home.sections[1].value["is_visible"] = False
         self.home.save_revision().publish()
-        self.assertFalse(self.soup("/about/").select("[data-topic-network]"))
+        self.assertFalse(self.soup("/en/").select("[data-topic-network]"))
 
     def test_translated_navigation_and_canonicals_use_the_corresponding_pages(self):
         locale, _ = Locale.objects.get_or_create(language_code="cs")
@@ -91,7 +92,8 @@ class HomepageVersionTests(TestCase):
         for language in ("en-US", "cs-CZ", "uk-UA"):
             response = self.client.get("/?utm_source=example", headers={"Accept-Language": language})
             self.assertRedirects(response, "/cs/?utm_source=example")
-        for path, counterpart in (("/en/", "/cs/"), ("/about/", "/cs/about/"), ("/contact/", "/cs/napiste-nam/")):
+        self.assertRedirects(self.client.get("/cs/about/"), "/cs/#home-sections", status_code=301)
+        for path, counterpart in (("/en/", "/cs/"), ("/contact/", "/cs/napiste-nam/")):
             soup = self.soup(path + "?design=2")
             self.assertEqual(soup.select_one("header a.site-name")["href"], "/en/")
             self.assertEqual(soup.select_one("link[rel=canonical]")["href"], "http://testserver" + path)
@@ -103,12 +105,14 @@ class HomepageVersionTests(TestCase):
             self.assertIsNotNone(translated_page.select_one("header a[href='/cs/napiste-nam/']"))
             self.assertEqual(translated_page.select_one(".footer-lead p").get_text(), "behavior of individuals and groups")
 
-    def test_empty_builder_keeps_legacy_content_on_about(self):
+    def test_empty_homepage_builder_keeps_legacy_editorial_copy_without_publications(self):
         self.home.sections = []
         self.home.body = [("text", "<p>Legacy editorial copy.</p>")]
         self.home.save_revision().publish()
-        self.assertIn("Legacy editorial copy.", self.soup("/about/").get_text())
-        self.assertNotIn("Legacy editorial copy.", self.soup("/?design=2").get_text())
+        Publication.objects.create(title="Research paper", year=2026, locale=self.home.locale)
+        homepage = self.soup("/en/?design=2")
+        self.assertIn("Legacy editorial copy.", homepage.get_text())
+        self.assertNotIn("Research paper", homepage.get_text())
 
     def test_complete_team_keeps_curated_order_without_omitting_other_members(self):
         members = [self.people.add_child(instance=PersonPage(title=f"Member {i}", slug=f"member-{i}", role="Researcher")) for i in range(9)]
@@ -119,7 +123,7 @@ class HomepageVersionTests(TestCase):
         self.people.sections = [("people", selection)]
         self.people.save_revision().publish()
         expected = [members[-1].title] + [member.title for member in members[:-1]]
-        for url, selector in (("/about/", ".home-team-copy h3"), ("/people/", ".person-name")):
+        for url, selector in (("/en/", ".home-team-copy h3"), ("/people/", ".person-name")):
             with self.subTest(url=url):
                 soup = self.soup(url)
                 self.assertEqual([heading.get_text(strip=True) for heading in soup.select(selector)], expected)
@@ -129,7 +133,7 @@ class HomepageVersionTests(TestCase):
         self.assertEqual(first_profile.select_one(".page-navigation [rel=next]")["href"], members[0].url)
         self.home.sections = []
         self.home.save_revision().publish()
-        self.assertEqual(len(self.soup("/about/").select(".home-team-person")), 9)
+        self.assertEqual(len(self.soup("/en/").select(".home-team-person")), 9)
 
     def test_standalone_contact_uses_settings_and_its_own_visibility_controls(self):
         contact = ContactSettings.for_site(Site.objects.get(is_default_site=True))

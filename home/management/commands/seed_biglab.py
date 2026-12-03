@@ -8,6 +8,7 @@ from wagtail.images import get_image_model
 from wagtail.models import Locale, Site
 
 from home.home_sections import ensure_home_sections
+from home.newsletter.delivery import suppress_newsletter
 from home.models import (
     Collaboration,
     ContactSettings,
@@ -219,6 +220,7 @@ class Command(BaseCommand):
         parser.add_argument("--if-changed", action="store_true", help="Skip an already applied snapshot; used at container startup to preserve later CMS edits.")
         parser.add_argument("--reset", action="store_true", help="Replace all editorial content with the snapshot, removing added test pages, snippets and media. Keeps accounts and the site domain.")
 
+    @suppress_newsletter()
     def handle(self, *args, **options):
         if options["check"]:
             if options["reset"] or options["bootstrap"] or options["if_changed"]:
@@ -539,6 +541,7 @@ class Command(BaseCommand):
                 "title": "From Mate to Hate? Prejudice Socialization in Friendship Networks",
                 "authors": "Chloe Bracegirdle, Tibor Žingora, Olivia Spiegler",
                 "year": 2026,
+                "published_on": date(2026, 2, 23),
                 "publication_type": "Peer-reviewed scientific article",
                 "journal_or_publisher": "American Psychologist",
                 "doi_or_url": "https://doi.org/10.1037/amp0001662",
@@ -547,6 +550,7 @@ class Command(BaseCommand):
                 "title": "Outgroup Friendships and Social Influence in the Development of Adolescent Attitudes Toward Secondary Outgroups",
                 "authors": "Tibor Žingora, Chloe Bracegirdle, Tobias H. Stark, Olivia Spiegler",
                 "year": 2026,
+                "published_on": date(2026, 6, 29),
                 "publication_type": "Peer-reviewed scientific article",
                 "journal_or_publisher": "Journal of Personality and Social Psychology",
                 "doi_or_url": "https://doi.org/10.1037/pspi0000530",

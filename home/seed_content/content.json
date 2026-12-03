@@ -21,7 +21,7 @@
         "body": [],
         "after_body": [],
         "hero_title": "Behaviors of Individuals and Groups Lab (BIG lab)",
-        "hero_summary": "Our team focuses on two fundamental questions: how individuals’ attitudes and behaviors change, and how these changes then spread among people, within and between groups. We study how attitudes and behaviors form and evolve in individuals and how social influence, group formation and intergroup dynamics shape their diffusion in broader social contexts.",
+        "hero_summary": "How do attitudes and behaviors change, and how do these changes spread among people?",
         "hero_image": null,
         "hero_layout": "constellation",
         "about_financing": "<p>BIG Lab’s research is supported through two funded projects: <a href=\"https://www.muni.cz/en/research/projects/75245\">Rethinking Segregation within Schools</a> (2026–2030), funded by the Czech Science Foundation’s JUNIOR STAR programme, and <a href=\"https://www.muni.cz/en/research/projects/74806\">Behavior Dynamics: From Individual Change to Social Spread</a> (2025–2029), funded by the Grant Agency of Masaryk University.</p>",
@@ -30,9 +30,9 @@
             "type": "about",
             "value": {
               "title": "About BIG Lab",
-              "intro": "<p>Our team focuses on two fundamental questions: how individuals’ attitudes and behaviors change, and how these changes then spread among people, within and between groups. We study how attitudes and behaviors form and evolve in individuals and how social influence, group formation and intergroup dynamics shape their diffusion in broader social contexts.</p>",
+              "intro": "<p>Our team focuses on two fundamental questions: how individuals’ attitudes and behaviors change, and how these changes then spread among people, within and between groups. We study how attitudes and behaviors form and evolve in individuals and how social influence, group formation, and interactions within and between groups shape their spread. We also explore how these processes contribute to broader patterns, such as segregation and polarization.</p>",
               "is_visible": true,
-              "text": "<p>Combining social psychology, sociology and network science, we investigate individual-level consequences - such as prejudice, substance use, or pro-environmental behavior and group-level outcomes, including polarization, conflict and broader societal change. We adopt a range of methods, including longitudinal social network analysis, computational modeling, experiments and real-world interventions to understand how personal and collective behavioral patterns evolve over time.</p><p>BIG lab is part of the Psychology Research Institute (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) at the Faculty of Social Studies at Masaryk University.</p>",
+              "text": "<p>Combining social psychology, sociology and network science—the study of networks of relationships between people—we examine outcomes at both the individual and group levels. These include changes in prejudice, substance use and pro-environmental behavior at the individual level, and segregation, polarization and conflict at the group level.</p><p>We use a range of methods, including longitudinal social network analysis, computational modeling, experiments and real-world interventions to understand how individual and group-level behavioral patterns are interconnected and develop over time.</p><p>BIG lab is part of the Psychology Research Institute (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) at the Faculty of Social Studies at Masaryk University.</p>",
               "theme": "paper",
               "anchor": "about",
               "background_image": null,
@@ -75,10 +75,6 @@
               "projects_heading": null,
               "selected_projects": [],
               "projects_limit": 2,
-              "show_publications": false,
-              "publications_heading": null,
-              "selected_publications": [],
-              "publications_limit": 2,
               "theme": "paper",
               "anchor": "news",
               "background_image": null,
@@ -86,71 +82,6 @@
               "background_overlay": "medium"
             },
             "id": "3eac4783-6177-56f3-beff-7232870f2b2e"
-          },
-          {
-            "type": "research",
-            "value": {
-              "title": "Research",
-              "intro": "",
-              "is_visible": true,
-              "link_label": "",
-              "selected_areas": [],
-              "limit": 5,
-              "show_images": true,
-              "theme": "paper",
-              "anchor": "research",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "45ab4a8e-3f82-58cc-8923-cb50100fa8b6"
-          },
-          {
-            "type": "publications",
-            "value": {
-              "title": null,
-              "intro": "",
-              "is_visible": true,
-              "homepage_limit": 3,
-              "theme": "paper",
-              "anchor": "publications",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "47c020b1-6ca2-53d0-b154-639687b6a2a3"
-          },
-          {
-            "type": "collaborations",
-            "value": {
-              "title": "Current and past collaborations",
-              "intro": "",
-              "is_visible": true,
-              "theme": "paper",
-              "anchor": "collaborations",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "96c8d18b-b053-5bd4-b8f4-202fc03cad16"
-          },
-          {
-            "type": "callout",
-            "value": {
-              "title": "Would you like to collaborate with our lab?",
-              "intro": "",
-              "is_visible": true,
-              "text": "",
-              "button_label": "Contact",
-              "button_page": 61,
-              "button_url": null,
-              "theme": "coral",
-              "anchor": "collaborate",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "5b8e7085-2eed-5529-8838-59cc68d65fa2"
           },
           {
             "type": "featured_project",
@@ -258,7 +189,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Tibor Žingora, Ph.D. is a social psychologist studying how attitudes and behaviours emerge, evolve and spread among people. He examines how changes shaped by environments, relationships and experience translate into broader outcomes such as polarization, the diffusion of prejudice, or the adoption of health-protective and pro-environmental behaviours. His work combines psychology, sociology and network science using structural equation modelling, longitudinal social network analysis and agent-based modelling. Before founding BIG Lab, he worked at the University of Oxford, the University of Groningen and the Czech Academy of Sciences.</p>",
+        "intro": "<p>Mgr. Tibor Žingora, Ph.D. is a social psychologist studying how attitudes and behaviours emerge, evolve and spread among people. He examines how environments, relationships and experiences change individuals’ attitudes and behaviours, and how people influence one another. He is also interested in how these processes contribute to changes in prejudice and in health-related and pro-environmental behaviours, and how they relate to broader patterns such as segregation and polarization. His work combines psychology, sociology and network science using structural equation modelling, longitudinal social network analysis and agent-based modelling. Before founding BIG Lab, he held postdoctoral positions at the University of Oxford, the University of Groningen (as a Marie Skłodowska-Curie fellow), and the Czech Academy of Sciences.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -354,8 +285,8 @@
       "model": "home.personpage",
       "id": 17,
       "fields": {
-        "title": "Mgr. Michaela Kryštofová",
-        "draft_title": "Mgr. Michaela Kryštofová",
+        "title": "Michaela Kryštofová",
+        "draft_title": "Michaela Kryštofová",
         "slug": "michaela-krystofova",
         "show_in_menus": false,
         "seo_title": "",
@@ -392,8 +323,8 @@
       "model": "home.personpage",
       "id": 18,
       "fields": {
-        "title": "Bc. Olesja Nyjherová",
-        "draft_title": "Bc. Olesja Nyjherová",
+        "title": "Olesja Nyjherová",
+        "draft_title": "Olesja Nyjherová",
         "slug": "olesja-nyjherova",
         "show_in_menus": false,
         "seo_title": "",
@@ -402,7 +333,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p><a href=\"https://www.muni.cz/lide/548707-olesja-nyjherova\">Bc. Olesja Nyjherová</a> is a graduate student of psychology at Masaryk University. Her academic interests include psychometrics, research methodology and statistics, as well as developmental psychology. At the BIG lab, she fulfills the role of data collection manager, bringing her love of organization, precision, and careful planning to everything she does. Outside of the lab, she enjoys baking, knitting, and exploring nature.</p>",
+            "value": "<p><a href=\"https://www.muni.cz/lide/548707-olesja-nyjherova\">Bc. Olesja Nyjherová</a> is a graduate student of psychology at Masaryk University. At the BIG Lab, she serves as the data collection manager. Her main responsibilities include communicating with schools, students, and parents, as well as drafting contracts and informed consent forms, managing the website, and providing other support with the implementation of research projects of other team members. Outside of academia, she enjoys baking, knitting, and nature hikes.</p>",
             "id": "ee39e785-5d1d-5c6c-81b2-9c567f71bbb2"
           }
         ],
@@ -575,7 +506,8 @@
         "cover_image": {
           "ref": "wagtailimages.image",
           "id": 9
-        }
+        },
+        "newsletter_category": "general"
       },
       "parent": 7,
       "locale": "en",
@@ -597,7 +529,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-05-02",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 7,
       "locale": "en",
@@ -619,7 +552,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-09-01",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 7,
       "locale": "en",
@@ -644,7 +578,8 @@
         "cover_image": {
           "ref": "wagtailimages.image",
           "id": 17
-        }
+        },
+        "newsletter_category": "general"
       },
       "parent": 7,
       "locale": "en",
@@ -676,7 +611,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-09-01",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 7,
       "locale": "en",
@@ -698,7 +634,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-09-24",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 7,
       "locale": "en",
@@ -715,37 +652,16 @@
         "show_in_menus": true,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Five connected areas frame our research into individual change and social spread.</p>",
-        "body": [
-          {
-            "type": "text",
-            "value": "<p>We move between individual experience, interpersonal influence and group-level patterns. The same question is viewed through experiments, longitudinal network data and computational models.</p>",
-            "id": "8080c30f-33e7-4e43-8ad5-fe1fe43113ff"
-          }
-        ],
+        "intro": "<p>Our research brings together six areas focused on how attitudes and behaviors change and spread among people.</p>",
+        "body": [],
         "after_body": [],
         "sections": [
-          {
-            "type": "child_sections",
-            "value": {
-              "title": null,
-              "intro": "",
-              "is_visible": true,
-              "theme": "paper",
-              "anchor": "research-areas",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "b26ec627-6dc1-5e2b-8a17-6089a79ef6bf"
-          },
           {
             "type": "publications",
             "value": {
               "title": null,
               "intro": "",
               "is_visible": true,
-              "homepage_limit": 3,
               "theme": "paper",
               "anchor": "publications",
               "background_image": null,
@@ -768,38 +684,6 @@
               "background_overlay": "medium"
             },
             "id": "92a84a45-1309-5594-b147-bbc6fae74ecb"
-          },
-          {
-            "type": "collaborations",
-            "value": {
-              "title": "Current and past collaborations",
-              "intro": "",
-              "is_visible": true,
-              "theme": "paper",
-              "anchor": "collaborations",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "96c8d18b-b053-5bd4-b8f4-202fc03cad16"
-          },
-          {
-            "type": "callout",
-            "value": {
-              "title": "Would you like to collaborate with our lab?",
-              "intro": "",
-              "is_visible": true,
-              "text": "",
-              "button_label": "Contact",
-              "button_page": 61,
-              "button_url": null,
-              "theme": "paper",
-              "anchor": "collaborate",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "5b8e7085-2eed-5529-8838-59cc68d65fa2"
           }
         ]
       },
@@ -812,13 +696,13 @@
       "model": "home.contentpage",
       "id": 9,
       "fields": {
-        "title": "Development and spread of attitudes and behaviours",
-        "draft_title": "Development and spread of attitudes and behaviours",
+        "title": "Development and Spread of Attitudes and Behaviors",
+        "draft_title": "Development and Spread of Attitudes and Behaviors",
         "slug": "development-and-spread",
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Development and spread of attitudes and behaviours is one of BIG Lab’s five connected research areas.</p>",
+        "intro": "<p>We are interested in how people's attitudes and behaviors take shape and how they spread through the social environment. We look beyond change in individuals. We examine how attitudes and behaviors, such as prejudice, substance use, or pro-environmental conduct, spread among people, and how this process differs across types of behavior. We try to understand why some interventions fail or even backfire, and we use these insights to make efforts to promote positive behavior more effective.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -834,39 +718,15 @@
     },
     {
       "model": "home.contentpage",
-      "id": 10,
-      "fields": {
-        "title": "Social influence",
-        "draft_title": "Social influence",
-        "slug": "social-influence",
-        "show_in_menus": false,
-        "seo_title": "",
-        "search_description": "",
-        "intro": "<p>Social influence is one of BIG Lab’s five connected research areas.</p>",
-        "body": [],
-        "after_body": [],
-        "sections": [],
-        "cover_image": {
-          "ref": "wagtailimages.image",
-          "id": 8
-        }
-      },
-      "parent": 4,
-      "locale": "en",
-      "translation_key": "d5f864a4-1024-4bc6-af90-052e69d11a43",
-      "live": true
-    },
-    {
-      "model": "home.contentpage",
       "id": 11,
       "fields": {
-        "title": "Intra- and intergroup dynamics",
-        "draft_title": "Intra- and intergroup dynamics",
+        "title": "Intragroup and Intergroup Dynamics",
+        "draft_title": "Intragroup and Intergroup Dynamics",
         "slug": "group-dynamics",
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Intra- and intergroup dynamics is one of BIG Lab’s five connected research areas.</p>",
+        "intro": "<p>People naturally form groups, and we study how this arrangement shapes the way they perceive and evaluate others. We are interested in processes that strengthen cohesion within groups, such as shared norms and the influence of leaders. We also examine processes that can damage relations between groups, such as competition, rejection of others, and polarization. We want to know when these processes grow stronger and when they weaken. We then use what we learn about how groups function to design interventions that foster positive dynamics within groups without creating tension between them.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -882,15 +742,63 @@
     },
     {
       "model": "home.contentpage",
+      "id": 13,
+      "fields": {
+        "title": "Social Networks",
+        "draft_title": "Social Networks",
+        "slug": "social-networks",
+        "show_in_menus": false,
+        "seo_title": "",
+        "search_description": "",
+        "intro": "<p>We view relationships among people as networks through which attitudes and behaviors spread. Using advanced statistical methods, we analyze how relationships form and change over time and how these changes relate to what people think and how they behave. This allows us to distinguish whether people are similar because they influence one another or because they choose similar friends. We complement these analyses with computer simulations that let us explore what would happen under different conditions and estimate the impact of interventions before testing them. Our work also involves developing new methods that bring the influence of groups into social network analysis.</p>",
+        "body": [],
+        "after_body": [],
+        "sections": [],
+        "cover_image": {
+          "ref": "wagtailimages.image",
+          "id": 6
+        }
+      },
+      "parent": 4,
+      "locale": "en",
+      "translation_key": "cf277618-b7ee-4c46-b3d3-621111e5067b",
+      "live": true
+    },
+    {
+      "model": "home.contentpage",
+      "id": 10,
+      "fields": {
+        "title": "Social Influence",
+        "draft_title": "Social Influence",
+        "slug": "social-influence",
+        "show_in_menus": false,
+        "seo_title": "",
+        "search_description": "",
+        "intro": "<p>We study how people influence one another. This influence is not limited to those closest to us. It also operates indirectly through acquaintances and through whole groups that people belong to or distinguish themselves from. We examine who holds great influence within groups, how influence differs by type of group, and how its strength and direction change with context. We want to understand when influence leads to positive change and when it instead promotes risky behavior or deepens divisions between groups. These findings have practical value, as they show how influence can be used for the benefit of society.</p>",
+        "body": [],
+        "after_body": [],
+        "sections": [],
+        "cover_image": {
+          "ref": "wagtailimages.image",
+          "id": 8
+        }
+      },
+      "parent": 4,
+      "locale": "en",
+      "translation_key": "d5f864a4-1024-4bc6-af90-052e69d11a43",
+      "live": true
+    },
+    {
+      "model": "home.contentpage",
       "id": 12,
       "fields": {
-        "title": "Segregation, prejudice and intergroup relations",
-        "draft_title": "Segregation, prejudice and intergroup relations",
+        "title": "Segregation, Prejudice, and Intergroup Relations",
+        "draft_title": "Segregation, Prejudice, and Intergroup Relations",
         "slug": "segregation-and-prejudice",
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Segregation, prejudice and intergroup relations is one of BIG Lab’s five connected research areas.</p>",
+        "intro": "<p>The division of people into groups by gender, ethnicity, socioeconomic background, or simply personal preference appears throughout almost all of society. We examine the psychological and social consequences of this division, especially for prejudice and relations between different groups. We do not see segregation only as a problem, but as a phenomenon that needs to be understood and that, under certain conditions, can be used strategically. Our goal is to contribute to interventions that reduce prejudice and promote positive intergroup relations while taking the realities of our society into account.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -906,26 +814,23 @@
     },
     {
       "model": "home.contentpage",
-      "id": 13,
+      "id": 74,
       "fields": {
-        "title": "Social networks",
-        "draft_title": "Social networks",
-        "slug": "social-networks",
+        "title": "School environment",
+        "draft_title": "School environment",
+        "slug": "school-environment",
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Social networks is one of BIG Lab’s five connected research areas.</p>",
+        "intro": "<p>We see school as a key context in which adolescents' relationships, attitudes, and behaviors take shape. We are interested in how the structure of the school environment, such as the composition of classes and grades, the degree to which students divide into groups, and the relations between those groups, shapes what students think and how they behave. Our research therefore takes place directly in schools, including different types of secondary schools and schools that are often harder to reach for research. This allows us to examine how peer processes differ across school contexts and under what conditions they operate. We use these insights to design school interventions that take the realities of classroom life into account and work in partnership with schools themselves.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
-        "cover_image": {
-          "ref": "wagtailimages.image",
-          "id": 6
-        }
+        "cover_image": null
       },
       "parent": 4,
       "locale": "en",
-      "translation_key": "cf277618-b7ee-4c46-b3d3-621111e5067b",
+      "translation_key": "0855c2db-a7a6-5704-8181-b696f94c86ca",
       "live": true
     },
     {
@@ -1620,7 +1525,7 @@
         "body": [],
         "after_body": [],
         "hero_title": "Laboratoř chování jednotlivců a skupin (BIG lab)",
-        "hero_summary": "Náš tým se zaměřuje na dvě základní otázky: jak se mění postoje a chování jednotlivců a jak se tyto změny následně šíří mezi lidmi, uvnitř i mezi skupinami. Zkoumáme, jak se postoje a chování u jednotlivce formují a vyvíjejí a jak jejich šíření ovlivňují sociální vlivy, vznik skupin a meziskupinová dynamika v širším společenském kontextu.",
+        "hero_summary": "Jak se mění postoje a chování a jak se tyto změny šíří mezi lidmi?",
         "hero_image": null,
         "hero_layout": "constellation",
         "about_financing": "<p>Výzkum BIG Labu podporují dva financované projekty: <a href=\"https://www.muni.cz/en/research/projects/75245\">Přehodnocení segregace ve školách</a> (2026–2030), financovaný Grantovou agenturou České republiky v programu JUNIOR STAR, a <a href=\"https://www.muni.cz/en/research/projects/74806\">Dynamika chování: od individuální změny k sociálnímu šíření</a> (2025–2029), financovaný Grantovou agenturou Masarykovy univerzity.</p>",
@@ -1629,9 +1534,9 @@
             "type": "about",
             "value": {
               "title": "O BIG Lab",
-              "intro": "<p>Náš tým se zaměřuje na dvě základní otázky: jak se mění postoje a chování jednotlivců a jak se tyto změny následně šíří mezi lidmi, uvnitř i mezi skupinami. Zkoumáme, jak se postoje a chování u jednotlivce formují a vyvíjejí a jak jejich šíření ovlivňují sociální vlivy, vznik skupin a meziskupinová dynamika v širším společenském kontextu.</p>",
+              "intro": "<p>Náš tým se zaměřuje na dvě základní otázky: jak se mění postoje a chování jednotlivců a jak se tyto změny následně šíří mezi lidmi, uvnitř i mezi skupinami. Zkoumáme, jak se postoje a chování u jednotlivce formují a vyvíjejí a jak jejich šíření ovlivňují sociální vlivy, vznik skupin a dění uvnitř skupin i mezi nimi. Zajímá nás také, jak tyto procesy přispívají k širším jevům, jako jsou segregace nebo polarizace.</p>",
               "is_visible": true,
-              "text": "<p>Propojujeme psychologii, sociologii a studium sociálních vazeb, abychom zkoumali individuální důsledky – jako jsou předsudky, užívání návykových látek nebo pro-environmentální chování – a skupinové dopady, včetně polarizace, konfliktů a širších společenských změn. Využíváme různé metody, včetně longitudinální síťové analýzy, počítačového modelování, experimentů a terénních intervencí, abychom porozuměli tomu, jak se osobní a kolektivní vzorce chování vyvíjejí v čase.</p><p>BIG lab je součástí Institutu pro psychologický výzkum (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) na Fakultě sociálních studií Masarykovy univerzity.</p>",
+              "text": "<p>Propojujeme psychologii, sociologii a výzkum sociálních sítí, tedy sítí vztahů mezi lidmi. Zkoumáme dopady na jednotlivce, jako jsou předsudky, užívání návykových látek nebo pro-environmentální chování, a skupinové dopady, jako jsou segregace, polarizace a konflikty. Využíváme různé metody, včetně longitudinální síťové analýzy, počítačového modelování, experimentů a terénních intervencí, abychom porozuměli tomu, jak se osobní a kolektivní vzorce chování vzájemně propojují a vyvíjejí v čase.</p><p>BIG lab je součástí Institutu pro psychologický výzkum (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) na Fakultě sociálních studií Masarykovy univerzity.</p>",
               "theme": "paper",
               "anchor": "about",
               "background_image": null,
@@ -1674,10 +1579,6 @@
               "projects_heading": null,
               "selected_projects": [],
               "projects_limit": 2,
-              "show_publications": false,
-              "publications_heading": null,
-              "selected_publications": [],
-              "publications_limit": 2,
               "theme": "paper",
               "anchor": "news",
               "background_image": null,
@@ -1685,71 +1586,6 @@
               "background_overlay": "medium"
             },
             "id": "3eac4783-6177-56f3-beff-7232870f2b2e"
-          },
-          {
-            "type": "research",
-            "value": {
-              "title": "Výzkum",
-              "intro": "",
-              "is_visible": true,
-              "link_label": "",
-              "selected_areas": [],
-              "limit": 5,
-              "show_images": true,
-              "theme": "paper",
-              "anchor": "research",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "45ab4a8e-3f82-58cc-8923-cb50100fa8b6"
-          },
-          {
-            "type": "publications",
-            "value": {
-              "title": null,
-              "intro": "",
-              "is_visible": true,
-              "homepage_limit": 3,
-              "theme": "paper",
-              "anchor": "publications",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "47c020b1-6ca2-53d0-b154-639687b6a2a3"
-          },
-          {
-            "type": "collaborations",
-            "value": {
-              "title": "Probíhající a minulé spolupráce",
-              "intro": "",
-              "is_visible": true,
-              "theme": "paper",
-              "anchor": "collaborations",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "96c8d18b-b053-5bd4-b8f4-202fc03cad16"
-          },
-          {
-            "type": "callout",
-            "value": {
-              "title": "Chtěli byste s námi spolupracovat?",
-              "intro": "",
-              "is_visible": true,
-              "text": "",
-              "button_label": "Kontakt",
-              "button_page": 67,
-              "button_url": null,
-              "theme": "coral",
-              "anchor": "collaborate",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "5b8e7085-2eed-5529-8838-59cc68d65fa2"
           },
           {
             "type": "featured_project",
@@ -1857,7 +1693,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Tibor Žingora, Ph.D. je sociální psycholog, který se zabývá tím, jak postoje a chování vznikají, vyvíjejí a šíří mezi lidmi. Zkoumá, jak se změny utvářené prostředím, vztahy a zkušenostmi promítají do širších jevů, jako je polarizace společnosti, šíření předsudků nebo přijímání chování podporujícího zdraví a ochranu životního prostředí. Ve své práci propojuje psychologii, sociologii a síťovou vědu a využívá strukturní modelování, longitudinální analýzu sociálních sítí a modelování založené na agentech. Před založením BIG Labu působil na Oxfordské univerzitě, Univerzitě v Groningenu a v Akademii věd ČR.</p>",
+        "intro": "<p>Mgr. Tibor Žingora, Ph.D. je sociální psycholog, který se zabývá tím, jak se postoje a chování utvářejí, vyvíjejí a šíří mezi lidmi. Zkoumá, jak prostředí, vztahy a zkušenosti mění postoje a chování jednotlivců a jak se lidé navzájem ovlivňují. Zajímá ho také, jak tyto procesy přispívají ke změnám předsudků či chování v oblasti zdraví a ochrany životního prostředí a jak souvisejí se širšími jevy, jako jsou segregace a polarizace. Ve své práci propojuje psychologii, sociologii a síťovou vědu a využívá strukturní modelování, longitudinální analýzu sociálních sítí a modelování založené na agentech. Před založením BIG Labu působil jako postdoktorand na Oxfordské univerzitě, jako postdoktorand v rámci programu Marie Skłodowska-Curie na Univerzitě v Groningenu a jako postdoktorand na Akademii věd ČR.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -1893,7 +1729,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p>Utku Caybas, Ph.D. je postdoc výzkumníkem v BIG Labu. Jeho výzkum se zaměřuje na vrstevnické vztahy ve škole, včetně jejich interakcí, vztahů, skupinových procesů a na jejich roli při utváření motivačních přesvědčení žáků (např. sebeúčinnost, zájem) v STEM oborech. K studiu těchto procesů využívá různé metodologické přístupy, včetně longitudinální síťové analýzy a smíšených výzkumných designů. Utku získal doktorát v oboru pedagogické psychologie a vzdělávacích technologií na Michiganské univerzitě.</p>",
+            "value": "<p>Utku Caybas, Ph.D. je postdoktorandským výzkumníkem v BIG Labu. Jeho výzkum se zaměřuje na vrstevnické vztahy ve školním prostředí, včetně vzájemných interakcí a skupinových procesů a na jejich roli při utváření motivace žáků v přírodovědných, technických a matematických oborech (STEM), například jejich přesvědčení o vlastních schopnostech a zájmu o tyto obory. K studiu těchto procesů využívá různé metodologické přístupy, včetně longitudinální síťové analýzy a smíšených výzkumných designů kombinujících kvalitativní a kvantitativní metody. Utku získal doktorát v oboru pedagogické psychologie a vzdělávacích technologií na Michiganské univerzitě.</p>",
             "id": "c320050d-863a-5a95-96ce-7db493401eba"
           }
         ],
@@ -1927,7 +1763,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Zhe Dong, Ph.D. je postdoktorandskou výzkumnicí zabývající se segregací v přátelských vztazích, vedením mladých lidí a sociálními sítěmi. Pomocí analýzy sociálních sítí a strukturního modelování zkoumá příčiny a důsledky segregace v přátelských vztazích u dospívajících. V roce 2026 získala na Univerzitě v Groningenu doktorát zaměřený na pozitivní a negativní vedení v dětství.</p>",
+        "intro": "<p>Zhe Dong, Ph.D. je postdoktorandskou výzkumnicí zabývající se segregací v přátelských vztazích, vůdčími rolemi ve vrstevnických skupinách a sociálními sítěmi. Pomocí analýzy sociálních sítí a strukturního modelování zkoumá příčiny a důsledky segregace v přátelských vztazích u dospívajících. V roce 2026 získala doktorát na Univerzitě v Groningenu, kde zkoumala pozitivní a negativní podoby vůdčích rolí v dětských skupinách.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -1953,8 +1789,8 @@
       "model": "home.personpage",
       "id": 41,
       "fields": {
-        "title": "Mgr. Michaela Kryštofová",
-        "draft_title": "Mgr. Michaela Kryštofová",
+        "title": "Michaela Kryštofová",
+        "draft_title": "Michaela Kryštofová",
         "slug": "michaela-krystofova",
         "show_in_menus": false,
         "seo_title": "",
@@ -1963,7 +1799,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p><a href=\"https://www.muni.cz/lide/520266-michaela-krystofova\">Mgr. Michaela Kryštofová</a> je doktorskou studentkou, jejíž výzkum se zaměřuje na skupinové procesy v dospívání a na to, jak vrstevnické vztahy utvářejí identitu, postoje a chování mladých lidí, zejména v kontextu školní třídy. Ve své práci se snaží o propojování kvalitativní a kvantitativní metodologie a uplatňování moderních metod, jako je longitudinální analýza sociálních sítí a modelování založené na agentech. Mimo akademické prostředí je vášnivou čtenářkou, nadšenou domácí pekařkou a oddanou majitelkou psa.</p>",
+            "value": "<p><a href=\"https://www.muni.cz/lide/520266-michaela-krystofova\">Mgr. Michaela Kryštofová</a> je doktorskou studentkou, jejíž výzkum se zaměřuje na skupinové procesy v dospívání a na to, jak vrstevnické vztahy utvářejí identitu, postoje a chování mladých lidí, zejména v kontextu školní třídy. Ve své práci propojuje kvalitativní a kvantitativní přístupy a využívá moderních metod, jako je longitudinální analýza sociálních sítí a modelování založené na agentech. Mimo akademické prostředí je vášnivou čtenářkou, nadšenou domácí pekařkou a oddanou majitelkou psa.</p>",
             "id": "d6992123-7648-5a92-ae82-eeb2ed872bc1"
           }
         ],
@@ -1991,8 +1827,8 @@
       "model": "home.personpage",
       "id": 42,
       "fields": {
-        "title": "Bc. Olesja Nyjherová",
-        "draft_title": "Bc. Olesja Nyjherová",
+        "title": "Olesja Nyjherová",
+        "draft_title": "Olesja Nyjherová",
         "slug": "olesja-nyjherova",
         "show_in_menus": false,
         "seo_title": "",
@@ -2001,7 +1837,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p><a href=\"https://www.muni.cz/lide/548707-olesja-nyjherova\">Bc. Olesja Nyjherová</a> je magisterskou studentkou psychologie na Masarykově univerzitě. Její odborné zájmy zahrnují především psychometriku, statistiku a metodologii výzkumu, ale také vývojovou psychologii. V BIG labu zastává roli manažerky sběru dat, kde uplatňuje svůj smysl pro organizaci, preciznost a plánování. Mimo akademické prostředí se věnuje pečení, pletení a výletům do přírody.</p>",
+            "value": "<p><a href=\"https://www.muni.cz/lide/548707-olesja-nyjherova\">Bc. Olesja Nyjherová</a> je magisterskou studentkou psychologie na Masarykově univerzitě. V BIG labu zastává roli manažerky sběru dat. Mezi její hlavní úkoly patří komunikace se školami, studenty a rodiči, ale taky vytváření smluv, informovaných souhlasů, správa webu a jiná asistence s realizací výzkumných záměrů ostatních členů týmu. Mimo akademické prostředí se věnuje pečení, pletení a výletům do přírody.</p>",
             "id": "98073223-b7e2-5165-b482-f40eed178ec2"
           }
         ],
@@ -2035,7 +1871,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Ching-Ting Ang, MSc, je doktorskou studentkou, jejíž výzkum se zaměřuje na vrstevnické skupiny v dospívání, včetně jejich strukturálních charakteristik, dopadů na vývoj a souvisejících sociálních procesů. V roce 2025 absolvovala společný magisterský program Erasmus Mundus Global MINDs v sociální a kulturní psychologii.</p>",
+        "intro": "<p>Ching-Ting Ang, MSc, je doktorskou studentkou, jejíž výzkum se zaměřuje na vrstevnické skupiny v dospívání, jejich strukturu, vliv na vývoj dospívajících a sociální procesy, které je utvářejí. V roce 2025 absolvovala společný magisterský program Erasmus Mundus Global MINDs v sociální a kulturní psychologii, který uskutečňují SWPS University, Univerzita v Oslu a Univerzita v Limericku.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -2174,7 +2010,8 @@
         "cover_image": {
           "ref": "wagtailimages.image",
           "id": 9
-        }
+        },
+        "newsletter_category": "general"
       },
       "parent": 44,
       "locale": "cs",
@@ -2196,7 +2033,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-05-02",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 44,
       "locale": "cs",
@@ -2218,7 +2056,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-09-01",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 44,
       "locale": "cs",
@@ -2243,7 +2082,8 @@
         "cover_image": {
           "ref": "wagtailimages.image",
           "id": 17
-        }
+        },
+        "newsletter_category": "general"
       },
       "parent": 44,
       "locale": "cs",
@@ -2275,7 +2115,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-09-01",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 44,
       "locale": "cs",
@@ -2297,7 +2138,8 @@
         "after_body": [],
         "sections": [],
         "date": "2026-09-24",
-        "cover_image": null
+        "cover_image": null,
+        "newsletter_category": "general"
       },
       "parent": 44,
       "locale": "cs",
@@ -2314,37 +2156,16 @@
         "show_in_menus": true,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Pět propojených oblastí rámuje náš výzkum individuální změny a sociálního šíření.</p>",
-        "body": [
-          {
-            "type": "text",
-            "value": "<p>Propojujeme individuální zkušenost, mezilidský vliv a skupinové vzorce prostřednictvím experimentů, longitudinálních síťových dat a počítačových modelů.</p>",
-            "id": "f2696502-6a06-45de-b8d9-6c80653776a1"
-          }
-        ],
+        "intro": "<p>Náš výzkum propojuje šest oblastí zaměřených na to, jak se postoje a chování mění a šíří mezi lidmi.</p>",
+        "body": [],
         "after_body": [],
         "sections": [
-          {
-            "type": "child_sections",
-            "value": {
-              "title": null,
-              "intro": "",
-              "is_visible": true,
-              "theme": "paper",
-              "anchor": "research-areas",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "b26ec627-6dc1-5e2b-8a17-6089a79ef6bf"
-          },
           {
             "type": "publications",
             "value": {
               "title": null,
               "intro": "",
               "is_visible": true,
-              "homepage_limit": 3,
               "theme": "paper",
               "anchor": "publications",
               "background_image": null,
@@ -2367,38 +2188,6 @@
               "background_overlay": "medium"
             },
             "id": "92a84a45-1309-5594-b147-bbc6fae74ecb"
-          },
-          {
-            "type": "collaborations",
-            "value": {
-              "title": "Probíhající a minulé spolupráce",
-              "intro": "",
-              "is_visible": true,
-              "theme": "paper",
-              "anchor": "collaborations",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "96c8d18b-b053-5bd4-b8f4-202fc03cad16"
-          },
-          {
-            "type": "callout",
-            "value": {
-              "title": "Chtěli byste s námi spolupracovat?",
-              "intro": "",
-              "is_visible": true,
-              "text": "",
-              "button_label": "Kontakt",
-              "button_page": 67,
-              "button_url": null,
-              "theme": "paper",
-              "anchor": "collaborate",
-              "background_image": null,
-              "background_position": "center",
-              "background_overlay": "medium"
-            },
-            "id": "5b8e7085-2eed-5529-8838-59cc68d65fa2"
           }
         ]
       },
@@ -2417,7 +2206,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Vývoj a šíření postojů a chování je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "intro": "<p>Zajímá nás, jak se postoje a chování lidí formují a jak se šíří sociálním prostředím. Neomezujeme se na změny u jednotlivců. Sledujeme, jak se postoje a chování, například předsudky, užívání návykových látek nebo proenvironmentální jednání, rozšiřují mezi lidmi a jak se v tomto procesu liší různé typy chování. Snažíme se pochopit, proč některé intervence nefungují nebo mají dokonce opačný efekt, a využít tyto poznatky k tomu, aby podpora pozitivního chování byla účinnější.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -2433,30 +2222,6 @@
     },
     {
       "model": "home.contentpage",
-      "id": 33,
-      "fields": {
-        "title": "Sociální vliv",
-        "draft_title": "Sociální vliv",
-        "slug": "social-influence",
-        "show_in_menus": false,
-        "seo_title": "",
-        "search_description": "",
-        "intro": "<p>Sociální vliv je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
-        "body": [],
-        "after_body": [],
-        "sections": [],
-        "cover_image": {
-          "ref": "wagtailimages.image",
-          "id": 8
-        }
-      },
-      "parent": 31,
-      "locale": "cs",
-      "translation_key": "d5f864a4-1024-4bc6-af90-052e69d11a43",
-      "live": true
-    },
-    {
-      "model": "home.contentpage",
       "id": 34,
       "fields": {
         "title": "Vnitroskupinová a meziskupinová dynamika",
@@ -2465,7 +2230,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Vnitroskupinová a meziskupinová dynamika je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "intro": "<p>Lidé přirozeně vytvářejí skupiny a my zkoumáme, jak toto uspořádání ovlivňuje to, jak lidé vnímají a hodnotí ostatní. Zajímají nás procesy, které posilují soudržnost uvnitř skupin, například sdílené normy nebo vliv lídrů. Stejně tak se věnujeme procesům, které mohou zhoršovat vztahy mezi skupinami, jako je soupeření, odmítání druhých nebo polarizace. Chceme zjistit, kdy se tyto procesy zesilují a kdy naopak slábnou. Poznatky o tom, jak skupiny fungují, pak využíváme pro návrh intervencí, které podporují pozitivní dynamiku uvnitř skupin, aniž by vyvolávaly napětí mezi nimi.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -2481,6 +2246,54 @@
     },
     {
       "model": "home.contentpage",
+      "id": 36,
+      "fields": {
+        "title": "Sociální sítě",
+        "draft_title": "Sociální sítě",
+        "slug": "social-networks",
+        "show_in_menus": false,
+        "seo_title": "",
+        "search_description": "",
+        "intro": "<p>Vztahy mezi lidmi chápeme jako sítě, kterými se postoje a chování šíří. Pomocí pokročilých statistických metod analyzujeme, jak se vztahy vytvářejí a mění v čase a jak tyto změny souvisejí s tím, co si lidé myslí a jak se chovají. Díky tomu můžeme odlišit, zda jsou si lidé podobní proto, že se navzájem ovlivňují, nebo proto, že si vybírají podobné přátele. Analýzy doplňujeme počítačovými simulacemi, které nám umožňují zkoumat, co by se stalo za různých podmínek, a odhadovat dopady intervencí dříve, než je vyzkoušíme. Součástí naší práce je i vývoj nových metod, které do analýzy sociálních sítí zahrnují také vliv skupin.</p>",
+        "body": [],
+        "after_body": [],
+        "sections": [],
+        "cover_image": {
+          "ref": "wagtailimages.image",
+          "id": 6
+        }
+      },
+      "parent": 31,
+      "locale": "cs",
+      "translation_key": "cf277618-b7ee-4c46-b3d3-621111e5067b",
+      "live": true
+    },
+    {
+      "model": "home.contentpage",
+      "id": 33,
+      "fields": {
+        "title": "Sociální vliv",
+        "draft_title": "Sociální vliv",
+        "slug": "social-influence",
+        "show_in_menus": false,
+        "seo_title": "",
+        "search_description": "",
+        "intro": "<p>Zabýváme se tím, jak lidé ovlivňují jeden druhého. Vliv se přitom neomezuje na naše nejbližší. Působí také nepřímo přes známé a prostřednictvím celých skupin, ke kterým lidé patří nebo se vůči nim vymezují. Zkoumáme, kdo má ve skupinách velký vliv, jak se vliv liší podle typu skupiny a jak se podle kontextu mění jeho síla i směr. Chceme pochopit, kdy vliv vede k pozitivním změnám a kdy naopak podporuje rizikové chování nebo prohlubuje rozdíly mezi skupinami. Tyto poznatky mají praktický význam, protože ukazují, jak lze vliv využít ve prospěch společnosti.</p>",
+        "body": [],
+        "after_body": [],
+        "sections": [],
+        "cover_image": {
+          "ref": "wagtailimages.image",
+          "id": 8
+        }
+      },
+      "parent": 31,
+      "locale": "cs",
+      "translation_key": "d5f864a4-1024-4bc6-af90-052e69d11a43",
+      "live": true
+    },
+    {
+      "model": "home.contentpage",
       "id": 35,
       "fields": {
         "title": "Segregace, předsudky a meziskupinové vztahy",
@@ -2489,7 +2302,7 @@
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Segregace, předsudky a meziskupinové vztahy je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "intro": "<p>Rozdělení lidí do skupin podle pohlaví, etnicity, socioekonomického zázemí nebo jen podle osobních preferencí se objevuje téměř v celé společnosti. Zkoumáme, jaké má toto rozdělení psychologické a sociální důsledky, zejména pro předsudky a vztahy mezi různými skupinami. Segregaci nevnímáme jen jako problém, ale jako jev, kterému je třeba porozumět a který lze za určitých podmínek i strategicky využít. Naším cílem je přispět k vývoji intervencí, které snižují předsudky a podporují pozitivní meziskupinové vztahy a při tom zohledňují realitu naší společnosti.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
@@ -2505,26 +2318,23 @@
     },
     {
       "model": "home.contentpage",
-      "id": 36,
+      "id": 73,
       "fields": {
-        "title": "Sociální sítě",
-        "draft_title": "Sociální sítě",
-        "slug": "social-networks",
+        "title": "Školní prostředí",
+        "draft_title": "Školní prostředí",
+        "slug": "school-environment",
         "show_in_menus": false,
         "seo_title": "",
         "search_description": "",
-        "intro": "<p>Sociální sítě je jednou z pěti propojených výzkumných oblastí BIG Labu.</p>",
+        "intro": "<p>Školu považujeme za klíčový kontext, v němž se utvářejí vztahy, postoje a chování dospívajících. Zajímá nás, jak uspořádání školního prostředí, například složení tříd a ročníků, míra rozdělení studentů do skupin nebo vztahy mezi těmito skupinami, ovlivňuje to, co si studenti myslí a jak se chovají. Výzkum proto probíhá přímo ve školách, včetně různých typů středních škol a škol, které bývají pro výzkum hůře dostupné. Díky tomu můžeme sledovat, jak se procesy mezi vrstevníky liší podle školního kontextu a v jakých podmínkách fungují. Poznatky využíváme k návrhu školních intervencí, které berou ohled na skutečné dění ve třídách a spolupracují se samotnými školami.</p>",
         "body": [],
         "after_body": [],
         "sections": [],
-        "cover_image": {
-          "ref": "wagtailimages.image",
-          "id": 6
-        }
+        "cover_image": null
       },
       "parent": 31,
       "locale": "cs",
-      "translation_key": "cf277618-b7ee-4c46-b3d3-621111e5067b",
+      "translation_key": "0855c2db-a7a6-5704-8181-b696f94c86ca",
       "live": true
     },
     {
@@ -2541,7 +2351,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se adolescenti sdružují do skupin a jakou roli tyto skupiny hrají při šíření postojů a chování mezi vrstevníky.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab), působící pod Masarykovou univerzitou v Brně.</p>",
+            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>",
             "id": "081926f6-3b7e-5902-8225-6fc6ec684c00"
           },
           {
@@ -2619,7 +2429,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se adolescenti sdružují do skupin a jakou roli tyto skupiny hrají při šíření postojů a chování mezi vrstevníky.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab), působící pod Masarykovou univerzitou v Brně.</p>",
+            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>",
             "id": "68397736-eda6-5bfd-b7c2-9e22419a4eb5"
           },
           {
@@ -2629,7 +2439,7 @@
           },
           {
             "type": "text",
-            "value": "<p>Střední škola je pro adolescenty klíčové období. Právě ve škole se formují postoje a chování, které ovlivňují budoucnost samotných studentů i celé společnosti, a velkou roli v tom hrají vrstevníci. Studenti se navíc přirozeně sdružují do skupin podle toho, co mají společného. Chceme zjistit, kdy a jak se skupiny podílejí na šíření negativního i pozitivního chování. Spolupráce se školami nám pomáhá lépe předcházet negativnímu chování a podporovat to pozitivní.</p>",
+            "value": "<p>Období studia na střední škole je důležitou etapou v životě dospívajících. Mladí lidé si vytvářejí vlastní názory, navazují přátelství a hledají své místo mezi vrstevníky. Studenti se přirozeně sdružují do skupin podle toho, co mají společného. I v rámci jedné školy tak mohou vznikat skupiny, jejichž členové se stýkají převážně mezi sebou a s ostatními mají jen málo kontaktu.</p><p>Chceme lépe porozumět tomu, zda a jak toto rozdělení souvisí s vývojem postojů a chování studentů a jejich šířením mezi vrstevníky. Získané poznatky mohou pomoci při přípravě programů na podporu zdraví, dobrých vztahů a prevenci rizikového chování.</p>",
             "id": "0ea4a9fb-74b6-5177-9fe1-75aca8184734"
           }
         ],
@@ -2689,17 +2499,17 @@
         "body": [
           {
             "type": "text",
-            "value": "<p>PARTA je několikaletý výzkumný projekt, jehož cílem je porozumět tomu, jak se adolescenti sdružují do skupin a roli těchto skupin při šíření postojů a vzorců chování mezi vrstevníky.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab), působící pod Masarykovou univerzitou v Brně.</p>",
+            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>",
             "id": "7cf556d8-2594-5d3c-8471-b8a2b3e3bcab"
           },
           {
             "type": "heading",
-            "value": "Význam výzkumu na školách",
+            "value": "Proč výzkum probíhá ve školách",
             "id": "b4a24469-7add-511c-a431-94c10b56ed1f"
           },
           {
             "type": "text",
-            "value": "<p>Střední škola je klíčové období v životě adolescenta. Školní prostředí je zásadní pro formování postojů a vzorců chování, které ovlivňují nejen budoucnost samotných adolescentů, ale také budoucnost celé společnosti. Významnou roli v tomto procesu hraje vliv vrstevníků, který vede k šíření postojů a chování v rámci školy. Studenti se navíc přirozeně dělí do skupin podle podobností (např. dle zájmů, vzhledu či pohlaví). Tomuto jevu říkáme vnitroškolní rozdělení a právě jeho vliv na šíření postojů a chování chceme lépe pochopit. Našim cílem je zjistit kdy a jak toto rozdělení způsobuje šíření negativního a pozitivního chování. Spolupráce se školami tak přispívá k tomu, aby bylo možné lépe předcházet šíření negativního, a naopak podporovat rozvoj pozitivního chování na středních školách.</p>",
+            "value": "<p>Období studia na střední škole je důležitou etapou v životě dospívajících. Školní prostředí a vztahy s vrstevníky se podílejí na utváření jejich postojů a chování. Studenti navazují přátelství a vytvářejí skupiny, například na základě společných zájmů či zkušeností. I v rámci jedné školy tak mohou vznikat skupiny, jejichž členové se stýkají převážně mezi sebou a s ostatními mají jen málo kontaktu. V projektu PARTA chceme lépe porozumět tomu, jak tyto skupiny vznikají a zda a jak toto rozdělení uvnitř školy souvisí s vývojem a šířením postojů a chování mezi vrstevníky.</p><p>Naším cílem je zjistit, za jakých podmínek skupiny přispívají k šíření postojů a chování a kdy naopak jejich šíření mezi různými skupinami omezují. Spolupráce se školami tak může přinést poznatky využitelné při prevenci rizikového chování a podpoře zdraví a dobrých vztahů mezi studenty.</p>",
             "id": "3b4e5b87-f989-59f4-b8b7-8d8e347ae2bf"
           },
           {
@@ -2709,7 +2519,7 @@
           },
           {
             "type": "text",
-            "value": "<p>PARTA je dlouhodobý výzkumný projekt, který proběhne na 16 školách v Jihomoravském a Moravskoslezském kraji. Před spuštěním plošného výzkumu však vše nejdříve otestujeme na naší spolupracující pilotní škole.</p><p>Plošný sběr je koncipován jako longitudinální výzkum, který tvoří 4 vlny sběru dat, s odstupem půl roku. Jedno měření potrvá přibližně jednu vyučovací hodinu. Součástí sběru dat bude také program na podporu pozitivního chování, který proběhne mezi druhou a třetí vlnou sběru dat. Účastnit se výzkumu mohou adolescenti starší patnácti let, kteří v období první vlny sběru dat budou studovat první či druhý ročník SŠ.</p><p>Kde v časové ose výzkumu se nacházíme právě teď si můžete ověřit zde</p>",
+            "value": "<p>PARTA je dlouhodobý výzkumný projekt, který proběhne na 16 školách v Jihomoravském a Moravskoslezském kraji. Před spuštěním plošného výzkumu nejprve ověříme jeho průběh na naší spolupracující pilotní škole.</p><p>Do zapojených škol se vrátíme celkem čtyřikrát, vždy přibližně po půl roce. Budeme sledovat stejné studenty, abychom mohli zachytit, jak se jejich vztahy, postoje a chování vyvíjejí v čase. Jedno měření potrvá přibližně jednu vyučovací hodinu.</p><p>Mezi druhým a třetím měřením plánujeme také program pro studenty zaměřený na podporu pozitivního chování. Časový rozsah a organizační podmínky programu upřesníme školám předem.</p><p>Výzkumu se mohou účastnit studenti starší patnácti let, kteří budou v době prvního měření navštěvovat první nebo druhý ročník střední školy.</p><p>Aktuální fázi projektu a plán dalších kroků najdete v časové ose.</p>",
             "id": "24c3dfcc-30af-546c-83d8-c765d3cdbd9d"
           },
           {
@@ -2728,17 +2538,17 @@
           },
           {
             "type": "text",
-            "value": "<p>Chápeme, že účast školy ve výzkumu může být časově i organizačně náročná. Účastnícím se školám proto nabízíme několik benefitů.</p>",
+            "value": "<p>Chápeme, že účast školy ve výzkumu může být časově i organizačně náročná. Zapojeným školám proto nabízíme:</p>",
             "id": "340a4ad7-8080-5351-92c5-96e15bd6c0ca"
           },
           {
             "type": "text",
-            "value": "<ul><li>Finanční odměna. Kompenzace nákladů a odměna za účast ve výzkumu.</li><li>Program pro studenty zaměřený na podporu pozitivního chování (například prevence kouření).</li><li>Podpora. Na celém procesu se domlouváme s časovým předstihem. V přípravné fázi i po celou dobu trvání výzkumu jsme školám k dispozici a rádi zodpovíme jakékoliv dotazy.</li><li>Vzdělávání. Workshop pro zaměstnance školy na téma šíření postojů a vzorců chování. Kromě teoretických informací probereme také výsledky výzkumu a jejich implikace.</li></ul>",
+            "value": "<ul><li>Finanční odměna. Kompenzace nákladů a odměna za účast ve výzkumu.</li><li>Program pro studenty zaměřený na podporu pozitivního chování.</li><li>Organizační podporu. Jednotlivé kroky a termíny domlouváme se školou s dostatečným předstihem. V přípravné fázi i po celou dobu výzkumu jsme školám k dispozici a rádi zodpovíme jakékoliv dotazy.</li><li>Vzdělávání. Workshop pro zaměstnance školy na téma šíření postojů a vzorců chování. Kromě teoretických informací probereme také výsledky výzkumu a jejich možné využití ve školní praxi.</li></ul>",
             "id": "b2e6f9cc-c24f-583c-b82b-4dd5982f7f2f"
           },
           {
             "type": "heading",
-            "value": "Máte zájem se jako škola zúčastnit tohoto výzkumného projektu?",
+            "value": "Máte zájem zapojit svou školu?",
             "id": "513d637c-7847-5269-a6ef-c08bbc41d9b7"
           },
           {
@@ -2748,12 +2558,12 @@
           },
           {
             "type": "text",
-            "value": "<ul><li>alespoň jeden tříletý program</li><li>alespoň tři třídy v každém ročníku</li><li>primární jazyk čeština</li></ul>",
+            "value": "<ul><li>alespoň jeden tříletý program</li><li>alespoň tři třídy v každém ročníku</li><li>výuka probíhá v českém jazyce</li></ul>",
             "id": "929c0bc2-8699-5918-a028-9914af2c5aa9"
           },
           {
             "type": "text",
-            "value": "<p>Pokud máte zájem s námi spolupracovat, ozvěte se nám!</p>",
+            "value": "<p>Pokud máte zájem o spolupráci nebo se chcete dozvědět více, ozvěte se nám. Rádi s vámi probereme možnosti zapojení a zodpovíme vaše otázky.</p>",
             "id": "748d03d5-2271-5c0a-8dca-d8581c98cd9c"
           },
           {
@@ -2789,7 +2599,7 @@
         "body": [
           {
             "type": "text",
-            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se adolescenti sdružují do skupin a jakou roli tyto skupiny hrají při šíření postojů a chování mezi vrstevníky.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab), působící pod Masarykovou univerzitou v Brně.</p>",
+            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>",
             "id": "0030fc8f-bc5c-5010-8529-20d0c14fd081"
           },
           {
@@ -2799,7 +2609,7 @@
           },
           {
             "type": "text",
-            "value": "<p>Střední škola je pro adolescenty klíčové období. Právě ve škole se formují postoje a chování, které ovlivňují budoucnost samotných studentů i celé společnosti, a velkou roli v tom hrají vrstevníci. Studenti se navíc přirozeně sdružují do skupin podle toho, co mají společného. Chceme zjistit, kdy a jak se skupiny podílejí na šíření negativního i pozitivního chování. Spolupráce se školami nám pomáhá lépe předcházet negativnímu chování a podporovat to pozitivní.</p>",
+            "value": "<p>Období studia na střední škole je důležitou etapou v životě dospívajících. Mladí lidé si vytvářejí vlastní názory, navazují přátelství a hledají své místo mezi vrstevníky. Studenti se přirozeně sdružují do skupin podle toho, co mají společného. I v rámci jedné školy tak mohou vznikat skupiny, jejichž členové se stýkají převážně mezi sebou a s ostatními mají jen málo kontaktu.</p><p>Chceme lépe porozumět tomu, zda a jak toto rozdělení souvisí s vývojem postojů a chování studentů a jejich šířením mezi vrstevníky. Získané poznatky mohou pomoci při přípravě programů na podporu zdraví, dobrých vztahů a prevenci rizikového chování.</p>",
             "id": "0fdc8cd9-8ffd-5d4a-808d-99c7eacce8af"
           },
           {
@@ -2809,7 +2619,7 @@
           },
           {
             "type": "text",
-            "value": "<p>PARTA je dlouhodobý výzkumný projekt, který proběhne na 16 školách v Jihomoravském a Moravskoslezském kraji. Před spuštěním plošného výzkumu však vše nejdříve otestujeme na naší spolupracující pilotní škole. Všechny části výzkumu budou probíhat na půdě školy, v čase běžného vyučování.</p><p>Na pilotní škole se odehrají tři různé fáze výzkumu:</p>",
+            "value": "<p>PARTA je dlouhodobý výzkumný projekt, který proběhne na 16 školách v Jihomoravském a Moravskoslezském kraji. Před spuštěním plošného výzkumu však vše nejdříve otestujeme na naší spolupracující pilotní škole. Všechny části výzkumu budou probíhat na půdě školy, v čase běžného vyučování.</p><h3>Pilotní výzkum</h3><p>Na pilotní škole se odehrají tři různé fáze výzkumu:</p>",
             "id": "76c006f9-f4fe-567c-a03d-d5cc730a365a"
           },
           {
@@ -2819,7 +2629,7 @@
           },
           {
             "type": "text",
-            "value": "<p>Plošný sběr je koncipován jako longitudinální výzkum, který tvoří 4 vlny sběru dat, s odstupem půl roku. Jedno měření potrvá přibližně jednu vyučovací hodinu. Součástí sběru dat bude také program na podporu pozitivního chování, který proběhne mezi druhou a třetí vlnou sběru dat. První vlna je naplánovaná na podzim 2027.</p><p>Kde v časové ose výzkumu se nacházíme právě teď si můžete ověřit zde</p>",
+            "value": "<h3>Výzkum na dalších zapojených školách</h3><p>Na dalších školách plánujeme čtyři měření s odstupem přibližně půl roku. Budeme sledovat stejné studenty, abychom mohli zachytit, jak se jejich vztahy, postoje a chování vyvíjejí v čase. Jedno měření potrvá přibližně jednu vyučovací hodinu.</p><p>Mezi druhým a třetím měřením plánujeme také program pro studenty zaměřený na podporu pozitivního chování. Podrobnosti o jeho průběhu a časové náročnosti rodičům a studentům poskytneme předem. První měření plánujeme na podzim 2027.</p><p>Aktuální fázi projektu a plán dalších kroků najdete v časové ose.</p>",
             "id": "99489748-63d2-5ea9-a02a-30b40fae2b72"
           },
           {
@@ -2838,7 +2648,7 @@
           },
           {
             "type": "text",
-            "value": "<p>Účastnit se výzkumu mohou pouze studenti zapojených škol ve věku alespoň 15 let. Dále je ve všech fázích pilotního výzkumu a plošného sběru k účasti nezletilého nutný i souhlas zákonného zástupce. Pokud s námi Vaše škola spolupracuje, dříve nebo později budete osloveni s dalšími informacemi a s možností do výzkumu se přihlásit. Pokud máte přesto nějaké otázky, kontaktujte nás</p>",
+            "value": "<p>Účastnit se výzkumu mohou pouze studenti zapojených škol ve věku alespoň 15 let. Účast je dobrovolná.</p><p>Před každou částí výzkumu dostanou studenti a jejich rodiče podrobné informace o jejím průběhu a podmínkách účasti, včetně potřebných souhlasů a způsobu nakládání s údaji.</p><p>Pokud s námi škola vašeho dítěte spolupracuje, obdržíte informace o možnosti zapojení prostřednictvím školy. Máte-li jakékoli otázky, rádi je zodpovíme.</p>",
             "id": "47e20cf5-619f-50ca-935a-820f351009d5"
           },
           {
@@ -2874,17 +2684,17 @@
         "body": [
           {
             "type": "text",
-            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se adolescenti sdružují do skupin a jakou roli tyto skupiny hrají při šíření postojů a chování mezi vrstevníky.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab), působící pod Masarykovou univerzitou v Brně.</p>",
+            "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak ve školách vznikají přátelství a party, jak se vyvíjejí názory a chování studentů a jakou roli v tom hrají vztahy s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>",
             "id": "83a7ed75-5930-5dc0-816c-46de1c157417"
           },
           {
             "type": "heading",
-            "value": "Význam výzkumu na školách",
+            "value": "Co nás zajímá a proč",
             "id": "3c0e883e-abfa-5157-bd33-c3f656b91235"
           },
           {
             "type": "text",
-            "value": "<p>Střední škola je pro adolescenty klíčové období. Právě ve škole se formují postoje a chování, které ovlivňují budoucnost samotných studentů i celé společnosti, a velkou roli v tom hrají vrstevníci. Studenti se navíc přirozeně sdružují do skupin podle toho, co mají společného. Chceme zjistit, kdy a jak se skupiny podílejí na šíření negativního i pozitivního chování. Spolupráce se školami nám pomáhá lépe předcházet negativnímu chování a podporovat to pozitivní.</p>",
+            "value": "<p>Každý má vlastní názory, zájmy a zkušenosti. Zároveň se ve škole potkáváme s lidmi, se kterými máme něco společného, i s těmi, kteří se od nás liší. Vznikají přátelství a party — některé se mezi sebou hodně propojují, jiné zůstávají spíše oddělené.</p><p>Zajímá nás, jak tyto vztahy vznikají a mění se, co přispívá k tomu, že si lidé v něčem rozumějí a v něčem se liší, a zda a jak se mezi nimi šíří nové názory nebo způsoby chování. Chceme také pochopit, jak studenti sami přispívají k dění ve svých skupinách a ve třídě.</p><p>Vaše zkušenosti nám pomohou lépe porozumět životu ve škole. Získané poznatky mohou přispět k přípravě programů na podporu studentů a dobrých vztahů mezi nimi.</p>",
             "id": "533eef28-2603-5178-b097-d7c6233a2cd3"
           },
           {
@@ -2894,7 +2704,7 @@
           },
           {
             "type": "text",
-            "value": "<p>Všechny části výzkumu probíhají na půdě školy v čase běžného vyučování. Jedno měření potrvá přibližně jednu vyučovací hodinu. Celá třída tedy zmešká část výuky, která však bude školou omluvena. Podle fáze výzkumu půjde o rozhovor, vyplnění dotazníku nebo společný program pro celou třídu. V některých fázích může být dokonce účast opakovaná.</p><p>Výzkumný tým vždy před začátkem jednotlivé fáze navštíví zúčastněnou třídu, sdělí Vám více detailů a zodpoví všechny dotazy.</p>",
+            "value": "<p>Všechny části výzkumu probíhají na půdě školy v čase běžného vyučování. Jedno měření potrvá přibližně jednu vyučovací hodinu. Celá třída tedy zmešká část výuky, která však bude školou omluvena. Podle fáze výzkumu půjde o rozhovor, vyplnění dotazníku nebo společný program pro celou třídu.</p><p>Jedno dotazníkové měření potrvá přibližně jednu vyučovací hodinu. Délku rozhovoru nebo společného programu vám sdělíme předem. Některé části výzkumu se opakují, abychom mohli sledovat, jak se vztahy, názory a zkušenosti studentů mění v čase.</p><p>Výzkumný tým vždy před začátkem jednotlivé fáze navštíví zúčastněnou třídu, vysvětlí, co vás čeká, a zodpoví vaše dotazy.</p>",
             "id": "95593d05-5920-5632-ba54-e9badb7b6149"
           },
           {
@@ -2904,7 +2714,7 @@
           },
           {
             "type": "text",
-            "value": "<p>Účastnit se mohou studenti zapojených škol ve věku alespoň 15 let. U nezletilých je potřeba také souhlas zákonného zástupce. Další informace Vám sdělíme s dostatečným časovým předstihem při návštěvě třídy. Pokud máte přesto nějaké otázky, kontaktujte nás</p>",
+            "value": "<p>Účastnit se mohou studenti zapojených škol ve věku alespoň 15 let.</p><p>Před zapojením se dozvíte, co bude daná část výzkumu obnášet, jak budeme nakládat s vašimi údaji a jaké souhlasy jsou k účasti potřeba. Vaše jednotlivé odpovědi ani údaje o konkrétních studentech nebudeme sdílet se školou ani s rodiči. Mohou se seznámit pouze se souhrnnými výsledky, ze kterých nebude v žádném případě možné poznat odpovědi jednotlivých studentů. Další informace vám sdělíme s dostatečným časovým předstihem při návštěvě třídy.</p><p>Pokud máte jakékoliv otázky, ozvěte se nám. Rádi je zodpovíme.</p>",
             "id": "2fe799f1-f4b1-5a51-b20c-8752be59f181"
           },
           {
@@ -2957,17 +2767,17 @@
                 {
                   "starts_on": "2026-09-01",
                   "period": "Podzim 2026",
-                  "text": "<ul><li>Kvalitativní rozhovory na pilotní škole (první část)</li></ul>"
+                  "text": "<ul><li>Rozhovory se studenty na pilotní škole (první část)</li></ul>"
                 },
                 {
                   "starts_on": "2027-03-01",
                   "period": "Jaro 2027",
-                  "text": "<ul><li>Kvalitativní rozhovory na pilotní škole (druhá část)</li><li>Kognitivní rozhovory na pilotní škole</li><li>Nábor škol do plošného výzkumu</li></ul>"
+                  "text": "<ul><li>Rozhovory se studenty na pilotní škole (druhá část)</li><li>Ověření srozumitelnosti dotazníku se studenty na pilotní škole</li><li>Nábor škol do plošného výzkumu</li></ul>"
                 },
                 {
                   "starts_on": "2027-09-01",
                   "period": "Podzim 2027",
-                  "text": "<ul><li>První vlna plošného výzkumu</li><li>Testování intervenčního programu na pilotní škole</li></ul>"
+                  "text": "<ul><li>První měření na zapojených školách</li><li>Testování intervenčního programu na pilotní škole</li></ul>"
                 },
                 {
                   "starts_on": "2028-03-01",
@@ -2977,7 +2787,7 @@
                 {
                   "starts_on": "2028-09-01",
                   "period": "Podzim 2028",
-                  "text": "<ul><li>Intervenční program v plošném výzkumu</li><li>Třetí vlna plošného výzkumu</li></ul>"
+                  "text": "<ul><li>Program pro studenty na zapojených školách</li><li>Třetí vlna plošného výzkumu</li></ul>"
                 },
                 {
                   "starts_on": "2029-03-01",
@@ -3605,9 +3415,29 @@
         "title": "From Mate to Hate? Prejudice Socialization in Friendship Networks",
         "authors": "Chloe Bracegirdle, Tibor Žingora, Olivia Spiegler",
         "year": 2026,
+        "published_on": "2026-02-23",
         "publication_type": "",
         "journal_or_publisher": "American Psychologist",
-        "doi_or_url": "https://doi.org/10.1037/amp0001662"
+        "doi_or_url": "https://doi.org/10.1037/amp0001662",
+        "research_summary": "Using data from 10 German schools, this study shows that adolescents' prejudice becomes more similar to that of their friends over time. Simulations indicate that this influence changes prejudice only slightly (at most 3% over 9 months) but is strongest among friends with opposing attitudes. Friendships thus tend to moderate prejudice rather than polarize it.",
+        "research_topics": [
+          {
+            "ref": "wagtailcore.page",
+            "id": 9
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 13
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 10
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 74
+          }
+        ]
       }
     },
     {
@@ -3621,9 +3451,38 @@
         "title": "Outgroup Friendships and Social Influence in the Development of Adolescent Attitudes Toward Secondary Outgroups",
         "authors": "Tibor Žingora, Chloe Bracegirdle, Tobias H. Stark, Olivia Spiegler",
         "year": 2026,
+        "published_on": "2026-06-29",
         "publication_type": "",
         "journal_or_publisher": "Journal of Personality and Social Psychology",
-        "doi_or_url": "https://doi.org/10.1037/pspi0000530"
+        "doi_or_url": "https://doi.org/10.1037/pspi0000530",
+        "journal_details": "131(3), 444–462",
+        "research_summary": "Three studies (two empirical studies in the Netherlands and Germany and one simulation) show that friendship with members of one minority group does not improve adolescents' attitudes toward other minority groups. What matters is the attitudes those friends hold, as adolescents' attitudes gradually become more similar to theirs. Friends' influence can therefore make attitudes toward other groups either more positive or more negative.",
+        "research_topics": [
+          {
+            "ref": "wagtailcore.page",
+            "id": 9
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 11
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 13
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 10
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 12
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 74
+          }
+        ]
       }
     },
     {
@@ -3637,9 +3496,29 @@
         "title": "From Mate to Hate? Prejudice Socialization in Friendship Networks",
         "authors": "Chloe Bracegirdle, Tibor Žingora, Olivia Spiegler",
         "year": 2026,
+        "published_on": "2026-02-23",
         "publication_type": "",
         "journal_or_publisher": "American Psychologist",
-        "doi_or_url": "https://doi.org/10.1037/amp0001662"
+        "doi_or_url": "https://doi.org/10.1037/amp0001662",
+        "research_summary": "Studie na datech z 10 německých škol ukazuje, že se předsudky dospívajících postupně přibližují předsudkům jejich přátel. Simulace ukázaly, že tento vliv mění předsudky o málo (nejvýše o 3 % za 9 měsíců), ale je nejsilnější mezi přáteli s opačnými postoji. Přátelství tak předsudky spíše tlumí, než aby je polarizovala.",
+        "research_topics": [
+          {
+            "ref": "wagtailcore.page",
+            "id": 32
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 36
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 33
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 73
+          }
+        ]
       }
     },
     {
@@ -3653,9 +3532,38 @@
         "title": "Outgroup Friendships and Social Influence in the Development of Adolescent Attitudes Toward Secondary Outgroups",
         "authors": "Tibor Žingora, Chloe Bracegirdle, Tobias H. Stark, Olivia Spiegler",
         "year": 2026,
+        "published_on": "2026-06-29",
         "publication_type": "",
         "journal_or_publisher": "Journal of Personality and Social Psychology",
-        "doi_or_url": "https://doi.org/10.1037/pspi0000530"
+        "doi_or_url": "https://doi.org/10.1037/pspi0000530",
+        "journal_details": "131(3), 444–462",
+        "research_summary": "Tři studie (dvě empirické v Nizozemsku a Německu a jedna simulační) ukazují, že přátelství s příslušníky jedné menšiny nezlepšuje postoje dospívajících k dalším menšinám. Důležité je spíš to, jaké postoje tito kamarádi mají, protože postoje dospívajících se jim postupně přibližují. Vliv přátel proto může postoje k dalším skupinám zlepšit, ale i zhoršit.",
+        "research_topics": [
+          {
+            "ref": "wagtailcore.page",
+            "id": 32
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 34
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 36
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 33
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 35
+          },
+          {
+            "ref": "wagtailcore.page",
+            "id": 73
+          }
+        ]
       }
     },
     {
@@ -3811,7 +3719,7 @@
           "locale": "cs"
         },
         "key": "contact_intro",
-        "text": "Pokud u nás chcete podstoupit studentskou stáž, máte zájem o práci výzkumníka, chcete s námi spolupracovat na projektu či máte jakýkoliv jiný dotaz, ozvěte se nám na emailu"
+        "text": "Máte zájem o studentskou stáž, práci v našem týmu nebo výzkumnou spolupráci? Chcete se dozvědět více o našich projektech? Napište nám na"
       }
     },
     {
@@ -3835,7 +3743,7 @@
           "locale": "en"
         },
         "key": "contact_visit",
-        "text": "Visit the lab"
+        "text": "or stop by the Faculty of Social Studies in person"
       }
     },
     {
@@ -3847,7 +3755,7 @@
           "locale": "en"
         },
         "key": "contact_team_intro",
-        "text": "Team contacts"
+        "text": "You can find contact information for individual team members in the section"
       }
     },
     {
@@ -3859,7 +3767,7 @@
           "locale": "cs"
         },
         "key": "contact_visit",
-        "text": "Kde nás najdete"
+        "text": "nebo se za námi zastavte osobně na Fakultu sociálních studií"
       }
     },
     {
@@ -3871,7 +3779,7 @@
           "locale": "cs"
         },
         "key": "contact_team_intro",
-        "text": "Kontakty na členy týmu"
+        "text": "Kontakty na jednotlivé členy týmu najdete v sekci"
       }
     },
     {

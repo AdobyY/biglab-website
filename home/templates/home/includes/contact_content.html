@@ -14,14 +14,14 @@
   {% endif %}
   {% if value.show_address and contact.address %}
     <figure class="contact-visit-panel">
-      <div class="contact-map">{% include 'home/includes/contact_map.html' %}</div>
       <figcaption class="contact-location">
         <div>
-          {% if contact_title != page.title %}<h3 class="contact-panel-title">{% ui 'contact_visit' %}</h3>{% else %}<h2 class="contact-panel-title">{% ui 'contact_visit' %}</h2>{% endif %}
-          <address>{{ contact.address|linebreaksbr }}</address>
+          <p class="contact-visit-intro">{% ui 'contact_visit' %}</p>
+          <address>{{ contact.address|localized_address:page.locale.language_code|linebreaksbr }}</address>
         </div>
         <a class="contact-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination={{ contact.address|urlencode }}">{% ui 'get_directions' %}</a>
       </figcaption>
+      <div class="contact-map">{% include 'home/includes/contact_map.html' %}</div>
     </figure>
   {% endif %}
   {% if value.show_people_link and people_index or value.show_social_links and contact.social_links %}
@@ -29,7 +29,7 @@
       {% if value.show_people_link and people_index %}
         <div class="contact-connections">
           {% if not value.text %}<p>{% ui 'contact_team_intro' %}</p>{% endif %}
-          <a class="contact-team-link" href="{{ people_index.url }}">{% ui 'contact_team' %}</a>
+          <a class="button contact-team-link" href="{{ people_index.url }}">{% ui 'contact_team' %}</a>
         </div>
       {% endif %}
       {% if value.show_social_links and contact.social_links %}

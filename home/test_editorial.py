@@ -115,7 +115,7 @@ class EditorialTests(TestCase):
 
     def test_full_list_blocks_share_editorial_controls(self):
         blocks = dict(HOME_SECTION_BLOCKS)
-        for name in ("publications", "collaborations", "project_list", "child_sections", "news_list", "financing", "contact"):
+        for name in ("publications", "project_list", "child_sections", "news_list", "financing", "contact"):
             block = blocks[name]
             self.assertTrue({"title", "intro", "theme", "is_visible", "background_image", "background_position", "background_overlay"}.issubset(block.child_blocks))
             self.assertEqual(block.meta.template, f"home/sections/{name}.html")
@@ -168,7 +168,7 @@ class EditorialTests(TestCase):
         expected = {
             self.people: ["people"], self.news: ["news_list"],
             self.projects: ["project_list", "project_list"],
-            self.science: ["child_sections", "publications", "collaborations"],
+            self.science: ["child_sections", "publications"],
             project: ["child_sections"],
         }
         for page, block_types in expected.items():
@@ -262,7 +262,7 @@ class EditorialTests(TestCase):
         expected = {
             self.people: ["people"], self.news: ["news_list"],
             self.projects: ["project_list", "project_list"],
-            self.science: ["child_sections", "publications", "collaborations"],
+            self.science: ["publications"],
             project: ["child_sections"],
         }
         for page, block_types in expected.items():

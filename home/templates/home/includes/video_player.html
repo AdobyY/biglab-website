@@ -1,0 +1,8 @@
+{% load ui_tags %}
+<figure class="uploaded-video">
+  <video controls playsinline preload="metadata" aria-label="{{ video.title }}">
+    <source src="{{ source }}" type="video/mp4">
+    <a href="{{ source }}" download>{% ui 'download' %}</a>
+  </video>
+  {% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}
+</figure>

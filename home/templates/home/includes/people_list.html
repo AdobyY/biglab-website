@@ -12,8 +12,9 @@
         </div>
         {% if page.pk == people_index.pk %}<h2 class="person-name">{{ person.title }}</h2>{% else %}<h3 class="person-name">{{ person.title }}</h3>{% endif %}
       </a>
-      {% if show_roles and person.role %}<p class="person-role">{{ person.role }}</p>{% endif %}
-      {% if person.card_summary %}<div class="person-summary reading-content">{{ person.card_summary|richtext }}</div>{% endif %}
+      {% if show_roles or page.pk == people_index.pk %}
+        {% if person.role %}<p class="person-role">{{ person.role }}</p>{% endif %}
+      {% endif %}
     </article>
   {% empty %}
     <p class="collection-empty">{% ui 'empty_people' %}</p>

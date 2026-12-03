@@ -1,18 +1,20 @@
 {% load ui_tags %}
 <ul class="publication-list">
-  {% with heading=collection_detail|yesno:'h2,h3' %}
+  {% with default_heading=collection_detail|yesno:'h2,h3' %}
+  {% with heading=publication_heading|default:default_heading %}
   {% for publication in publication_items %}
     <li>
       <span class="publication-year">{{ publication.year }}</span>
       <div class="publication-copy">
         <{{ heading }} class="publication-title">{% if publication.doi_or_url %}<a href="{{ publication.doi_or_url }}">{{ publication.title }}</a>{% else %}{{ publication.title }}{% endif %}</{{ heading }}>
         <p>{{ publication.authors }}</p>
-        {% if publication.journal_or_publisher %}<p class="publication-source">{{ publication.journal_or_publisher }}</p>{% endif %}
-        {% if publication.publication_type %}<p class="publication-type">{{ publication.publication_type }}</p>{% endif %}
+        {% if publication.journal_or_publisher %}<p class="publication-source">{{ publication.journal_or_publisher }}{% if show_publication_descriptions and publication.journal_details %}, {{ publication.journal_details }}{% endif %}</p>{% endif %}
+        {% if show_publication_descriptions and publication.research_summary %}<div class="publication-research-summary">{{ publication.research_summary|linebreaks }}</div>{% endif %}
       </div>
     </li>
   {% empty %}
     <li class="collection-empty">{% ui 'empty_publications' %}</li>
   {% endfor %}
+  {% endwith %}
   {% endwith %}
 </ul>

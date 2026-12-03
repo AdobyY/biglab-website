@@ -1,22 +1,41 @@
 {% extends "base.html" %}
-{% load wagtailcore_tags ui_tags navigation_tags %}
+{% load static wagtailcore_tags ui_tags %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/research-topics.css' %}">{% endblock %}
 {% block content %}
 <article class="page-wide science-page">
   {% include "home/includes/page_heading.html" with index_heading=True %}
   {% if page.body %}<div class="article-body reading-content">{% include_block page.body %}</div>{% endif %}
-  {% with has_projects=projects_index.get_children.live.public.exists %}
-    {% if research_collections or has_projects %}
-      <nav class="research-collection-nav" aria-label="{% ui 'contents' %}">
-        {% for item in research_collections %}<a href="{{ item.url }}">{% ui item.name %}</a>{% endfor %}
-        {% if has_projects %}<a href="{{ projects_index.url }}">{{ projects_index.title }}</a>{% endif %}
-      </nav>
-    {% endif %}
-  {% endwith %}
-  {% if page.sections %}
-    {% for section in research_overview_sections %}{% include_block section %}{% endfor %}
-  {% else %}
-    {% if research_areas %}<section class="builder-section research-section"><div class="section-shell">{% include "home/includes/inline_sections.html" with inline_children=research_areas %}</div></section>{% endif %}
+  {% if research_collections %}
+    <nav class="research-collection-nav" aria-label="{% ui 'contents' %}">
+      {% for item in research_collections %}<a href="{{ item.url }}">{% ui item.name %}</a>{% endfor %}
+    </nav>
   {% endif %}
+  {% if research_areas %}
+    <section class="research-topics" aria-label="{% ui 'research_areas' %}">
+      {% for topic in research_areas %}
+        <details class="research-topic" id="section-{{ topic.pk }}"{% if expanded_topic_slug == topic.slug %} open{% endif %}>
+          <summary><h2>{{ topic.title }}</h2></summary>
+          <div class="research-topic-body">
+            {% if topic.intro %}<div class="reading-content">{{ topic.intro|richtext }}</div>{% endif %}
+            {% if topic.body %}<div class="article-body reading-content">{% include_block topic.body with page=topic %}</div>{% endif %}
+            {% if topic.sections %}{% include_block topic.sections with page=topic %}{% endif %}
+            {% if topic.after_body %}<div class="article-body reading-content after-body">{% include_block topic.after_body with page=topic %}</div>{% endif %}
+            {% if topic.topic_publications %}
+              <section class="topic-publications">
+                <h3>{% ui 'related_publications' %}</h3>
+                {% include "home/includes/publication_list.html" with publication_items=topic.topic_publications publication_heading="h4" show_publication_descriptions=True %}
+              </section>
+            {% endif %}
+          </div>
+        </details>
+      {% endfor %}
+    </section>
+  {% endif %}
+  {% for section in research_overview_sections %}{% include_block section %}{% endfor %}
   {% if page.after_body %}<div class="article-body reading-content after-body">{% include_block page.after_body %}</div>{% endif %}
 </article>
+{% endblock %}
+{% block extra_js %}
+  {% if research_topic_translation_urls %}{{ research_topic_translation_urls|json_script:"research-topic-translations" }}{% endif %}
+  <script src="{% static 'js/research-topics.js' %}?v=2" defer></script>
 {% endblock %}

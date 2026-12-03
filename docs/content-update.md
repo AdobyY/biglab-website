@@ -1,5 +1,16 @@
 # Client content update — 12 November 2026
 
+## Current status on 3 December 2026
+
+The homepage includes the lab introduction and links six research topics to the
+Research accordions. The Publications archive is available, and Collaboration
+has been removed from the public site. Finished Projects and PARTA Results
+remain hidden. News has newsletter sign-up in both languages, and editors can
+upload MP4 files up to 10 minutes for PARTA.
+
+Use the [editor guide](editor-guide.md) for the current newsletter, video and
+content workflows. The dated reviews below describe earlier states of the site.
+
 ## Document recheck — 16 November 2026
 
 The accepted body of `CONTENT (1).docx` adds the English navigation rename

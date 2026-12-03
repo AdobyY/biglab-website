@@ -1,14 +1,15 @@
 (() => {
   'use strict';
   const canvas = document.querySelector('[data-topic-network]');
-  const field = canvas?.closest('.constellation-field');
-  const constellation = field?.closest('.relationship-network');
-  if (!constellation) return;
-  const topics = [...constellation.querySelectorAll('[data-constellation-topic]')];
-  const ctx = canvas.getContext('2d');
+  if (!canvas) return;
+  const field = canvas.closest('.constellation-field');
+  const constellation = field.closest('.relationship-network');
+  const topics = Array.from(constellation.querySelectorAll('[data-constellation-topic]'));
+  let ctx;
+  try { ctx = canvas.getContext('2d'); } catch (error) { return; }
   if (!ctx) return;
 
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const palette = getComputedStyle(field);
   const channels = property => {
     const hex = palette.getPropertyValue(property).trim().slice(1);
@@ -45,14 +46,13 @@
   let hovered = -1, focused = -1, frame = 0, angle = 0, phase = 0, lastTime = 0;
   let visible = true, yaw = 0, pitch = 0, targetYaw = 0, targetPitch = 0;
   let spread = 0, targetSpread = 0, pointerInside = false;
-  let pointerX = 300, pointerY = 276, box, size = 0;
+  let pointerX = 300, pointerY = 276, size = 0, fieldWidth = 0;
   const weights = nodes.map(() => 0);
   const waves = [];
   const measure = () => {
-    box = field.getBoundingClientRect();
-    size = Math.round(box.width * Math.min(window.devicePixelRatio || 1, 2));
+    fieldWidth = field.clientWidth;
+    size = Math.round(fieldWidth * Math.min(window.devicePixelRatio || 1, 1.5));
     if (canvas.width !== size || canvas.height !== size) canvas.width = canvas.height = size;
-    targetSpread = Math.max(0, Math.min(1, -box.top / box.height));
   };
   const sendWave = (x = 300, y = 276) => {
     if (motion.matches) return;
@@ -109,16 +109,17 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, nodes[i].size * (1 + p.energy * .65), 0, Math.PI * 2); ctx.fill();
     });
     while (waves.length && phase - waves[0].birth > 3.8) waves.shift();
+    constellation.classList.add('network-ready');
   };
-  constellation.classList.add('network-ready');
   const stop = () => {
-    cancelAnimationFrame(frame); frame = 0; lastTime = 0;
-    constellation.classList.add('network-paused');
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0; lastTime = 0;
   };
   const tick = (time) => {
     if (motion.matches || !visible || document.hidden) { stop(); return; }
-    const elapsed = lastTime ? time - lastTime : 34;
-    if (elapsed >= 32) {
+    const frameInterval = fieldWidth < 360 ? 40 : 32;
+    const elapsed = lastTime ? time - lastTime : frameInterval;
+    if (elapsed >= frameInterval) {
       lastTime = time;
       const seconds = Math.min(elapsed, 80) / 1000;
       phase += seconds;
@@ -132,12 +133,12 @@
     frame = requestAnimationFrame(tick);
   };
   const start = () => {
-    if (motion.matches || !visible || document.hidden || frame) return;
-    constellation.classList.remove('network-paused');
+    if (motion.matches || !visible || document.hidden || frame || !size || !window.requestAnimationFrame) return;
     frame = requestAnimationFrame(tick);
   };
   field.addEventListener('pointermove', (event) => {
     if (event.pointerType === 'touch' || motion.matches) return;
+    const box = field.getBoundingClientRect();
     targetYaw = ((event.clientX - box.left) / box.width - .5) * .85;
     targetPitch = ((event.clientY - box.top) / box.height - .5) * .42;
     pointerX = (event.clientX - box.left) / box.width * 600;
@@ -148,13 +149,13 @@
   field.addEventListener('pointerleave', resetPointer);
   field.addEventListener('pointercancel', resetPointer);
   field.addEventListener('pointerdown', (event) => {
-    if (event.target.closest('a') || motion.matches) return;
+    if (motion.matches) return;
+    const box = field.getBoundingClientRect();
     sendWave((event.clientX - box.left) / box.width * 600, (event.clientY - box.top) / box.height * 600);
   });
   const highlight = () => {
     const active = focused >= 0 ? focused : hovered;
-    constellation.classList.toggle('network-exploring', active >= 0);
-    if (motion.matches) {
+    if (motion.matches || !frame) {
       nodes.forEach((node, i) => { weights[i] = node.group === active ? 1 : 0; });
       draw();
     }
@@ -170,21 +171,29 @@
     topic.addEventListener('focus', () => { focused = i; highlight(); sendWave(); });
     topic.addEventListener('blur', () => { focused = -1; highlight(); });
   });
-  if ('ResizeObserver' in window) new ResizeObserver(() => { measure(); draw(); }).observe(field);
-  window.addEventListener('scroll', measure, { passive: true });
-  window.addEventListener('resize', measure, { passive: true });
-  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (!visible) stop(); else start();
-  }).observe(field);
+  const setVisible = value => {
+    visible = value;
+    if (visible) start(); else { resetPointer(); stop(); }
+  };
+  const onScroll = () => {
+    const box = field.getBoundingClientRect();
+    if (!box.height) return;
+    targetSpread = Math.max(0, Math.min(1, -box.top / box.height));
+    if (!('IntersectionObserver' in window)) setVisible(box.top < window.innerHeight && box.bottom > 0);
+  };
+  const refresh = () => { measure(); onScroll(); draw(); start(); };
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(field);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', refresh, { passive: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting)).observe(field);
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); else start(); });
-  motion.addEventListener('change', () => {
+  const motionChanged = () => {
     if (motion.matches) {
       stop(); resetPointer(); angle = yaw = pitch = spread = phase = 0; waves.length = 0; draw();
     } else start();
-  });
-  measure();
+  };
+  if (motion.addEventListener) motion.addEventListener('change', motionChanged);
+  else if (motion.addListener) motion.addListener(motionChanged);
   sendWave();
-  draw();
-  start();
+  refresh();
 })();

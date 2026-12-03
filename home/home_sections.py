@@ -29,19 +29,6 @@ def default_home_sections(home):
             },
         ),
         (
-            "research",
-            {
-                "is_visible": True,
-                "anchor": "research",
-                "title": "Oblasti výzkumu" if is_czech else "Research areas",
-                "link_label": "Veškerý výzkum" if is_czech else "All science",
-                "selected_areas": [],
-                "limit": 5,
-                "show_images": True,
-                "theme": "paper",
-            },
-        ),
-        (
             "people",
             {
                 "is_visible": True,
@@ -81,10 +68,6 @@ def default_home_sections(home):
                 "projects_heading": "",
                 "selected_projects": [],
                 "projects_limit": 2,
-                "show_publications": True,
-                "publications_heading": "",
-                "selected_publications": [],
-                "publications_limit": 2,
                 "theme": "paper",
             },
         ),

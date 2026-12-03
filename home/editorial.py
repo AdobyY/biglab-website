@@ -17,7 +17,7 @@ _DEFAULT_SECTIONS = {
         ("project_list", {"status": "current"}),
         ("project_list", {"status": "finished"}),
     ],
-    "sciencepage": [("child_sections", {}), ("publications", {}), ("collaborations", {})],
+    "sciencepage": [("publications", {})],
     "projectpage": [("child_sections", {})],
 }
 

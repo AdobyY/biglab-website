@@ -10,7 +10,6 @@
         </div>
         <div class="home-team-copy"><h3>{{ person.title }}</h3>{% if show_roles and person.role %}<p class="person-role">{{ person.role }}</p>{% endif %}</div>
       </a>
-      {% if person.card_summary %}<div class="home-team-summary reading-content">{{ person.card_summary|richtext }}</div>{% endif %}
     </article>
   {% empty %}<p class="collection-empty">{% ui 'empty_people' %}</p>{% endfor %}
 </div>

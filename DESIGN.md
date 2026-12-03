@@ -1,6 +1,6 @@
 ---
 name: BIG Lab
-description: A dark research site with a full-width relationship field on the homepage and an interactive topic globe on About.
+description: A dark research site with a full-width relationship field and an interactive topic globe on the homepage.
 colors:
   navy: "#0b141e"
   navy-light: "#19212a"
@@ -82,15 +82,15 @@ components:
 
 ## Public site
 
-The homepage opens with the full-width animated relationship field, its title, summary and two actions. The footer follows the opening. The same homepage serves both the ordinary URL and previous design links.
+The homepage opens with the full-width animated relationship field, its title, summary and two actions. The lab introduction, team, news and project links follow in the homepage’s editorial order. The same homepage serves both the ordinary URL and previous design links.
 
 All public routes use the palette from Wagtail’s **Settings → Site colors**. The default background is `#0b141e`, main text is `#eeeae0`, supporting text is `#a6b4bd`, the primary accent is `#dac99c`, and secondary connections use `#7f9d98`. The base template publishes these values on the document root for styles and both canvases. Alegreya remains the display face and Source Sans 3 the reading and interface face.
 
-**About** lives at `/about/` and `/cs/about/`. The root page’s About sections supply the content. Its introduction shares a row with the rotating globe formerly used in the first homepage design. The globe sits below the prose on small screens. Topic labels link to the published research areas. A Research network block can place the globe elsewhere in the editorial order. Both networks respect reduced motion and suspend while offscreen.
+The lab introduction shares a row with the rotating globe on the homepage. On small screens the globe and topic links sit beneath the prose. Both former About URLs lead to the homepage introduction. A Research network block can place the globe elsewhere in the editorial order. Both networks respect reduced motion, suspend while offscreen and have a static drawing for browsers without Canvas.
 
 **Contact** is a published Wagtail page in each language. The email address is the primary action. A light street map with muted colors shares a figure with the office address and directions beneath it. The Contact details block controls the fields in the body. All pages use the same footer, which reads the site’s contact details and institute social links from Wagtail settings. Its default tagline is “behavior of individuals and groups” in both languages.
 
-Internal pages share a localized breadcrumb, including About. Linked titles are underlined. Only news articles and individual profiles offer adjacent entries, drawn in order from their archive or directory. Research links to the published project directory alongside its collections.
+Internal pages share a localized breadcrumb. Linked titles are underlined. Only news articles and individual profiles offer adjacent entries, drawn in order from their archive or directory. Research topics expand inline and display their associated publications. The finished-project collection appears once it contains a published finished project.
 
 ## Design history through 16 November 2026
 

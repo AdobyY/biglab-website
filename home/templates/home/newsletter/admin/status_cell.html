@@ -1,0 +1,8 @@
+{% load wagtailadmin_tags %}
+<td>
+    {% if instance.status == "active" %}
+        {% status value classname="w-status--primary" %}
+    {% else %}
+        {% status value %}
+    {% endif %}
+</td>

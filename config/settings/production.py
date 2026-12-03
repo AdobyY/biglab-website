@@ -46,17 +46,16 @@ SECURE_HSTS_PRELOAD = env_bool("DJANGO_HSTS_PRELOAD", False)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
-# Optional SMTP configuration. Without it, Django logs outgoing messages.
-if os.environ.get("EMAIL_HOST"):
+# The public newsletter requires SMTP. Without it, password reset mails use the console.
+EMAIL_HOST = os.environ.get("EMAIL_HOST", "").strip()
+NEWSLETTER_EMAIL_ENABLED = bool(EMAIL_HOST)
+if NEWSLETTER_EMAIL_ENABLED:
     EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
-    EMAIL_HOST = os.environ["EMAIL_HOST"]
     EMAIL_PORT = int(os.environ.get("EMAIL_PORT", "587"))
     EMAIL_HOST_USER = os.environ.get("EMAIL_HOST_USER", "")
     EMAIL_HOST_PASSWORD = os.environ.get("EMAIL_HOST_PASSWORD", "")
     EMAIL_USE_TLS = env_bool("EMAIL_USE_TLS", True)
-    DEFAULT_FROM_EMAIL = os.environ.get(
-        "DEFAULT_FROM_EMAIL", EMAIL_HOST_USER or "webmaster@localhost"
-    )
+    DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL") or EMAIL_HOST_USER or "webmaster@localhost"
 else:
     EMAIL_BACKEND = "django.core.mail.backends.console.EmailBackend"
 

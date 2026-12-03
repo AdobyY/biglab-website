@@ -1,0 +1,20 @@
+{% load i18n wagtailadmin_tags %}
+{% url 'newsletter_subscriptions' as subscription_list_url %}
+{% panel id="newsletter-subscribers" heading=_("Newsletter subscribers") classname="w-panel--dashboard" %}
+    <ul class="w-flex w-flex-wrap w-gap-4 w-list-none w-px-6 w-mb-4">
+        <li><a href="{{ subscription_list_url }}?status=active" class="w-link"><strong id="newsletter-active-count">{{ counts.active|intcomma }}</strong> {% trans "Active" %}</a></li>
+        <li><a href="{{ subscription_list_url }}?status=active&amp;preference=publications" class="w-link"><strong id="newsletter-publications-only-count">{{ counts.publications_only|intcomma }}</strong> {% trans "Active, publications only" %}</a></li>
+        <li><a href="{{ subscription_list_url }}?status=pending" class="w-link"><strong id="newsletter-pending-count">{{ counts.pending|intcomma }}</strong> {% trans "Awaiting confirmation" %}</a></li>
+        <li><a href="{{ subscription_list_url }}?status=unsubscribed" class="w-link"><strong id="newsletter-unsubscribed-count">{{ counts.unsubscribed|intcomma }}</strong> {% trans "Unsubscribed" %}</a></li>
+    </ul>
+    {% if table %}
+        <div class="w-overflow-x-auto" role="region" aria-label="{% trans 'Recent newsletter subscriptions' %}" tabindex="0">
+            {% component table %}
+        </div>
+    {% else %}
+        <p class="w-px-6">{% trans "Subscriber records will appear here after readers sign up on the news page." %}</p>
+    {% endif %}
+    <div class="w-px-6 w-py-6">
+        <a class="button button-small button-secondary" href="{{ subscription_list_url }}">{% trans "View all subscribers" %}</a>
+    </div>
+{% endpanel %}

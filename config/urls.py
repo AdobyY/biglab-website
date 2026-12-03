@@ -8,6 +8,8 @@ from wagtail import urls as wagtail_urls
 from wagtail.documents import urls as wagtaildocs_urls
 from wagtail.views import serve
 
+from home.newsletter.views import newsletter_action
+from home.video_views import preview_video, serve_debug_media, watch_video
 from .views import default_homepage
 
 handler500 = "config.views.server_error"
@@ -16,6 +18,8 @@ urlpatterns = [
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
+    path("videos/editor-preview/<int:video_id>/", preview_video, name="preview_uploaded_video"),
+    path("videos/<int:page_id>/<int:video_id>/", watch_video, name="watch_uploaded_video"),
     path("", default_homepage, name="default_homepage"),
     path("en/", serve, {"path": ""}, name="english_homepage"),
 ]
@@ -32,9 +36,10 @@ if settings.DEBUG:
 
     # Serve static and media files from development server
     urlpatterns += staticfiles_urlpatterns()
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+    urlpatterns += static(settings.MEDIA_URL, view=serve_debug_media, document_root=settings.MEDIA_ROOT)
 
 urlpatterns += i18n_patterns(
+    path("newsletter/<slug:action>/<uuid:token>/", newsletter_action, name="newsletter_action"),
     # Wagtail resolves translated page trees using Django's active locale.
     path("", include(wagtail_urls)),
     prefix_default_language=False,

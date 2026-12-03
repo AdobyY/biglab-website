@@ -1,5 +1,9 @@
 document.documentElement.classList.add('has-js');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+const onMediaChange = (query, listener) => {
+  if (query.addEventListener) query.addEventListener('change', listener);
+  else if (query.addListener) query.addListener(listener);
+};
 const menuButton = document.querySelector('.menu-toggle');
 const navigation = document.querySelector('.navigation');
 const languageSwitcher = document.querySelector('details.language-nav');
@@ -34,7 +38,7 @@ document.querySelectorAll('[data-hero-entrance]').forEach((hero) => {
     animations.add(animation);
     animation.onfinish = animation.oncancel = () => animations.delete(animation);
   };
-  reducedMotion.addEventListener('change', cancelEntrance);
+  onMediaChange(reducedMotion, cancelEntrance);
   // Keyboard users should never have to wait for the entrance to settle.
   hero.addEventListener('focusin', cancelEntrance);
   const arrive = (element, delay) => animate(element, [
@@ -131,7 +135,7 @@ languageSwitcher?.addEventListener('toggle', () => {
 languageSwitcher?.addEventListener('focusout', (event) => {
   if (!languageSwitcher.contains(event.relatedTarget)) closeLanguage();
 });
-window.matchMedia('(max-width: 1100px)').addEventListener('change', () => {
+onMediaChange(window.matchMedia('(max-width: 1100px)'), () => {
   closeNavigation();
   closeLanguage();
 });
@@ -218,7 +222,7 @@ document.querySelectorAll('[data-image-slider]').forEach((slider) => {
   slider.addEventListener('focusin', stop);
   slider.addEventListener('focusout', () => window.setTimeout(start, 0));
   document.addEventListener('visibilitychange', start);
-  reducedMotion.addEventListener('change', start);
+  onMediaChange(reducedMotion, start);
   show(0);
   start();
 });
@@ -248,7 +252,8 @@ document.querySelectorAll('[data-card-carousel]').forEach((carousel) => {
     if (event.key === 'ArrowLeft') { event.preventDefault(); move(-1); }
     if (event.key === 'ArrowRight') { event.preventDefault(); move(1); }
   });
-  new ResizeObserver(update).observe(track);
+  if ('ResizeObserver' in window) new ResizeObserver(update).observe(track);
+  else window.addEventListener('resize', update, { passive: true });
   update();
 });
 

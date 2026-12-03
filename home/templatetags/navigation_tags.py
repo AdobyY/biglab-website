@@ -44,9 +44,7 @@ def render_reading_blocks(context, value, entries):
 def breadcrumbs(context, home):
     page = context.get("page")
     items = []
-    if home and context.get("is_about_page"):
-        items = [home, SimpleNamespace(title=ui(context, "about"))]
-    elif page and home and page.pk != home.pk and page.path.startswith(home.path):
+    if page and home and page.pk != home.pk and page.path.startswith(home.path):
         items = list(page.get_ancestors(inclusive=True).live().filter(depth__gte=home.depth))
         # Wagtail previews may show an unpublished page; it is still the current crumb.
         if not items or items[-1].pk != page.pk:
@@ -64,15 +62,24 @@ def page_navigation(context, collection_name, previous_label, next_label, team_s
     if collection is None:
         return {}
     page = context["page"]
-    entries = collection.only("title", "path", "url_path", "locale")
+    is_news = collection_name == "news_items"
+    fields = ("title", "path", "url_path", "locale")
+    entries = collection.only(*fields, "date") if is_news else collection.only(*fields)
     siblings = complete_team(team_section, entries) if team_section else list(entries)
     position = next((i for i, sibling in enumerate(siblings) if sibling.pk == page.pk), None)
     if position is None:
         return {}
+    previous_page = siblings[position - 1] if position > 0 else None
+    next_page = siblings[position + 1] if position + 1 < len(siblings) else None
+    if is_news:
+        if previous_page and previous_page.date == page.date:
+            previous_label = "previous"
+        if next_page and next_page.date == page.date:
+            next_label = "next"
     return {
         "page": page, "request": context.get("request"),
-        "previous_page": siblings[position - 1] if position > 0 else None,
-        "next_page": siblings[position + 1] if position + 1 < len(siblings) else None,
+        "previous_page": previous_page,
+        "next_page": next_page,
         "previous_label": previous_label, "next_label": next_label,
     }
 
@@ -114,27 +121,13 @@ def child_page_navigation(context, parent=None, embedded=False):
     return result
 
 
-@register.simple_tag(takes_context=True)
-def publication_collection(context, section=None):
-    """Bound homepage growth while retaining the complete reading-page list."""
-    items = context.get("publications", [])
-    if context.get("page").__class__.__name__ != "HomePage":
-        return {"items": items, "url": ""}
-    try:
-        limit = int(section.get("homepage_limit", 3))
-    except (AttributeError, TypeError, ValueError):
-        limit = 3
-    limit = max(1, min(limit, 6))
-    science = context.get("science_page")
-    url = science.collection_url("publications") if science and science.live else ""
-    return {"items": items[:limit], "url": url}
-
-
 @register.filter(name="section_destination")
 def section_url(page):
     """Keep child content on its owning long page when that layout is enabled."""
     parent = page.get_parent().specific
-    if parent.__class__.__name__ in {"ProjectPage", "SciencePage"}:
+    if parent.__class__.__name__ == "SciencePage" and page.__class__.__name__ == "ContentPage":
+        return parent.topic_url(page)
+    if parent.__class__.__name__ == "ProjectPage":
         sections = getattr(parent, "sections", [])
         if not sections or any(
                     block.block_type == "child_sections" and block.value.get("is_visible")
@@ -149,20 +142,22 @@ def homepage_url(home, destination="home"):
     url = getattr(home, "url", None)
     if not url:
         return ""
+    if url == "/":
+        url = reverse("english_homepage")
     if destination == "about":
-        return url + home.reverse_subpage("about")
-    return reverse("english_homepage") if url == "/" else url
+        return f"{url}#home-sections"
+    return url
 
 
 @register.simple_tag(takes_context=True)
-def translation_url(context, page):
+def translation_url(context, page, preserve_topic=False):
     url = page.url
     if not url:
         return ""
-    if context.get("is_about_page"):
-        url += page.specific.reverse_subpage("about")
-    elif context.get("research_collection_name"):
+    if context.get("research_collection_name"):
         url = page.specific.collection_url(context["research_collection_name"]) or url
+    elif preserve_topic and context.get("expanded_research_topic_urls"):
+        url = context["expanded_research_topic_urls"].get(page.locale.language_code, url)
     elif url == "/":
         url = homepage_url(page)
     return url
@@ -191,8 +186,7 @@ def primary_navigation(context, root):
     """Group the lab, people and news; expose real science section anchors."""
     page = context.get("page")
     language = getattr(getattr(page, "locale", None), "language_code", "en")
-    about_url = homepage_url(root, "about")
-    about_current = bool(context.get("is_about_page"))
+    about_current = getattr(page, "pk", None) == root.pk
     items = _build_menu(root, page)
     about_children = []
     remaining = []
@@ -207,7 +201,6 @@ def primary_navigation(context, root):
             remaining.append(item)
     for item in remaining:
         if item['page'].__class__.__name__ == 'SciencePage':
-            item['children'].extend(project_items)
             item['active'] = item['active'] or any(child['active'] for child in project_items)
             for collection in item["page"].collection_sections():
                 current = context.get("research_collection_name") == collection["name"] and page.pk == item["page"].pk
@@ -220,8 +213,10 @@ def primary_navigation(context, root):
         remaining.extend(project_items)
     # The document's About group has a semantic order; reuse the same published page records.
     about_children.sort(key=lambda child: child["page"].__class__.__name__ != "PeopleIndexPage")
+    about_children.insert(0, {"page": SimpleNamespace(id=f"{root.pk}-lab", title="BIG lab"),
+                              "url": homepage_url(root, "about"), "children": []})
     about = {'page': SimpleNamespace(id=root.pk, title=ui(context, 'about')),
-             'url': about_url, 'active': about_current or any(child['active'] for child in about_children),
+             'url': homepage_url(root), 'active': about_current or any(child.get('active') for child in about_children),
              'current': about_current, 'children': about_children}
     return {
         "menu_items": [about, *remaining],

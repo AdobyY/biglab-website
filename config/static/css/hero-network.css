@@ -1,6 +1,6 @@
 /* A continuous social fabric surrounds the editorial opening. */
-.template-homepage .hero-constellation { position: relative; isolation: isolate; overflow: clip; }
-.hero-constellation > .research-network {
+.template-homepage .hero-constellation { position: relative; isolation: isolate; overflow: hidden; }
+.hero-constellation > .research-network, .hero-network-fallback {
   position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: -1;
   mask-image: linear-gradient(to top,
     transparent .75rem,
@@ -9,8 +9,11 @@
     black min(25%, 12.5rem)
   );
 }
-.template-homepage .hero .hero-inner { min-height: calc(100svh - var(--header-height)); }
-.template-homepage .hero-constellation .hero-inner { display: flex; flex-direction: column; justify-content: center; min-height: calc(100svh - var(--header-height)); padding-block: 3rem 4rem; }
+.hero-network-fallback { color: var(--design-network-secondary); fill: var(--navy); stroke: currentColor; stroke-width: 1.2; opacity: .46; }
+.hero-network-fallback path { fill: none; }
+.hero-network-ready .hero-network-fallback { visibility: hidden; }
+.template-homepage .hero .hero-inner { min-height: calc(100vh - var(--header-height)); min-height: calc(100svh - var(--header-height)); }
+.template-homepage .hero-constellation .hero-inner { display: flex; flex-direction: column; justify-content: center; padding-block: 3rem 4rem; }
 .template-homepage .hero-constellation .hero-copy { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0; text-align: center; }
 .template-homepage .hero-constellation h1 { max-width: 940px; font-size: var(--font-hero-title); line-height: 1.12; letter-spacing: -.025em; margin-bottom: 0; }
 .template-homepage .hero-constellation .summary { width: 100%; max-width: 80ch; font-size: var(--font-intro); line-height: 1.65; margin-bottom: 0; }
@@ -19,7 +22,7 @@
   .template-homepage .hero-constellation h1 { max-width: 22ch; }
 }
 @media (max-width: 760px) {
-  .template-homepage .hero-constellation .hero-inner { min-height: calc(100svh - var(--header-height)); padding-block: 3rem 3.5rem; }
+  .template-homepage .hero-constellation .hero-inner { padding-block: 3rem 3.5rem; }
   .template-homepage .hero-constellation h1 { max-width: 24ch; }
   .template-homepage .hero-constellation .summary { max-width: 100%; }
   .template-homepage .hero-constellation .hero-actions { gap: .7rem 1.2rem; margin-top: 1.8rem; }

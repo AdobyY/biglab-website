@@ -1,0 +1,39 @@
+<section class="newsletter-signup" id="newsletter" aria-labelledby="newsletter-title">
+  <div class="newsletter-heading">
+    <div class="newsletter-heading-title">
+      {% include "home/includes/icon.html" with name="mail" %}
+      <h2 id="newsletter-title">{{ newsletter_copy.title }}</h2>
+    </div>
+    <p>{{ newsletter_copy.intro }}</p>
+  </div>
+  {% if newsletter_available %}
+    {% if newsletter_requested %}
+      <div class="newsletter-status" id="newsletter-result" role="status" tabindex="-1">
+        <h3>{{ newsletter_copy.signup_heading }}</h3>
+        <p>{{ newsletter_copy.signup_message }}</p>
+      </div>
+    {% else %}
+      <form class="newsletter-form" method="post" action="{{ page.url }}#newsletter">
+        {% csrf_token %}
+        <div class="newsletter-field">
+          {{ newsletter_form.email.label_tag }}
+          {{ newsletter_form.email }}
+          {{ newsletter_form.email.errors }}
+        </div>
+        <fieldset class="newsletter-preferences"{% if newsletter_form.category.errors %} aria-describedby="{{ newsletter_form.category.auto_id }}_error"{% endif %}>
+          <legend>{{ newsletter_form.category.label }}</legend>
+          <div class="newsletter-choices">
+            {% for option in newsletter_form.category %}{{ option }}{% endfor %}
+          </div>
+          {{ newsletter_form.category.errors }}
+        </fieldset>
+        <div class="newsletter-submit">
+          <button class="button" type="submit" aria-describedby="newsletter-signup-help"{% if request.is_preview %} disabled{% endif %}>{{ newsletter_copy.subscribe }}</button>
+          <p id="newsletter-signup-help">{{ newsletter_copy.signup_help }}</p>
+        </div>
+      </form>
+    {% endif %}
+  {% else %}
+    <p class="newsletter-status">{{ newsletter_copy.unavailable }}</p>
+  {% endif %}
+</section>

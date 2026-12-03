@@ -57,12 +57,12 @@ against this file and avoid running migrations or the content seeder while an ed
 - The root page is **About BIG Lab**.
 - Add **Science**, **Team**, **News**, **Projects**, or a featured project such as **Parta** beneath it.
 - Add people beneath Team, news items beneath News, and projects beneath Projects.
-- Science and project subsections appear inline on their owning major page, with anchor links.
-  Child records and standalone URLs remain available; hiding the inline collection makes links
-  fall back to those standalone pages.
+- Research topics expand inline on Research. The homepage globe opens the corresponding topic.
+  Project subsections can appear inline on their owning project page.
 
 Every editable page has text, image, video, document, button, and prepared-simulation blocks.
-Publications and collaborations are snippets; contact details are under **Settings → Contact settings**.
+Publications are snippets. Set their related topics and localized description in the publication
+editor. Contact details are under **Settings → Contact settings**.
 The root’s **About / financing information** field describes the two funded projects documented by
 Masaryk University; keep claims source-backed and do not add unconfirmed grants or contact details.
 
@@ -70,17 +70,17 @@ The homepage and content pages have a **Page section builder** in the page edito
 **A nonempty section builder replaces the default content layout and automatic lists; it does not
 append to them.** Header introductions remain visible, and existing main content stays stored.
 Clear the builder to return to the default layout. Hidden sections remain saved.
-On About, the research globe accompanies the first editorial introduction. It moves below the
-text on phones. Financing blocks on other pages can reuse the saved funding text from the root page.
+On the homepage, the research globe accompanies the lab introduction below the opening. It moves
+below the text on phones. Financing blocks on other pages can reuse the saved funding text from the root page.
 
 To put text **below the people list**, add blocks to
 **Content below the automatic list / sections**, or add a **People** section followed by
 **About / editorial text** in the builder.
 
-About and People directories include every published member of their local
+The homepage and People directories include every published member of their local
 team. Selected profiles set the first positions, followed by the rest in page-tree
 order; duplicates and drafts are omitted. Preview limits on other content pages
-continue to apply. Existing portrait choices, roles and summaries are preserved.
+continue to apply.
 Do not put that text in the header introduction, which appears above the list.
 
 To add a page without code, open **Pages**, select its parent, choose **Add child page**
@@ -88,8 +88,8 @@ and the appropriate page type (use **Content page** for a general page). Fill in
 introduction and section builder. Under **Promote**, enable **Show in menus** if needed;
 marked children appear under their marked parent. Preview both desktop and mobile, then
 publish. Use **Translate** for its other-language copy; drafts stay out of public lists.
-Update the existing About section on the root page, financing in **About / financing information**
-(or an explicit Financing block), research under **Science**, and news under **News**.
+Update the lab introduction on the root page, financing in **About / financing information**
+(or an explicit Financing block), topics under **Research**, and news under **News**.
 Shared contact details and the logo stay in **Settings ? Contact settings**; interface labels
 are editable in **Snippets ? Interface texts**. No deployment is required for CMS content changes.
 
@@ -102,25 +102,23 @@ duplicate, remove, hide, and drag sections into a new order. Available sections 
 text, text with image, research areas, people, featured project, updates, selected pages, gallery,
 image comparison, slider, call to action, video, and a trusted animation/simulation embed.
 Full automatic collections are available for people, research, news, projects, publications,
-collaborations, and inline child sections, alongside financing and contact sections. Galleries
+and inline child sections, alongside financing and contact sections. Galleries
 may open images in a keyboard-accessible full-screen lightbox. Every section can use a reusable
 Wagtail image as its background with a controlled overlay and focal position. The hero remains a stable branded
 area with dedicated title, summary, layout (constellation, image, or text-only), and image controls.
 
-For text beneath an individual team photo, open that person's page and edit **Team card caption**.
-Profiles remain visible even without a portrait.
+Enter each person's name and role for the directory. Add academic titles to their biography.
+The optional **Profile summary** appears on their profile. Profiles remain visible even without a portrait.
 Each person page also provides controlled portrait display options: show/hide, small/standard/large,
 portrait/square/original ratio, and crop-to-fill/show-whole-image. Images are uploaded once; Wagtail
 generates the required renditions for every context.
 
 Data-driven homepage sections support curation without losing automatic updates:
 
-- **People:** choose and drag profiles into order, show/hide roles, and enable a responsive
-  carousel after a chosen threshold. About and People directories append all remaining
+- **People:** choose and drag profiles into order. The homepage and People directories append all remaining
   published team members. On other pages, the selection and maximum count control the preview.
-- **Research:** optionally choose and order specific research pages, or leave the selection empty to
-  use the current research tree; image visibility and maximum count remain configurable.
-- **Updates:** optionally choose and order news, projects, and publication snippets independently,
+- **Research network:** labels and links follow the published topics and their order under Research.
+- **Updates:** optionally choose and order news and projects independently,
   customize their headings and limits, or leave each list empty to show the newest records automatically.
 
 Featured projects, selected-page links, galleries, sliders, and all image lists already use explicit
@@ -235,11 +233,11 @@ translations are edited separately. The language switcher lists published langua
 including aliases; a published alias is not proof that its content has been translated.
 
 The **Editors** group can create, edit and publish pages, manage images/documents, publications,
-collaborations, interface texts, translations, contacts and the site palette. It cannot manage
+interface texts, translations, contacts and the site palette. It cannot manage
 users or groups. Migration `0018_editor_content_permissions` adds these content permissions to
 the existing group without changing membership or removing other permissions.
 
-**Save** on publications, collaborations and interface texts still applies immediately to every
+**Save** on publications and interface texts applies immediately to every
 page that displays that record in its language. These shared records have no draft workflow;
 their editor displays this explicitly.
 
@@ -268,7 +266,7 @@ the page tree: it identifies prepared records by their original location and slu
 
 The test deployment runs on Railway using its generated HTTPS domain. A custom domain can be
 connected later through the hosting platform.
-Generate the runtime application secret locally; optional SMTP credentials are needed only for email.
+Generate the runtime application secret locally.
 Django does not load environment files itself; pass variables through the hosting platform or Docker.
 Never commit runtime credentials or pass them to `docker build`. `config.settings.build` imports only
 base settings and uses a public build-only constant for `collectstatic`; runtime uses production
@@ -276,6 +274,12 @@ settings and requires its own real secret. Both use compressed WhiteNoise static
 The production settings require `DJANGO_SECRET_KEY`, `DJANGO_ALLOWED_HOSTS`, and
 `WAGTAILADMIN_BASE_URL` and enable HTTPS redirects, secure cookies, HSTS, and compressed
 WhiteNoise delivery for versioned CSS/JavaScript.
+
+To enable newsletter sign-ups and delivery, set the SMTP variables listed in
+`.env.example`. Email links use the public hostname and port in Wagtail's
+**Settings → Sites**. The Docker entrypoint starts the newsletter worker with Gunicorn.
+For local development, run `python manage.py send_newsletter --watch` alongside
+`runserver` to print emails (including confirmation links) to the console.
 
 SQLite and media must live on persistent storage. Mount one writable directory at `/data` and use:
 
@@ -317,8 +321,8 @@ variables are excluded, and automatic user identity collection stays disabled.
 
 For Railway, add `SENTRY_DSN`, `SENTRY_ENVIRONMENT=production` and
 `SENTRY_TRACES_SAMPLE_RATE=0.1` to the existing service, then deploy the code.
-Sentry sends alert emails itself; the application's SMTP settings remain for
-password-reset messages. In Sentry, use an enabled alert connected to this project's
+Sentry sends alert emails using its own settings. The application's SMTP configuration
+sends newsletters and password-reset messages. In Sentry, use an enabled alert connected to this project's
 issue stream, with triggers for new and regressed errors and an email action for
 the intended user. Alert recipients and notification frequency belong in Sentry.
 

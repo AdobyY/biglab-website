@@ -1,7 +1,7 @@
 {% load wagtailcore_tags navigation_tags ui_tags %}
 {% curated_items value "selected_news" news_items "news_limit" as section_news %}
 {% curated_items value "selected_projects" current_projects "projects_limit" as section_projects %}
-{% curated_items value "selected_publications" publications "publications_limit" as section_publications %}
+{% if value.show_publications %}{% curated_items value "selected_publications" publications "publications_limit" as section_publications %}{% endif %}
 {% if value.is_visible %}
 {% if value.show_news and section_news or value.show_projects and section_projects or value.show_publications and section_publications %}
 <section{% include "home/includes/section_attributes.html" with section_class="updates" %}>

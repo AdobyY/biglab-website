@@ -277,14 +277,14 @@ class LegacyContentUpgradeTests(TestCase):
         parta_body_ids = [block.id for block in parta_cs.body]
         revisions = self.home_cs.revisions.count()
         output = self.upgrade(dry_run=True)
-        self.assertIn("czech_home_section_fields: 9", output)
+        self.assertIn("czech_home_section_fields: 7", output)
         self.assertIn("czech_featured_project_links: 1", output)
         self.assertIn("czech_parta_intro: 1", output)
         self.assertIn("czech_parta_body: 1", output)
         self.assertEqual(self.home_cs.revisions.count(), revisions)
         self.home_cs.refresh_from_db()
         parta_cs.refresh_from_db()
-        self.assertEqual(self.home_cs.sections[1].value["title"], "Research areas")
+        self.assertEqual(self.home_cs.sections[1].value["title"], "People behind the research")
         self.assertEqual(str(parta_cs.intro), PARTA_INTRO["en"])
         self.upgrade(apply=True)
         self.home_cs.refresh_from_db()
@@ -293,18 +293,18 @@ class LegacyContentUpgradeTests(TestCase):
         self.assertEqual([block.id for block in self.home_cs.body], body_ids)
         self.assertEqual([block.id for block in parta_cs.body], parta_body_ids)
         expected = dict(default_home_sections(self.home_cs))
-        for block in self.home_cs.sections[:5]:
+        for block in self.home_cs.sections[:-1]:
             for key in ("title", "link_label", "label", "button_label"):
                 if key in expected[block.block_type]:
                     self.assertEqual(block.value[key], expected[block.block_type][key])
         self.assertEqual(str(self.home_cs.sections[0].value["intro"]), MISSION["cs"]["intro"])
         self.assertEqual(str(self.home_cs.sections[0].value["text"]), MISSION["cs"]["text"])
-        self.assertEqual(self.home_cs.sections[3].value["project"].pk, parta_cs.pk)
+        self.assertEqual(self.home_cs.sections[2].value["project"].pk, parta_cs.pk)
         self.assertEqual(str(self.home_cs.intro), MISSION["cs"]["intro"])
         self.assertEqual(str(self.home_cs.body[1].value), MISSION["cs"]["text"])
         self.assertEqual(self.home_cs.hero_summary, MISSION["cs"]["hero_summary"])
         self.assertTrue(self.home_cs.about_financing)
-        self.assertEqual(str(self.home_cs.sections[5].value["text"]), "<p>Keep custom copy</p>")
+        self.assertEqual(str(self.home_cs.sections[-1].value["text"]), "<p>Keep custom copy</p>")
         self.assertEqual(str(parta_cs.intro), PARTA_INTRO["cs"])
         self.assertEqual([(block.block_type, str(block.value)) for block in parta_cs.body], PARTA_BODY["cs"])
         self.assertIn("total_actions: 0", self.upgrade(apply=True))
@@ -312,10 +312,9 @@ class LegacyContentUpgradeTests(TestCase):
     def test_czech_editor_labels_copy_and_project_selection_are_preserved(self):
         parta_cs = self.inherited_czech_home()
         self.home_cs.sections[0].value.update(title="Vlastní nadpis", intro=RichText("<p>Vlastní úvod</p>"), text=RichText("<p>Vlastní popis</p>"))
-        self.home_cs.sections[1].value.update(title="Vlastní výzkum", link_label="Vlastní odkaz")
-        self.home_cs.sections[2].value.update(title="Vlastní tým", link_label="Naši kolegové")
-        self.home_cs.sections[3].value.update(label="Vlastní značka", button_label="Vlastní tlačítko", project=self.project)
-        self.home_cs.sections[4].value["title"] = "Vlastní novinky"
+        self.home_cs.sections[1].value.update(title="Vlastní tým", link_label="Naši kolegové")
+        self.home_cs.sections[2].value.update(label="Vlastní značka", button_label="Vlastní tlačítko", project=self.project)
+        self.home_cs.sections[3].value["title"] = "Vlastní novinky"
         self.home_cs.intro = "<p>Vlastní kořenový úvod</p>"
         self.home_cs.body = [("text", "<p>Vlastní kořenový text</p>")]
         self.home_cs.save_revision().publish()
@@ -343,7 +342,7 @@ class LegacyContentUpgradeTests(TestCase):
         self.upgrade(apply=True)
         self.home_cs.refresh_from_db()
         parta_cs.refresh_from_db()
-        self.assertEqual(self.home_cs.sections[1].value["title"], "Research areas")
+        self.assertEqual(self.home_cs.sections[1].value["title"], "People behind the research")
         self.assertEqual(str(parta_cs.intro), PARTA_INTRO["en"])
         self.assertTrue(self.home_cs.has_unpublished_changes)
         self.assertTrue(parta_cs.has_unpublished_changes)
@@ -355,7 +354,7 @@ class LegacyContentUpgradeTests(TestCase):
         self.home_cs.save_revision().publish()
         self.upgrade(apply=True)
         self.home_cs.refresh_from_db()
-        self.assertEqual(self.home_cs.sections[1].value["title"], "Oblasti výzkumu")
+        self.assertEqual(self.home_cs.sections[1].value["title"], "Lidé za výzkumem")
         self.assertFalse(self.home_cs.about_financing)
 
     def test_populated_czech_mission_keeps_previously_cleared_financing_empty(self):
@@ -459,7 +458,7 @@ assert home.hero_title == "How do individual choices become collective change?"
 assert home.sections[0].block_type == "about"
 home_cs = home.get_translation(cs).specific
 assert home_cs.sections[0].value["title"] == "Od individuální změny k sociálnímu šíření"
-assert home_cs.sections[3].value["project"].locale_id == cs.pk
+assert home_cs.sections[2].value["project"].locale_id == cs.pk
 published_child = parta.get_children().specific().get(slug="for-schools")
 published_child.body = [("text", "<p>Confirmed editor materials</p>")]
 published_child.save_revision().publish()

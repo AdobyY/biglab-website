@@ -3,3 +3,6 @@
 .login-logo .biglab-admin-logo { width: 88px; height: 88px; margin: auto; }
 .page404__logo .biglab-admin-logo { width: 120px; height: 120px; }
 .w-userbar .biglab-admin-logo { width: 24px; height: 24px; border-radius: 4px; }
+.newsletter-subscriber-preview { margin-bottom: 0; }
+.newsletter-subscriber-preview :is(td, th):first-child { padding-inline-start: 1.5rem; }
+.newsletter-subscriber-preview :is(td, th):last-child { padding-inline-end: 1.5rem; }

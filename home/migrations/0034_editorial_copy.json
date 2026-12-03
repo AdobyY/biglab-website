@@ -1,0 +1,271 @@
+{
+  "pages": [
+    {
+      "locale": "en",
+      "slug": "michaela-krystofova",
+      "model": "personpage",
+      "fields": {
+        "title": [
+          "b591c3ecf4cdf55a65877d4c9bb62817b60b571e7f9a69c1b2d9a471ab9bbc02",
+          "Michaela Kryštofová"
+        ],
+        "draft_title": [
+          "b591c3ecf4cdf55a65877d4c9bb62817b60b571e7f9a69c1b2d9a471ab9bbc02",
+          "Michaela Kryštofová"
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "slug": "olesja-nyjherova",
+      "model": "personpage",
+      "fields": {
+        "title": [
+          "d3aafc6b65020788c7659b5edef998a1dd741d4a586d7645077dfe5a719bf24c",
+          "Olesja Nyjherová"
+        ],
+        "draft_title": [
+          "d3aafc6b65020788c7659b5edef998a1dd741d4a586d7645077dfe5a719bf24c",
+          "Olesja Nyjherová"
+        ]
+      },
+      "blocks": {
+        "f977e70abc26bd1696e0069b449a1966800416a208253ef8ac98f238e137ecdd": {
+          "value": "<p><a href=\"https://www.muni.cz/lide/548707-olesja-nyjherova\">Bc. Olesja Nyjherová</a> is a graduate student of psychology at Masaryk University. At the BIG Lab, she serves as the data collection manager. Her main responsibilities include communicating with schools, students, and parents, as well as drafting contracts and informed consent forms, managing the website, and providing other support with the implementation of research projects of other team members. Outside of academia, she enjoys baking, knitting, and nature hikes.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "michaela-krystofova",
+      "model": "personpage",
+      "fields": {
+        "title": [
+          "b591c3ecf4cdf55a65877d4c9bb62817b60b571e7f9a69c1b2d9a471ab9bbc02",
+          "Michaela Kryštofová"
+        ],
+        "draft_title": [
+          "b591c3ecf4cdf55a65877d4c9bb62817b60b571e7f9a69c1b2d9a471ab9bbc02",
+          "Michaela Kryštofová"
+        ]
+      },
+      "blocks": {
+        "6e59859939602c982c0835d6cd8a81de218f642fb5078d20ff73d72e740dd652": {
+          "value": "<p><a href=\"https://www.muni.cz/lide/520266-michaela-krystofova\">Mgr. Michaela Kryštofová</a> je doktorskou studentkou, jejíž výzkum se zaměřuje na skupinové procesy v dospívání a na to, jak vrstevnické vztahy utvářejí identitu, postoje a chování mladých lidí, zejména v kontextu školní třídy. Ve své práci propojuje kvalitativní a kvantitativní přístupy a využívá moderních metod, jako je longitudinální analýza sociálních sítí a modelování založené na agentech. Mimo akademické prostředí je vášnivou čtenářkou, nadšenou domácí pekařkou a oddanou majitelkou psa.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "olesja-nyjherova",
+      "model": "personpage",
+      "fields": {
+        "title": [
+          "d3aafc6b65020788c7659b5edef998a1dd741d4a586d7645077dfe5a719bf24c",
+          "Olesja Nyjherová"
+        ],
+        "draft_title": [
+          "d3aafc6b65020788c7659b5edef998a1dd741d4a586d7645077dfe5a719bf24c",
+          "Olesja Nyjherová"
+        ]
+      },
+      "blocks": {
+        "c238675684075a021d638ee86ddb0506045c9674e2ec76328367bfd67361bb85": {
+          "value": "<p><a href=\"https://www.muni.cz/lide/548707-olesja-nyjherova\">Bc. Olesja Nyjherová</a> je magisterskou studentkou psychologie na Masarykově univerzitě. V BIG labu zastává roli manažerky sběru dat. Mezi její hlavní úkoly patří komunikace se školami, studenty a rodiči, ale taky vytváření smluv, informovaných souhlasů, správa webu a jiná asistence s realizací výzkumných záměrů ostatních členů týmu. Mimo akademické prostředí se věnuje pečení, pletení a výletům do přírody.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "utku-caybas",
+      "model": "personpage",
+      "blocks": {
+        "f6c5a28c29eb045f4f79b0895b5dc43ce0e03f8ab5197e86189f7839094e1fa7": {
+          "value": "<p>Utku Caybas, Ph.D. je postdoktorandským výzkumníkem v BIG Labu. Jeho výzkum se zaměřuje na vrstevnické vztahy ve školním prostředí, včetně vzájemných interakcí a skupinových procesů a na jejich roli při utváření motivace žáků v přírodovědných, technických a matematických oborech (STEM), například jejich přesvědčení o vlastních schopnostech a zájmu o tyto obory. K studiu těchto procesů využívá různé metodologické přístupy, včetně longitudinální síťové analýzy a smíšených výzkumných designů kombinujících kvalitativní a kvantitativní metody. Utku získal doktorát v oboru pedagogické psychologie a vzdělávacích technologií na Michiganské univerzitě.</p>"
+        }
+      }
+    },
+    {
+      "locale": "en",
+      "slug": "tibor-zingora",
+      "model": "personpage",
+      "fields": {
+        "intro": [
+          "dfd04bd01b02c921731bfe94b59560ecc9d885a7ccc726fe59f6dc66fca62d5f",
+          "<p>Mgr. Tibor Žingora, Ph.D. is a social psychologist studying how attitudes and behaviours emerge, evolve and spread among people. He examines how environments, relationships and experiences change individuals’ attitudes and behaviours, and how people influence one another. He is also interested in how these processes contribute to changes in prejudice and in health-related and pro-environmental behaviours, and how they relate to broader patterns such as segregation and polarization. His work combines psychology, sociology and network science using structural equation modelling, longitudinal social network analysis and agent-based modelling. Before founding BIG Lab, he held postdoctoral positions at the University of Oxford, the University of Groningen (as a Marie Skłodowska-Curie fellow), and the Czech Academy of Sciences.</p>"
+        ]
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "tibor-zingora",
+      "model": "personpage",
+      "fields": {
+        "intro": [
+          "20a0e7a3a0b1ca6d1e67eb3864a8fd863718efbccfd19b973634c3407e3f042e",
+          "<p>Mgr. Tibor Žingora, Ph.D. je sociální psycholog, který se zabývá tím, jak se postoje a chování utvářejí, vyvíjejí a šíří mezi lidmi. Zkoumá, jak prostředí, vztahy a zkušenosti mění postoje a chování jednotlivců a jak se lidé navzájem ovlivňují. Zajímá ho také, jak tyto procesy přispívají ke změnám předsudků či chování v oblasti zdraví a ochrany životního prostředí a jak souvisejí se širšími jevy, jako jsou segregace a polarizace. Ve své práci propojuje psychologii, sociologii a síťovou vědu a využívá strukturní modelování, longitudinální analýzu sociálních sítí a modelování založené na agentech. Před založením BIG Labu působil jako postdoktorand na Oxfordské univerzitě, jako postdoktorand v rámci programu Marie Skłodowska-Curie na Univerzitě v Groningenu a jako postdoktorand na Akademii věd ČR.</p>"
+        ]
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "zhe-dong",
+      "model": "personpage",
+      "fields": {
+        "intro": [
+          "9120509bc8794d74182b3322c8d3e480739c913f4752ab8b5b8289cfa06eb727",
+          "<p>Zhe Dong, Ph.D. je postdoktorandskou výzkumnicí zabývající se segregací v přátelských vztazích, vůdčími rolemi ve vrstevnických skupinách a sociálními sítěmi. Pomocí analýzy sociálních sítí a strukturního modelování zkoumá příčiny a důsledky segregace v přátelských vztazích u dospívajících. V roce 2026 získala doktorát na Univerzitě v Groningenu, kde zkoumala pozitivní a negativní podoby vůdčích rolí v dětských skupinách.</p>"
+        ]
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "ching-ting-ang",
+      "model": "personpage",
+      "fields": {
+        "intro": [
+          "dcb2b50160b7bd24bfd97e7002307cbea9a96c04f1c045ea262ef1712e333c9c",
+          "<p>Ching-Ting Ang, MSc, je doktorskou studentkou, jejíž výzkum se zaměřuje na vrstevnické skupiny v dospívání, jejich strukturu, vliv na vývoj dospívajících a sociální procesy, které je utvářejí. V roce 2025 absolvovala společný magisterský program Erasmus Mundus Global MINDs v sociální a kulturní psychologii, který uskutečňují SWPS University, Univerzita v Oslu a Univerzita v Limericku.</p>"
+        ]
+      }
+    },
+    {
+      "locale": "en",
+      "slug": "people",
+      "model": "peopleindexpage",
+      "fields": {
+        "intro": [
+          "7b041c69667f34c7b75d94319e7862e06e37124a0fc7036b44492167b006b401",
+          ""
+        ]
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "lide",
+      "model": "peopleindexpage",
+      "fields": {
+        "intro": [
+          "d66092ed6ebdd709e51388aca78a483ef6ac1f219ca1ebcbfe73b84ebedec77f",
+          ""
+        ]
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "for-schools",
+      "model": "contentpage",
+      "blocks": {
+        "2f1b063f255eae8ec29ceae72fa33a60d0f1f24644c0a7a70a17a0aec6b23612": {
+          "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>"
+        },
+        "a097bd4c2f472812b5e79c74fdb7405a2605d1d3fa2030e03dd291b6e41c9893": {
+          "value": "Proč výzkum probíhá ve školách"
+        },
+        "2235dd8fa21b5245dfab1f58d333765941bc3acf1862d9f9339afae47da285c5": {
+          "value": "<p>Období studia na střední škole je důležitou etapou v životě dospívajících. Školní prostředí a vztahy s vrstevníky se podílejí na utváření jejich postojů a chování. Studenti navazují přátelství a vytvářejí skupiny, například na základě společných zájmů či zkušeností. I v rámci jedné školy tak mohou vznikat skupiny, jejichž členové se stýkají převážně mezi sebou a s ostatními mají jen málo kontaktu. V projektu PARTA chceme lépe porozumět tomu, jak tyto skupiny vznikají a zda a jak toto rozdělení uvnitř školy souvisí s vývojem a šířením postojů a chování mezi vrstevníky.</p><p>Naším cílem je zjistit, za jakých podmínek skupiny přispívají k šíření postojů a chování a kdy naopak jejich šíření mezi různými skupinami omezují. Spolupráce se školami tak může přinést poznatky využitelné při prevenci rizikového chování a podpoře zdraví a dobrých vztahů mezi studenty.</p>"
+        },
+        "82e4b7ddcf821f818e440ebf413d6259963180ba9a2bfd45a461ea67aeeca454": {
+          "value": "<p>PARTA je dlouhodobý výzkumný projekt, který proběhne na 16 školách v Jihomoravském a Moravskoslezském kraji. Před spuštěním plošného výzkumu nejprve ověříme jeho průběh na naší spolupracující pilotní škole.</p><p>Do zapojených škol se vrátíme celkem čtyřikrát, vždy přibližně po půl roce. Budeme sledovat stejné studenty, abychom mohli zachytit, jak se jejich vztahy, postoje a chování vyvíjejí v čase. Jedno měření potrvá přibližně jednu vyučovací hodinu.</p><p>Mezi druhým a třetím měřením plánujeme také program pro studenty zaměřený na podporu pozitivního chování. Časový rozsah a organizační podmínky programu upřesníme školám předem.</p><p>Výzkumu se mohou účastnit studenti starší patnácti let, kteří budou v době prvního měření navštěvovat první nebo druhý ročník střední školy.</p><p>Aktuální fázi projektu a plán dalších kroků najdete v časové ose.</p>"
+        },
+        "6418803a51f53eca47f0b3e45f6d03bafde6be1f787c77e471df9aa60c768170": {
+          "value": "<p>Chápeme, že účast školy ve výzkumu může být časově i organizačně náročná. Zapojeným školám proto nabízíme:</p>"
+        },
+        "80f4fc147851a4a539d224907d8695cd8bc7796ba5c8d8f5dae023db0b2dd478": {
+          "value": "<ul><li>Finanční odměna. Kompenzace nákladů a odměna za účast ve výzkumu.</li><li>Program pro studenty zaměřený na podporu pozitivního chování.</li><li>Organizační podporu. Jednotlivé kroky a termíny domlouváme se školou s dostatečným předstihem. V přípravné fázi i po celou dobu výzkumu jsme školám k dispozici a rádi zodpovíme jakékoliv dotazy.</li><li>Vzdělávání. Workshop pro zaměstnance školy na téma šíření postojů a vzorců chování. Kromě teoretických informací probereme také výsledky výzkumu a jejich možné využití ve školní praxi.</li></ul>"
+        },
+        "6fe72f433ed2507b302ff469eb9c68967234a10f968817a16ad8f8a029d631b6": {
+          "value": "Máte zájem zapojit svou školu?"
+        },
+        "d1b0c89ae81ea3172e0bff0b1feda6862670933dbf8ddf5651b8ed496edac524": {
+          "value": "<ul><li>alespoň jeden tříletý program</li><li>alespoň tři třídy v každém ročníku</li><li>výuka probíhá v českém jazyce</li></ul>"
+        },
+        "30144861ceaf750e58d9a4fcfbdc3b1e0920b68083ee6ed13b70f129ae0f9cb5": {
+          "value": "<p>Pokud máte zájem o spolupráci nebo se chcete dozvědět více, ozvěte se nám. Rádi s vámi probereme možnosti zapojení a zodpovíme vaše otázky.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "for-parents",
+      "model": "contentpage",
+      "blocks": {
+        "06a40dbf6927317e45272631fd27bf9d5d2eac11320e22c24d19815f74d0a67c": {
+          "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>"
+        },
+        "f84339de522d5c6d1b568360b8992203bbe59648569aeb6c1a06b527f110d792": {
+          "value": "<p>Období studia na střední škole je důležitou etapou v životě dospívajících. Mladí lidé si vytvářejí vlastní názory, navazují přátelství a hledají své místo mezi vrstevníky. Studenti se přirozeně sdružují do skupin podle toho, co mají společného. I v rámci jedné školy tak mohou vznikat skupiny, jejichž členové se stýkají převážně mezi sebou a s ostatními mají jen málo kontaktu.</p><p>Chceme lépe porozumět tomu, zda a jak toto rozdělení souvisí s vývojem postojů a chování studentů a jejich šířením mezi vrstevníky. Získané poznatky mohou pomoci při přípravě programů na podporu zdraví, dobrých vztahů a prevenci rizikového chování.</p>"
+        },
+        "5d6bae090c35aefcee61ce47dcd00ec1b9aad0c4b7dae8cced2204fe08b76a1c": {
+          "value": "<p>PARTA je dlouhodobý výzkumný projekt, který proběhne na 16 školách v Jihomoravském a Moravskoslezském kraji. Před spuštěním plošného výzkumu však vše nejdříve otestujeme na naší spolupracující pilotní škole. Všechny části výzkumu budou probíhat na půdě školy, v čase běžného vyučování.</p><h3>Pilotní výzkum</h3><p>Na pilotní škole se odehrají tři různé fáze výzkumu:</p>"
+        },
+        "86895ab9ced32484a7b37c1fd7d1d97a3d6ef338b324f827493ef6f747e3618d": {
+          "value": "<h3>Výzkum na dalších zapojených školách</h3><p>Na dalších školách plánujeme čtyři měření s odstupem přibližně půl roku. Budeme sledovat stejné studenty, abychom mohli zachytit, jak se jejich vztahy, postoje a chování vyvíjejí v čase. Jedno měření potrvá přibližně jednu vyučovací hodinu.</p><p>Mezi druhým a třetím měřením plánujeme také program pro studenty zaměřený na podporu pozitivního chování. Podrobnosti o jeho průběhu a časové náročnosti rodičům a studentům poskytneme předem. První měření plánujeme na podzim 2027.</p><p>Aktuální fázi projektu a plán dalších kroků najdete v časové ose.</p>"
+        },
+        "9e847e20a1035f41af9235c587b4933aac2abd2c89ee4bf9b1b1df579a4cb6bc": {
+          "value": "<p>Účastnit se výzkumu mohou pouze studenti zapojených škol ve věku alespoň 15 let. Účast je dobrovolná.</p><p>Před každou částí výzkumu dostanou studenti a jejich rodiče podrobné informace o jejím průběhu a podmínkách účasti, včetně potřebných souhlasů a způsobu nakládání s údaji.</p><p>Pokud s námi škola vašeho dítěte spolupracuje, obdržíte informace o možnosti zapojení prostřednictvím školy. Máte-li jakékoli otázky, rádi je zodpovíme.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "for-students",
+      "model": "contentpage",
+      "blocks": {
+        "06a40dbf6927317e45272631fd27bf9d5d2eac11320e22c24d19815f74d0a67c": {
+          "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak ve školách vznikají přátelství a party, jak se vyvíjejí názory a chování studentů a jakou roli v tom hrají vztahy s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>"
+        },
+        "a097bd4c2f472812b5e79c74fdb7405a2605d1d3fa2030e03dd291b6e41c9893": {
+          "value": "Co nás zajímá a proč"
+        },
+        "f84339de522d5c6d1b568360b8992203bbe59648569aeb6c1a06b527f110d792": {
+          "value": "<p>Každý má vlastní názory, zájmy a zkušenosti. Zároveň se ve škole potkáváme s lidmi, se kterými máme něco společného, i s těmi, kteří se od nás liší. Vznikají přátelství a party — některé se mezi sebou hodně propojují, jiné zůstávají spíše oddělené.</p><p>Zajímá nás, jak tyto vztahy vznikají a mění se, co přispívá k tomu, že si lidé v něčem rozumějí a v něčem se liší, a zda a jak se mezi nimi šíří nové názory nebo způsoby chování. Chceme také pochopit, jak studenti sami přispívají k dění ve svých skupinách a ve třídě.</p><p>Vaše zkušenosti nám pomohou lépe porozumět životu ve škole. Získané poznatky mohou přispět k přípravě programů na podporu studentů a dobrých vztahů mezi nimi.</p>"
+        },
+        "6b3e8b71aad66092b63b9cf1d93663ecf0e5104e59525484b9fe186b1760f822": {
+          "value": "<p>Všechny části výzkumu probíhají na půdě školy v čase běžného vyučování. Jedno měření potrvá přibližně jednu vyučovací hodinu. Celá třída tedy zmešká část výuky, která však bude školou omluvena. Podle fáze výzkumu půjde o rozhovor, vyplnění dotazníku nebo společný program pro celou třídu.</p><p>Jedno dotazníkové měření potrvá přibližně jednu vyučovací hodinu. Délku rozhovoru nebo společného programu vám sdělíme předem. Některé části výzkumu se opakují, abychom mohli sledovat, jak se vztahy, názory a zkušenosti studentů mění v čase.</p><p>Výzkumný tým vždy před začátkem jednotlivé fáze navštíví zúčastněnou třídu, vysvětlí, co vás čeká, a zodpoví vaše dotazy.</p>"
+        },
+        "97df4ed5e372caf66c4bdfc95b956f458621e91536f183d1e9c0d31ce15f1d27": {
+          "value": "<p>Účastnit se mohou studenti zapojených škol ve věku alespoň 15 let.</p><p>Před zapojením se dozvíte, co bude daná část výzkumu obnášet, jak budeme nakládat s vašimi údaji a jaké souhlasy jsou k účasti potřeba. Vaše jednotlivé odpovědi ani údaje o konkrétních studentech nebudeme sdílet se školou ani s rodiči. Mohou se seznámit pouze se souhrnnými výsledky, ze kterých nebude v žádném případě možné poznat odpovědi jednotlivých studentů. Další informace vám sdělíme s dostatečným časovým předstihem při návštěvě třídy.</p><p>Pokud máte jakékoliv otázky, ozvěte se nám. Rádi je zodpovíme.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "parta",
+      "model": "projectpage",
+      "blocks": {
+        "06a40dbf6927317e45272631fd27bf9d5d2eac11320e22c24d19815f74d0a67c": {
+          "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "about-the-project",
+      "model": "contentpage",
+      "blocks": {
+        "06a40dbf6927317e45272631fd27bf9d5d2eac11320e22c24d19815f74d0a67c": {
+          "value": "<p>PARTA je několikaletý výzkumný projekt, který zkoumá, jak se dospívající ve školách sdružují do skupin, jak se vyvíjejí jejich postoje a chování a jakou roli v tom hrají vztahy s vrstevníky. Zajímá nás, zda a jak mladí lidé přispívají ke změnám ve svých skupinách a jak se jejich vlastní názory a zkušenosti utvářejí v kontaktu s ostatními.</p><p>Výzkum zajišťuje Laboratoř chování jednotlivců a skupin (BIG lab) na Fakultě sociálních studií Masarykovy univerzity v Brně.</p>"
+        },
+        "f84339de522d5c6d1b568360b8992203bbe59648569aeb6c1a06b527f110d792": {
+          "value": "<p>Období studia na střední škole je důležitou etapou v životě dospívajících. Mladí lidé si vytvářejí vlastní názory, navazují přátelství a hledají své místo mezi vrstevníky. Studenti se přirozeně sdružují do skupin podle toho, co mají společného. I v rámci jedné školy tak mohou vznikat skupiny, jejichž členové se stýkají převážně mezi sebou a s ostatními mají jen málo kontaktu.</p><p>Chceme lépe porozumět tomu, zda a jak toto rozdělení souvisí s vývojem postojů a chování studentů a jejich šířením mezi vrstevníky. Získané poznatky mohou pomoci při přípravě programů na podporu zdraví, dobrých vztahů a prevenci rizikového chování.</p>"
+        }
+      }
+    },
+    {
+      "locale": "cs",
+      "slug": "timeline",
+      "model": "contentpage",
+      "milestones": {
+        "0fe8778373cb1376a4bab3221a1756defec81c19eb383530d9e0a48d74b25346": "<ul><li>Rozhovory se studenty na pilotní škole (první část)</li></ul>",
+        "d1c8a2935bf7d4c17a1b9e585a42fb48b57f67be005b6b76c05da35c71545657": "<ul><li>Rozhovory se studenty na pilotní škole (druhá část)</li><li>Ověření srozumitelnosti dotazníku se studenty na pilotní škole</li><li>Nábor škol do plošného výzkumu</li></ul>",
+        "4ec01324b091375612c1c0c2fe88cc2554ed5e59dc108f442a767a749d90afcc": "<ul><li>První měření na zapojených školách</li><li>Testování intervenčního programu na pilotní škole</li></ul>",
+        "f39672f266b27ac647664cd045e3d92653d3b5af5e43a2bbb067977a04714f5e": "<ul><li>Program pro studenty na zapojených školách</li><li>Třetí vlna plošného výzkumu</li></ul>"
+      }
+    }
+  ],
+  "contact_intro_cs": [
+    "Pokud u nás chcete podstoupit studentskou stáž, máte zájem o práci výzkumníka, chcete s námi spolupracovat na projektu či máte jakýkoliv jiný dotaz, ozvěte se nám na emailu",
+    "Máte zájem o studentskou stáž, práci v našem týmu nebo výzkumnou spolupráci? Chcete se dozvědět více o našich projektech? Napište nám na"
+  ]
+}

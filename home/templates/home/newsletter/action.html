@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}{{ heading }}{% if not completed %} — BIG Lab{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/newsletter.css' %}?v=20261203-signup">{% endblock %}
+{% block content %}
+<section class="page-wide newsletter-action" aria-labelledby="newsletter-title">
+  <h1 id="newsletter-title">{{ heading }}</h1>
+  {% if not completed %}
+    <p>{{ description }}</p>
+    {% if button %}
+      <form method="post">
+        {% csrf_token %}
+        <button class="button" type="submit">{{ button }}</button>
+      </form>
+    {% endif %}
+  {% endif %}
+  {% if news_url %}<a class="newsletter-return" href="{{ news_url }}">{{ news_label }}</a>{% endif %}
+</section>
+{% endblock %}

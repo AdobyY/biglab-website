@@ -1,0 +1,30 @@
+{
+  "en": {
+    "hero_summary": [
+      "Our team focuses on two fundamental questions: how individuals’ attitudes and behaviors change, and how these changes then spread among people, within and between groups. We study how attitudes and behaviors form and evolve in individuals and how social influence, group formation and intergroup dynamics shape their diffusion in broader social contexts.",
+      "How do attitudes and behaviors change, and how do these changes spread among people?"
+    ],
+    "intro": [
+      "<p>Our team focuses on two fundamental questions: how individuals’ attitudes and behaviors change, and how these changes then spread among people, within and between groups. We study how attitudes and behaviors form and evolve in individuals and how social influence, group formation and intergroup dynamics shape their diffusion in broader social contexts.</p>",
+      "<p>Our team focuses on two fundamental questions: how individuals’ attitudes and behaviors change, and how these changes then spread among people, within and between groups. We study how attitudes and behaviors form and evolve in individuals and how social influence, group formation, and interactions within and between groups shape their spread. We also explore how these processes contribute to broader patterns, such as segregation and polarization.</p>"
+    ],
+    "text": [
+      "<p>Combining social psychology, sociology and network science, we investigate individual-level consequences - such as prejudice, substance use, or pro-environmental behavior and group-level outcomes, including polarization, conflict and broader societal change. We adopt a range of methods, including longitudinal social network analysis, computational modeling, experiments and real-world interventions to understand how personal and collective behavioral patterns evolve over time.</p><p>BIG lab is part of the Psychology Research Institute (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) at the Faculty of Social Studies at Masaryk University.</p>",
+      "<p>Combining social psychology, sociology and network science—the study of networks of relationships between people—we examine outcomes at both the individual and group levels. These include changes in prejudice, substance use and pro-environmental behavior at the individual level, and segregation, polarization and conflict at the group level.</p><p>We use a range of methods, including longitudinal social network analysis, computational modeling, experiments and real-world interventions to understand how individual and group-level behavioral patterns are interconnected and develop over time.</p><p>BIG lab is part of the Psychology Research Institute (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) at the Faculty of Social Studies at Masaryk University.</p>"
+    ]
+  },
+  "cs": {
+    "hero_summary": [
+      "Náš tým se zaměřuje na dvě základní otázky: jak se mění postoje a chování jednotlivců a jak se tyto změny následně šíří mezi lidmi, uvnitř i mezi skupinami. Zkoumáme, jak se postoje a chování u jednotlivce formují a vyvíjejí a jak jejich šíření ovlivňují sociální vlivy, vznik skupin a meziskupinová dynamika v širším společenském kontextu.",
+      "Jak se mění postoje a chování a jak se tyto změny šíří mezi lidmi?"
+    ],
+    "intro": [
+      "<p>Náš tým se zaměřuje na dvě základní otázky: jak se mění postoje a chování jednotlivců a jak se tyto změny následně šíří mezi lidmi, uvnitř i mezi skupinami. Zkoumáme, jak se postoje a chování u jednotlivce formují a vyvíjejí a jak jejich šíření ovlivňují sociální vlivy, vznik skupin a meziskupinová dynamika v širším společenském kontextu.</p>",
+      "<p>Náš tým se zaměřuje na dvě základní otázky: jak se mění postoje a chování jednotlivců a jak se tyto změny následně šíří mezi lidmi, uvnitř i mezi skupinami. Zkoumáme, jak se postoje a chování u jednotlivce formují a vyvíjejí a jak jejich šíření ovlivňují sociální vlivy, vznik skupin a dění uvnitř skupin i mezi nimi. Zajímá nás také, jak tyto procesy přispívají k širším jevům, jako jsou segregace nebo polarizace.</p>"
+    ],
+    "text": [
+      "<p>Propojujeme psychologii, sociologii a studium sociálních vazeb, abychom zkoumali individuální důsledky – jako jsou předsudky, užívání návykových látek nebo pro-environmentální chování – a skupinové dopady, včetně polarizace, konfliktů a širších společenských změn. Využíváme různé metody, včetně longitudinální síťové analýzy, počítačového modelování, experimentů a terénních intervencí, abychom porozuměli tomu, jak se osobní a kolektivní vzorce chování vyvíjejí v čase.</p><p>BIG lab je součástí Institutu pro psychologický výzkum (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) na Fakultě sociálních studií Masarykovy univerzity.</p>",
+      "<p>Propojujeme psychologii, sociologii a výzkum sociálních sítí, tedy sítí vztahů mezi lidmi. Zkoumáme dopady na jednotlivce, jako jsou předsudky, užívání návykových látek nebo pro-environmentální chování, a skupinové dopady, jako jsou segregace, polarizace a konflikty. Využíváme různé metody, včetně longitudinální síťové analýzy, počítačového modelování, experimentů a terénních intervencí, abychom porozuměli tomu, jak se osobní a kolektivní vzorce chování vzájemně propojují a vyvíjejí v čase.</p><p>BIG lab je součástí Institutu pro psychologický výzkum (<a href=\"https://inpsy.fss.muni.cz/\">INPSY</a>) na Fakultě sociálních studií Masarykovy univerzity.</p>"
+    ]
+  }
+}
