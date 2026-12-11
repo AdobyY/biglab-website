@@ -264,8 +264,7 @@ the page tree: it identifies prepared records by their original location and slu
 
 ## Production
 
-The test deployment runs on Railway using its generated HTTPS domain. A custom domain can be
-connected later through the hosting platform.
+The public Railway deployment uses `https://www.biglab.cz`.
 Generate the runtime application secret locally.
 Django does not load environment files itself; pass variables through the hosting platform or Docker.
 Never commit runtime credentials or pass them to `docker build`. `config.settings.build` imports only
@@ -301,10 +300,35 @@ exposed by this endpoint. This is separate from WhiteNoise static-file delivery.
 ### Railway
 
 Deploy the repository's `main` branch with the Dockerfile and attach a volume at `/data`.
-Set the required production variables above to the generated Railway hostname and HTTPS URL.
+Set the required production variables above for the public hostname and HTTPS URL.
 Railway supplies `PORT`; the entrypoint binds Gunicorn to it. At startup the entrypoint makes the
 mounted directory writable, then switches to the `wagtail` user before migrations, optional
 seeding and serving requests. Image builds use the isolated build settings and need no runtime secret.
+
+### Google Search Console and Analytics
+
+1. In Wagtail **Settings → Sites**, use the public hostname `www.biglab.cz` and port `443` for the
+   default BIG Lab site. Production uses this record for canonical URLs, language alternates, and
+   the sitemap. The Railway hostname redirects public pages to the configured site hostname.
+   Configure the `biglab.cz` forwarding service to redirect to `https://www.biglab.cz` with the
+   original path and query string.
+2. In Search Console, open the **URL-prefix** property for `https://www.biglab.cz/` and use the
+   **HTML tag** verification method. The site's public homepage renders the verification tag.
+   Click **Verify** after deploying the tag.
+3. After deploying, check that `https://www.biglab.cz/robots.txt` and
+   `https://www.biglab.cz/sitemap.xml` return HTTP 200. Submit the full sitemap URL in Search Console
+   and use URL Inspection for `/cs/`, `/en/`, and a few key pages. Review the Pages report as Google
+   processes the sitemap. For snippets, use each page's **Promote → Search description**. The site
+   can reuse its published introduction when this field is empty.
+4. In GA4, use the existing institutional property or create one with a web stream for
+   `https://www.biglab.cz`. Set `GOOGLE_ANALYTICS_MEASUREMENT_ID` to its `G-…` Measurement ID.
+   The consent controls link to the site's bilingual analytics notice. Set
+   `GOOGLE_ANALYTICS_PRIVACY_URL` if the institution publishes a separate HTTPS notice for this site.
+   Verify a visit in Realtime after accepting analytics, and check that declining in a fresh session
+   leaves the Google tag unloaded.
+5. To see search performance in Analytics, open **GA4 Admin → Search Console Links** and select
+   the verified property and the website's web stream. Linking requires a verified Search Console
+   owner who also has GA4 Editor access.
 
 ### Sentry monitoring and email alerts
 

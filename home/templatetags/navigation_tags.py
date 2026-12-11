@@ -139,7 +139,7 @@ def section_url(page):
 
 @register.simple_tag
 def homepage_url(home, destination="home"):
-    url = getattr(home, "url", None)
+    url = home.public_home_url() if hasattr(home, "public_home_url") else getattr(home, "url", None)
     if not url:
         return ""
     if url == "/":
@@ -319,13 +319,6 @@ def constellation_nodes(areas):
             "sx": round(x * 6, 2), "sy": round(y * 6, 2),
         })
     return nodes
-
-
-@register.simple_tag(takes_context=True)
-def absolute_page_url(context, page):
-    request = context.get("request")
-    url = translation_url(context, page)
-    return request.build_absolute_uri(url) if request and url else ""
 
 
 @register.simple_tag(takes_context=True)

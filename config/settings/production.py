@@ -1,6 +1,8 @@
 import os
+import re
 
-from django.core.exceptions import ImproperlyConfigured
+from django.core.exceptions import ImproperlyConfigured, ValidationError
+from django.core.validators import URLValidator
 
 from .base import *
 
@@ -32,6 +34,7 @@ SECRET_KEY = required_env("DJANGO_SECRET_KEY")
 ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", required=True)
 CSRF_TRUSTED_ORIGINS = env_list("DJANGO_CSRF_TRUSTED_ORIGINS")
 WAGTAILADMIN_BASE_URL = required_env("WAGTAILADMIN_BASE_URL").rstrip("/")
+SEO_USE_WAGTAIL_SITE_ORIGIN = True
 
 # Production is expected to run behind an HTTPS reverse proxy.
 SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
@@ -45,6 +48,18 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = env_bool(
 SECURE_HSTS_PRELOAD = env_bool("DJANGO_HSTS_PRELOAD", False)
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
+
+# Optional GA4 tracking on public pages, after the visitor grants consent.
+GOOGLE_ANALYTICS_MEASUREMENT_ID = os.environ.get("GOOGLE_ANALYTICS_MEASUREMENT_ID", "").strip()
+if GOOGLE_ANALYTICS_MEASUREMENT_ID and not re.fullmatch(r"G-[A-Z0-9]+", GOOGLE_ANALYTICS_MEASUREMENT_ID):
+    raise ImproperlyConfigured("GOOGLE_ANALYTICS_MEASUREMENT_ID must be a GA4 web measurement ID starting with G-.")
+
+GOOGLE_ANALYTICS_PRIVACY_URL = os.environ.get("GOOGLE_ANALYTICS_PRIVACY_URL", "").strip()
+if GOOGLE_ANALYTICS_PRIVACY_URL:
+    try:
+        URLValidator(schemes=["https"])(GOOGLE_ANALYTICS_PRIVACY_URL)
+    except ValidationError as error:
+        raise ImproperlyConfigured("GOOGLE_ANALYTICS_PRIVACY_URL must be an HTTPS URL.") from error
 
 # The public newsletter requires SMTP. Without it, password reset mails use the console.
 EMAIL_HOST = os.environ.get("EMAIL_HOST", "").strip()

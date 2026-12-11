@@ -44,6 +44,11 @@ UI_LABELS = {
         "before": "Before", "after": "After", "email": "Email", "phone": "Phone", "address": "Address",
         "financing": "Financing", "contact_us": "Contact us", "view_all": "View all",
         "show_more": "Show more", "show_less": "Show less", "play": "Play", "pause": "Pause",
+        "analytics_preferences": "Analytics preferences",
+        "analytics_description": "We use optional Google Analytics cookies to understand how visitors use the site. You can change your choice in the footer.",
+        "analytics_accept": "Allow analytics", "analytics_decline": "Decline analytics",
+        "analytics_allowed": "Analytics is allowed.", "analytics_declined": "Analytics is declined.",
+        "analytics_privacy_notice": "Privacy notice",
     },
     "cs": {
         "individual_change": "Individuální změna", "social_influence": "Sociální vliv", "group_dynamics": "Skupinová dynamika",
@@ -86,6 +91,11 @@ UI_LABELS = {
         "before": "Před", "after": "Po", "email": "E-mail", "phone": "Telefon", "address": "Adresa",
         "financing": "Financování", "contact_us": "Kontaktujte nás", "view_all": "Zobrazit vše",
         "show_more": "Zobrazit více", "show_less": "Zobrazit méně", "play": "Přehrát", "pause": "Pozastavit",
+        "analytics_preferences": "Nastavení analytiky",
+        "analytics_description": "Volitelné soubory cookie služby Google Analytics nám pomáhají porozumět tomu, jak návštěvníci web používají. Svou volbu můžete změnit v patičce webu.",
+        "analytics_accept": "Povolit analytiku", "analytics_decline": "Odmítnout analytiku",
+        "analytics_allowed": "Analytika je povolena.", "analytics_declined": "Analytika je odmítnuta.",
+        "analytics_privacy_notice": "Informace o ochraně soukromí",
     },
 }
 

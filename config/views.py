@@ -4,9 +4,13 @@ from django.views import defaults
 from wagtail.models import Site
 from wagtail.views import serve
 
+from .seo import canonical_host_redirect
+
 
 def default_homepage(request):
     """Prefer the published Czech homepage at the site's bare URL."""
+    if redirect := canonical_host_redirect(request):
+        return redirect
     site = Site.find_for_request(request)
     if site:
         czech_home = site.root_page.get_translations(inclusive=True).live().filter(
@@ -16,6 +20,10 @@ def default_homepage(request):
             query = request.META.get("QUERY_STRING")
             return HttpResponseRedirect(f"{url}?{query}" if query else url)
     return serve(request, "")
+
+
+def analytics_privacy(request):
+    return render(request, "analytics_privacy.html")
 
 
 def server_error(request):

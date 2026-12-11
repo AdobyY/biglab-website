@@ -61,6 +61,15 @@ class BaseContentPage(Page):
 
     content_panels = Page.content_panels + editorial_panels()
 
+    def indexable_paths(self, request):
+        parts = self.get_url_parts(request=request)
+        return {None: parts[2]} if parts and parts[2] else {}
+
+    def serve_password_required_response(self, request, form, action_url):
+        response = super().serve_password_required_response(request, form, action_url)
+        response["X-Robots-Tag"] = "noindex"
+        return response
+
     def get_context(self, request, *args, **kwargs):
         context = super().get_context(request, *args, **kwargs)
         home = HomePage.objects.ancestor_of(self, inclusive=True).filter(locale=self.locale).first()
@@ -181,11 +190,19 @@ class HomePage(RoutablePageMixin, BaseContentPage):
         })
         return context
 
+    def public_home_url(self, request=None):
+        url = self.get_url(request=request)
+        return reverse("english_homepage") if url == "/" else url
+
+    def indexable_paths(self, request):
+        paths = super().indexable_paths(request)
+        if paths.get(None) == "/":
+            paths[None] = self.public_home_url(request)
+        return paths
+
     @path("about/", name="about")
     def about_page(self, request):
-        url = self.get_url(request=request)
-        if url == "/":
-            url = reverse("english_homepage")
+        url = self.public_home_url(request)
         query = request.GET.urlencode()
         return HttpResponsePermanentRedirect(f"{url}{'?' + query if query else ''}#home-sections")
 
@@ -205,13 +222,22 @@ class ContentPage(BaseContentPage):
     parent_page_types = ["home.HomePage", "home.ContentPage", "home.ProjectPage", "home.SciencePage"]
     subpage_types = ["home.ContentPage"]
 
+    def research_topic_parent(self):
+        research = SciencePage.objects.parent_of(self).live().first()
+        if research and research.research_topics().filter(pk=self.pk).exists():
+            return research
+        return None
+
+    def indexable_paths(self, request):
+        if self.research_topic_parent():
+            return {}
+        return super().indexable_paths(request)
+
     def serve(self, request, *args, **kwargs):
         if self.live and not getattr(request, "is_preview", False):
-            research = SciencePage.objects.parent_of(self).live().first()
-            if research and research.research_topics().filter(pk=self.pk).exists():
-                url = research.topic_url(self, request=request)
-                if url:
-                    return HttpResponseRedirect(url)
+            research = self.research_topic_parent()
+            if research and (url := research.topic_url(self, request=request)):
+                return HttpResponseRedirect(url)
         return super().serve(request, *args, **kwargs)
 
 
@@ -427,7 +453,7 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
             end_date__lt=timezone.localdate(),
         ).order_by("-end_date", "path")
 
-    def collection_sections(self):
+    def collection_sections(self, *, base_url=None):
         sections = list(self.sections)
         if not sections:
             from home.editorial import defaults_for_page
@@ -439,13 +465,21 @@ class SciencePage(RoutablePageMixin, BaseContentPage):
                         and (status is None or section.value.get("status") == status)):
                     if name == "finished_projects" and not self.finished_research_projects().exists():
                         continue
+                    if base_url is None:
+                        base_url = self.url or ""
                     result.append({"name": name, "section": section,
-                                   "url": (self.url or "") + self.reverse_subpage(name)})
+                                   "url": base_url + self.reverse_subpage(name)})
                     break
         return result
 
     def collection_url(self, name):
         return next((item["url"] for item in self.collection_sections() if item["name"] == name), "")
+
+    def indexable_paths(self, request):
+        paths = super().indexable_paths(request)
+        if url := paths.get(None):
+            paths.update((item["name"], item["url"]) for item in self.collection_sections(base_url=url))
+        return paths
 
     def get_context(self, request, *args, research_collection_name=None, **kwargs):
         context = super().get_context(request, *args, **kwargs)

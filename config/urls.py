@@ -10,11 +10,14 @@ from wagtail.views import serve
 
 from home.newsletter.views import newsletter_action
 from home.video_views import preview_video, serve_debug_media, watch_video
-from .views import default_homepage
+from .seo import robots, sitemap
+from .views import analytics_privacy, default_homepage
 
 handler500 = "config.views.server_error"
 
 urlpatterns = [
+    path("robots.txt", robots, name="robots"),
+    path("sitemap.xml", sitemap, name="sitemap"),
     path("django-admin/", admin.site.urls),
     path("admin/", include(wagtailadmin_urls)),
     path("documents/", include(wagtaildocs_urls)),
@@ -39,6 +42,7 @@ if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, view=serve_debug_media, document_root=settings.MEDIA_ROOT)
 
 urlpatterns += i18n_patterns(
+    path("privacy/", analytics_privacy, name="analytics_privacy"),
     path("newsletter/<slug:action>/<uuid:token>/", newsletter_action, name="newsletter_action"),
     # Wagtail resolves translated page trees using Django's active locale.
     path("", include(wagtail_urls)),

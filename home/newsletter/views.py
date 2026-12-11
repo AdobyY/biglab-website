@@ -84,6 +84,7 @@ def newsletter_action(request, action, token):
             "news_label": copy["news"],
         }, status=200 if subscription else 404)
     response["Referrer-Policy"] = "no-referrer"
+    response["X-Robots-Tag"] = "noindex"
     return response
 
 

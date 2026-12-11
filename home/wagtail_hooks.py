@@ -3,11 +3,18 @@ from django.urls import path
 from django.utils.html import format_html
 from wagtail import hooks
 
+from config.seo import canonical_host_redirect
+
 from .newsletter.admin_views import (
     VIEW_SUBSCRIBERS_PERMISSION,
     NewsletterSubscribersPanel,
     NewsletterSubscribersView,
 )
+
+
+@hooks.register("before_serve_page")
+def prefer_site_hostname(page, request, args, kwargs):
+    return canonical_host_redirect(request)
 
 
 @hooks.register("insert_global_admin_css")

@@ -50,6 +50,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
+    "django.contrib.sitemaps",
     "django.contrib.messages",
     "django.contrib.staticfiles",
 ]
@@ -202,9 +203,12 @@ WAGTAILSEARCH_BACKENDS = {
 WAGTAILADMIN_BASE_URL = os.environ.get(
     "WAGTAILADMIN_BASE_URL", "http://localhost:8000"
 )
+SEO_USE_WAGTAIL_SITE_ORIGIN = False
 
 NEWSLETTER_EMAIL_ENABLED = True
 EMAIL_TIMEOUT = 10
+GOOGLE_ANALYTICS_MEASUREMENT_ID = ""
+GOOGLE_ANALYTICS_PRIVACY_URL = ""
 
 # Allowed file extensions for documents in the document library.
 # This can be omitted to allow all files, but note that this may present a security risk

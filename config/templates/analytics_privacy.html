@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% get_current_language as language %}{% if language == 'cs' %}Ochrana soukromí při měření návštěvnosti{% else %}Analytics privacy notice{% endif %} — BIG Lab{% endblock %}
+
+{% block content %}
+{% get_current_language as language %}
+<article class="content-page">
+  <header class="page-heading">
+    {% if language == 'cs' %}
+      <h1>Ochrana soukromí při měření návštěvnosti</h1>
+      <div class="intro">
+        <p>Web BIG Labu používá Google Analytics 4 k měření návštěvnosti a zjištění, jak návštěvníci web používají. Měření se spouští až po vašem souhlasu.</p>
+        <p>Po udělení souhlasu Google Analytics ukládá analytické cookies, které pomáhají rozlišit návštěvy. Zaznamenává například navštívené stránky, interakce a informace o zařízení a prohlížeči. Web si pamatuje vaši volbu v místním úložišti prohlížeče.</p>
+        <p>Svou volbu můžete změnit v části <strong>Nastavení analytiky</strong> v patičce webu. Po odvolání souhlasu web měření vypne a odstraní analytické cookies, které nastavil.</p>
+        <p><a href="https://policies.google.com/technologies/partner-sites?hl=cs">Jak Google používá údaje z webů, které využívají jeho služby</a></p>
+      </div>
+    {% else %}
+      <h1>Analytics privacy notice</h1>
+      <div class="intro">
+        <p>The BIG Lab website uses Google Analytics 4 to measure visits and understand how visitors use the site. Measurement starts after you give consent.</p>
+        <p>After you consent, Google Analytics sets analytics cookies to distinguish visits. It records information such as pages viewed, interactions, and details about your device and browser. The website remembers your choice in your browser's local storage.</p>
+        <p>You can change your choice under <strong>Analytics preferences</strong> in the site footer. If you withdraw consent, the website stops measurement and removes the analytics cookies it set.</p>
+        <p><a href="https://policies.google.com/technologies/partner-sites?hl=en">How Google uses information from sites that use its services</a></p>
+      </div>
+    {% endif %}
+  </header>
+</article>
+{% endblock %}

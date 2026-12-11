@@ -1,0 +1,17 @@
+{% load static ui_tags %}
+<section class="analytics-consent" id="analytics-consent" aria-labelledby="analytics-consent-heading"
+         aria-describedby="analytics-consent-description" data-analytics-id="{{ analytics.measurement_id }}"
+         data-page-url="{{ seo.canonical }}" hidden>
+  <div class="analytics-consent-copy">
+    <strong id="analytics-consent-heading" tabindex="-1">{% ui 'analytics_preferences' %}</strong>
+    <p id="analytics-consent-description">{% ui 'analytics_description' %} <a href="{{ analytics.privacy_url }}">{% ui 'analytics_privacy_notice' %}</a></p>
+    <p data-analytics-status="granted" hidden>{% ui 'analytics_allowed' %}</p>
+    <p data-analytics-status="denied" hidden>{% ui 'analytics_declined' %}</p>
+  </div>
+  <div class="analytics-consent-actions">
+    <button type="button" data-analytics-choice="granted">{% ui 'analytics_accept' %}</button>
+    <button type="button" data-analytics-choice="denied">{% ui 'analytics_decline' %}</button>
+  </div>
+  <button class="analytics-consent-close" type="button" aria-label="{% ui 'close' %}" data-analytics-close hidden>×</button>
+</section>
+<script src="{% static 'js/analytics-consent.js' %}" defer></script>
